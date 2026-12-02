@@ -52,7 +52,7 @@
     "eslint-config-next": "16.5.0",
     "eslint-config-prettier": "10.1.9",
     "eslint-plugin-cypress": "7.2.0",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "markdownlint-cli": "0.50.1",
     "mochawesome": "8.1.1",
     "mochawesome-merge": "5.1.1",
