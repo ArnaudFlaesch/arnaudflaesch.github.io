@@ -3,16 +3,15 @@
 
 /* Home page, blog list and blog posts */
 
-#site-links a {
-  color: $color-black;
+#site-links a,
+#blog-title a {
+  @include themed {
+    color: theme-color(heading-link);
+  }
 }
 
 #blog-title {
   margin-top: $spacing-lg;
-
-  a {
-    color: $color-black;
-  }
 }
 
 #rss-link-container {
@@ -114,9 +113,12 @@
     width: 100%;
     margin-top: 0.2em;
     font-size: 0.8rem;
-    color: $color-text-muted;
     text-align: center;
     white-space: pre-line;
+
+    @include themed {
+      color: theme-color(text-muted);
+    }
   }
 
   figure .article-illustration {

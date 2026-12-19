@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Tooltip from "@mui/material/Tooltip";
+import ImageTooltip from "~/components/ImageTooltip";
 import LocationOn from "@mui/icons-material/LocationOn";
 import Work from "@mui/icons-material/Work";
 import { profileSocialLinks } from "~/data/ProfileSocialsData";
@@ -31,9 +31,7 @@ export default function SiteProfile({ locale }: { locale: Locale }) {
         <div id="social-links">
           {profileSocialLinks.map(({ name, link, imgPath, labelI18nCode }) => (
             <a key={name} href={link} target="_blank" rel="noopener noreferrer" className="social-link">
-              <Tooltip title={name}>
-                <img src={imgPath} width={35} height={35} alt={name.toLowerCase()} />
-              </Tooltip>
+              <ImageTooltip title={name} src={imgPath} width={35} height={35} alt={name.toLowerCase()} />
               <span>{t(labelI18nCode, locale)}</span>
             </a>
           ))}

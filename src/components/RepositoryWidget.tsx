@@ -1,4 +1,4 @@
-import Tooltip from "@mui/material/Tooltip";
+import ImageTooltip from "~/components/ImageTooltip";
 import TechIcon from "~/components/TechIcon";
 import type { IProjectData } from "~/data/ProjectsData";
 import type { Locale } from "~/data/SiteData";
@@ -25,9 +25,13 @@ export default function RepositoryWidget({ project, repository, locale }: Reposi
           </a>
         </h3>
         <a href={url} target="_blank" rel="noopener noreferrer">
-          <Tooltip title={t("GITHUB.LINK", locale)}>
-            <img src="/icons/tools/github.png" width={40} height={40} alt={t("GITHUB.LINK", locale)} />
-          </Tooltip>
+          <ImageTooltip
+            title={t("GITHUB.LINK", locale)}
+            src="/icons/tools/github.png"
+            width={40}
+            height={40}
+            alt={t("GITHUB.LINK", locale)}
+          />
         </a>
       </div>
 

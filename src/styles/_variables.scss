@@ -1,23 +1,75 @@
-/* Colors */
+/* Colors: one map per theme, read through theme-color() inside the themed mixin (see _mixins.scss).
+   Every theme must define the same keys. */
 
-$color-text: #2e353f;
-$color-text-muted: #4b4545;
-$color-link: #005b99;
 $color-white: #fff;
 $color-black: #000;
-$color-body-background: #dfdddd;
-$color-header-background: #2c77a8;
-$color-header-text: $color-black;
-$color-nav-active: #8bb3cc;
-$color-block-border: #1f5099;
-$color-block-background: #a8c9d4;
-$color-block-title-background: #96c5d4;
-$color-code-background: #f5f2f0;
-$color-subtle-background: hsl(0deg 0% 0% / 4%);
-$color-divider: hsl(0deg 0% 0% / 12%);
-$color-input-border: #ccc;
-$color-disabled: #ccc;
 $color-rss: #c45500; // darkest RSS orange keeping a 4.5:1 contrast with white
+$default-theme: light;
+$themes: (
+  light: (
+    color-scheme: light,
+    text: #2e353f,
+    text-muted: #4b4545,
+    heading-link: $color-black,
+    link: #005b99,
+    body-background: #dfdddd,
+    header-background: #2c77a8,
+    header-text: $color-black,
+    nav-active: #8bb3cc,
+    nav-hover: $color-white,
+    block-border: #1f5099,
+    block-background: #a8c9d4,
+    block-title-background: #96c5d4,
+    code-background: #f5f2f0,
+    subtle-background: hsl(0deg 0% 0% / 4%),
+    divider: hsl(0deg 0% 0% / 12%),
+    rule: hsl(0deg 0% 0% / 20%),
+    input-background: $color-white,
+    input-border: #ccc,
+    button-text: $color-white,
+    disabled: #ccc,
+    shadow: $color-black,
+    logo-background: transparent,
+    icon-ring: transparent,
+    toggle-track: hsl(0deg 0% 100% / 25%),
+    toggle-track-hover: hsl(0deg 0% 100% / 40%),
+    toggle-thumb: $color-white,
+    toggle-sun-icon: #b45309,
+    // active: on the thumb
+    toggle-moon-icon: #0f2b3d
+  ),
+  dark: (
+    color-scheme: dark,
+    text: #d6dbe1,
+    text-muted: #a9b1ba,
+    heading-link: #e6edf3,
+    link: #6cb6ff,
+    body-background: #1b1f24,
+    header-background: #173d57,
+    header-text: #e6edf3,
+    nav-active: #2b6489,
+    nav-hover: #3d7ba3,
+    block-border: #3d6fb6,
+    block-background: #222e38,
+    block-title-background: #2a3b48,
+    code-background: #2d333b,
+    subtle-background: hsl(0deg 0% 100% / 6%),
+    divider: hsl(0deg 0% 100% / 15%),
+    rule: hsl(0deg 0% 100% / 25%),
+    input-background: #22272e,
+    input-border: #4b545e,
+    button-text: #0d1117,
+    disabled: #4b545e,
+    shadow: hsl(0deg 0% 100% / 30%),
+    logo-background: #e6edf3,
+    icon-ring: hsl(0deg 0% 100% / 45%),
+    toggle-track: hsl(0deg 0% 0% / 30%),
+    toggle-track-hover: hsl(0deg 0% 0% / 45%),
+    toggle-thumb: #e6edf3,
+    toggle-sun-icon: #a9c4d6,
+    toggle-moon-icon: #173d57 // active: on the thumb
+  )
+);
 
 /* Fonts */
 
@@ -36,6 +88,10 @@ $spacing-md: 1rem;
 $spacing-lg: 2rem;
 $spacing-xl: 3rem;
 $radius: 4px;
+$header-icon-size: 1.75rem;
+$theme-toggle-padding: 3px;
+$theme-toggle-thumb-size: 1.625rem;
+$logo-backing-padding: 3px;
 $header-height: 4.5rem;
 $sidebar-width: 15rem;
 $content-max-width: 75rem;

@@ -31,8 +31,12 @@
 .detail-block {
   display: flex;
   flex-direction: column;
-  border: 2px solid $color-block-border;
-  background-color: $color-block-background;
+  border: 2px solid;
+
+  @include themed {
+    border-color: theme-color(block-border);
+    background-color: theme-color(block-background);
+  }
 
   @include from(md) {
     flex-direction: row;
@@ -42,13 +46,21 @@
     @include flex-column;
 
     padding: $spacing-sm;
-    border-bottom: 1px solid $color-block-border;
-    background-color: $color-block-title-background;
+    border-bottom: 1px solid;
+
+    @include themed {
+      border-color: theme-color(block-border);
+      background-color: theme-color(block-title-background);
+    }
 
     @include from(md) {
       flex: 0 0 25%;
-      border-right: 1px solid $color-block-border;
+      border-right: 1px solid;
       border-bottom: none;
+
+      @include themed {
+        border-color: theme-color(block-border);
+      }
     }
 
     > * {
@@ -102,6 +114,8 @@
     }
 
     img {
+      @include logo-backing;
+
       width: auto;
       max-width: min(100%, 160px);
       max-height: 80px;

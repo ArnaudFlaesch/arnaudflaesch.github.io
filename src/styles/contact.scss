@@ -29,8 +29,14 @@
   textarea {
     width: 100%;
     padding: $spacing-sm;
-    border: 1px solid $color-input-border;
+    border: 1px solid;
     border-radius: $radius;
+
+    @include themed {
+      border-color: theme-color(input-border);
+      color: theme-color(text);
+      background-color: theme-color(input-background);
+    }
   }
 
   textarea {
@@ -44,16 +50,22 @@
   padding: $spacing-sm 1.5rem;
   border: none;
   border-radius: $radius;
-  color: $color-white;
-  background-color: $color-link;
   cursor: pointer;
+
+  @include themed {
+    color: theme-color(button-text);
+    background-color: theme-color(link);
+  }
 
   @include from(sm) {
     width: auto;
   }
 
   &:disabled {
-    background-color: $color-disabled;
     cursor: not-allowed;
+
+    @include themed {
+      background-color: theme-color(disabled);
+    }
   }
 }

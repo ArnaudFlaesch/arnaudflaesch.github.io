@@ -15,7 +15,10 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: $color-header-background;
+
+  @include themed {
+    background-color: theme-color(header-background);
+  }
 }
 
 // Mobile: name and language switch on the first row, navigation spanning the second row.
@@ -23,7 +26,7 @@
 #portfolio-header {
   display: grid;
   grid-template:
-    "title language" auto
+    "title actions" auto
     "nav nav" auto / 1fr auto;
   align-items: center;
   column-gap: $spacing-md;
@@ -32,7 +35,7 @@
   padding: $spacing-xs $spacing-sm 0;
 
   @include from(md) {
-    grid-template: "title nav language" $header-height / auto 1fr auto;
+    grid-template: "title nav actions" $header-height / auto 1fr auto;
     column-gap: $spacing-lg;
     padding: 0 $spacing-lg;
   }
@@ -40,7 +43,9 @@
   a {
     @include unstyled-link;
 
-    color: $color-header-text;
+    @include themed {
+      color: theme-color(header-text);
+    }
   }
 
   h1 {
@@ -109,37 +114,122 @@
       white-space: nowrap;
     }
 
-    &.active {
-      background-color: $color-nav-active;
-    }
+    @include themed {
+      &.active {
+        background-color: theme-color(nav-active);
+      }
 
-    &:hover,
-    &:focus-visible {
-      background-color: $color-white;
+      &:hover,
+      &:focus-visible {
+        background-color: theme-color(nav-hover);
+      }
     }
   }
 }
 
-#switch-language {
-  grid-area: language;
+// Language and theme switches
+#header-actions {
+  display: flex;
+  grid-area: actions;
+  align-items: center;
+  gap: $spacing-sm;
+}
 
+#switch-language {
   button {
     display: flex;
+    align-items: center;
     padding: 2px;
     border: 1px solid transparent;
     border-radius: $radius;
     background: none;
     cursor: pointer;
 
-    &:hover,
-    &:focus-visible {
-      border-color: $color-white;
+    @include themed {
+      &:hover,
+      &:focus-visible {
+        border-color: theme-color(header-text);
+      }
     }
   }
 
   img {
     width: auto;
-    height: 1.75rem;
+    height: $header-icon-size;
+  }
+}
+
+// Switch: a track holding both icons, the thumb slides behind the icon of the active theme
+#theme-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: $theme-toggle-padding;
+  border: none;
+  border-radius: $theme-toggle-thumb-size;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  @include themed {
+    background-color: theme-color(toggle-track);
+    box-shadow: inset 0 1px 2px hsl(0deg 0% 0% / 25%);
+
+    &:hover {
+      background-color: theme-color(toggle-track-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid theme-color(header-text);
+      outline-offset: 2px;
+    }
+  }
+
+  svg {
+    position: relative; // above the thumb
+    box-sizing: border-box;
+    width: $theme-toggle-thumb-size;
+    height: $theme-toggle-thumb-size;
+    padding: 0.25rem;
+    transition: color 0.25s ease;
+  }
+}
+
+#theme-toggle-thumb {
+  position: absolute;
+  top: $theme-toggle-padding;
+  left: $theme-toggle-padding;
+  width: $theme-toggle-thumb-size;
+  height: $theme-toggle-thumb-size;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+
+  @include themed {
+    background-color: theme-color(toggle-thumb);
+    box-shadow: 0 1px 3px hsl(0deg 0% 0% / 35%);
+  }
+
+  @include in-theme(dark) {
+    transform: translateX(100%);
+  }
+}
+
+#theme-toggle-light {
+  @include themed {
+    color: theme-color(toggle-sun-icon);
+  }
+}
+
+#theme-toggle-dark {
+  @include themed {
+    color: theme-color(toggle-moon-icon);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #theme-toggle,
+  #theme-toggle svg,
+  #theme-toggle-thumb {
+    transition: none;
   }
 }
 
@@ -281,6 +371,11 @@
       width: 2rem;
       height: 2rem;
       border-radius: 50%;
+
+      // Keeps the dark round icons (GitHub, Medium) visible on the dark theme
+      @include themed {
+        box-shadow: 0 0 0 1px theme-color(icon-ring);
+      }
 
       @include from(md) {
         width: 35px;

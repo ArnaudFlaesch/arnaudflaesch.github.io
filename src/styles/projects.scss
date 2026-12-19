@@ -20,13 +20,20 @@
 
   padding: $spacing-sm;
   border-radius: $radius;
-  box-shadow: 0 0 5px $color-black;
+
+  @include themed {
+    box-shadow: 0 0 5px theme-color(shadow);
+  }
 
   .repository-widget-title {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: $spacing-sm;
+
+    img {
+      @include logo-backing;
+    }
   }
 }
 

@@ -10,11 +10,15 @@
 html {
   font: 100%/1.45em $font-body;
   text-size-adjust: 100%;
-  background-color: $color-body-background;
   scroll-padding-top: $header-height;
 
   @include from(sm) {
     font-size: 112.5%;
+  }
+
+  // Native form controls and scrollbars follow the theme
+  @include themed {
+    color-scheme: theme-color(color-scheme);
   }
 }
 
@@ -22,16 +26,22 @@ body {
   min-height: 100vh;
   margin: 0;
   font-size: 1rem;
-  color: $color-text;
   overflow-wrap: break-word;
   font-kerning: normal;
   font-feature-settings: "kern", "liga", "clig", "calt";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  @include themed {
+    color: theme-color(text);
+    background-color: theme-color(body-background);
+  }
 }
 
 a {
-  color: $color-link;
+  @include themed {
+    color: theme-color(link);
+  }
 }
 
 img,
@@ -147,11 +157,14 @@ hr {
   margin: 0 0 calc($spacing - 1px);
   padding: 0;
   border: none;
-  background: hsl(0deg 0% 0% / 20%);
+
+  @include themed {
+    background: theme-color(rule);
+  }
 }
 
 abbr[title] {
-  border-bottom: 1px dotted hsl(0deg 0% 0% / 50%);
+  border-bottom: 1px dotted;
   cursor: help;
   text-decoration: none;
 }
@@ -180,9 +193,13 @@ table {
 th,
 td {
   text-align: left;
-  border-bottom: 1px solid $color-divider;
+  border-bottom: 1px solid;
   font-feature-settings: "tnum";
   padding: 0.725rem 0.9667rem calc(0.725rem - 1px);
+
+  @include themed {
+    border-color: theme-color(divider);
+  }
 
   &:first-child {
     padding-left: 0;
@@ -212,7 +229,10 @@ samp {
 code {
   padding-block: 0.2em;
   border-radius: $radius;
-  background-color: $color-code-background;
+
+  @include themed {
+    background-color: theme-color(code-background);
+  }
 
   &::before,
   &::after {
@@ -224,11 +244,14 @@ code {
 pre {
   font-size: 0.85rem;
   line-height: 1.42;
-  background: $color-subtle-background;
   border-radius: $radius;
   overflow: auto;
   overflow-wrap: normal;
   padding: $spacing;
+
+  @include themed {
+    background: theme-color(subtle-background);
+  }
 
   code {
     background: none;
@@ -239,4 +262,10 @@ pre {
       content: "";
     }
   }
+}
+
+/* Icons */
+
+.tech-icon {
+  @include logo-backing;
 }

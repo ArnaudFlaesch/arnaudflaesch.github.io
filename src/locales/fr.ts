@@ -9,6 +9,7 @@ const fr = {
   "BLOG.LABEL": "Blog",
   "PROJECTS.LABEL": "Projets",
   "CONTACT.LABEL": "Contact",
+  "THEME.TOGGLE": "Thème sombre",
   "LINKEDIN.PROFILE": "Profil LinkedIn",
   "GITHUB.PROFILE": "Profil GitHub",
   "SCRUM.ORG.PROFILE": "Profil Scrum.org",

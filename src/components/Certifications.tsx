@@ -1,4 +1,4 @@
-import Tooltip from "@mui/material/Tooltip";
+import ImageTooltip from "~/components/ImageTooltip";
 import DetailBlock from "~/components/DetailBlock";
 import { certificationsData } from "~/data/CertificationData";
 import type { Locale } from "~/data/SiteData";
@@ -24,9 +24,13 @@ export default function Certifications({ locale }: { locale: Locale }) {
           <div className="certifications-logos">
             {certifications.map(({ name, badgeLink, imagePath }) => (
               <a key={name} href={badgeLink} target="_blank" rel="noopener noreferrer">
-                <Tooltip title={t(name, locale)}>
-                  <img src={imagePath} width={imageSize} height={imageHeight} alt={t(name, locale)} />
-                </Tooltip>
+                <ImageTooltip
+                  title={t(name, locale)}
+                  src={imagePath}
+                  width={imageSize}
+                  height={imageHeight}
+                  alt={t(name, locale)}
+                />
               </a>
             ))}
           </div>

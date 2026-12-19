@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "sass:selector";
 @use "variables" as *;
 
 // Applies the content from the given breakpoint and up: @include from(md) { ... }
@@ -24,4 +25,67 @@
 @mixin unstyled-link {
   color: inherit;
   text-decoration: none;
+}
+
+/* Theming */
+
+$-current-theme: $default-theme;
+
+// Value of the theme being written by the themed mixin. Fails the build on an unknown key.
+@function theme-color($key) {
+  $colors: map.get($themes, $-current-theme);
+
+  @if not map.has-key($colors, $key) {
+    @error "Unknown theme color `#{$key}` for theme `#{$-current-theme}`.";
+  }
+
+  @return map.get($colors, $key);
+}
+
+// Writes the content once per theme, with theme-color() returning that theme's values:
+// as-is for the default theme, under `:root.<theme>-mode &` for the others.
+// The theme class is set on <html> by the inline script of the root layout (see utils/theme.ts).
+@mixin themed {
+  @each $theme in map.keys($themes) {
+    $-current-theme: $theme !global;
+
+    @if $theme == $default-theme {
+      @content;
+    } @else {
+      @include in-theme($theme) {
+        @content;
+      }
+    }
+  }
+
+  $-current-theme: $default-theme !global;
+}
+
+// Applies the content only when the given non-default theme is active, for differences that are not colors.
+// Inside the root element (html, :root) the theme class is added to the selector itself instead of an ancestor.
+@mixin in-theme($theme) {
+  $theme-root: ":root.#{$theme}-mode";
+
+  @if "#{&}" == "html" or "#{&}" == ":root" {
+    @at-root #{selector.unify(&, $theme-root)} {
+      @content;
+    }
+  } @else {
+    #{$theme-root} & {
+      @content;
+    }
+  }
+}
+
+// Light backing behind images drawn for light backgrounds (logos, tool icons), so they stay readable in dark themes
+@mixin logo-backing {
+  border-radius: $radius;
+
+  @include themed {
+    background-color: theme-color(logo-background);
+  }
+
+  @include in-theme(dark) {
+    padding: $logo-backing-padding;
+  }
 }
