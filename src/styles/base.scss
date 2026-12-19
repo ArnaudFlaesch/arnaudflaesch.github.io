@@ -8,7 +8,7 @@
 }
 
 html {
-  font: 100%/1.45em $font-body;
+  font: 100%/1.65 $font-body;
   text-size-adjust: 100%;
   scroll-padding-top: $header-height;
 
@@ -19,6 +19,7 @@ html {
   // Native form controls and scrollbars follow the theme
   @include themed {
     color-scheme: theme-color(color-scheme);
+    scrollbar-color: theme-color(block-border) transparent;
   }
 }
 
@@ -32,15 +33,49 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  // Dotted grid, like a sheet of graph paper
+  background-size: 1.5rem 1.5rem;
+  background-attachment: fixed;
+
   @include themed {
     color: theme-color(text);
     background-color: theme-color(body-background);
+    background-image: radial-gradient(theme-color(grid-dot) 1px, transparent 1px);
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
   }
 }
 
 a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color $transition-duration ease;
+
   @include themed {
     color: theme-color(link);
+
+    &:hover {
+      color: theme-color(link-hover);
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid;
+  outline-offset: 2px;
+
+  @include themed {
+    outline-color: theme-color(accent);
+  }
+}
+
+::selection {
+  @include themed {
+    background-color: theme-color(accent-soft);
   }
 }
 
@@ -62,11 +97,14 @@ h2,
 h3 {
   margin: 0 0 $spacing;
   padding: 0;
-  color: inherit;
   font-family: $font-heading;
   font-weight: bold;
   text-rendering: optimizelegibility;
-  line-height: 1.1;
+  line-height: 1.2;
+
+  @include themed {
+    color: theme-color(heading-link);
+  }
 }
 
 h1,
@@ -75,11 +113,11 @@ h3,
 h4,
 h5,
 h6 {
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 
 h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
 }
 
 h2 {
@@ -177,10 +215,6 @@ textarea {
   margin: 0;
 }
 
-footer {
-  margin-top: $spacing-lg;
-}
-
 /* Tables */
 
 table {
@@ -244,13 +278,15 @@ code {
 pre {
   font-size: 0.85rem;
   line-height: 1.42;
-  border-radius: $radius;
+  border: 1px solid;
+  border-radius: $radius-lg;
   overflow: auto;
   overflow-wrap: normal;
   padding: $spacing;
 
   @include themed {
-    background: theme-color(subtle-background);
+    border-color: theme-color(block-border);
+    background: theme-color(code-background);
   }
 
   code {
@@ -264,8 +300,44 @@ pre {
   }
 }
 
-/* Icons */
+/* Language and tool pills */
 
-.tech-icon {
-  @include logo-backing;
+.tech-pill {
+  @include ui-font;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.3rem;
+  border: 1px solid;
+  border-radius: $radius-pill;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: border-color $transition-duration ease;
+
+  @include themed {
+    border-color: theme-color(block-border);
+    background-color: theme-color(block-title-background);
+
+    &:hover {
+      border-color: theme-color(accent);
+    }
+  }
+
+  img {
+    @include logo-backing;
+
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: contain;
+  }
+}
+
+// Wrapping row of pills
+.tech-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
 }

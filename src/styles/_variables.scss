@@ -8,76 +8,134 @@ $default-theme: light;
 $themes: (
   light: (
     color-scheme: light,
-    text: #2e353f,
-    text-muted: #4b4545,
-    heading-link: $color-black,
-    link: #005b99,
-    body-background: #dfdddd,
-    header-background: #2c77a8,
-    header-text: $color-black,
-    nav-active: #8bb3cc,
-    nav-hover: $color-white,
-    block-border: #1f5099,
-    block-background: #a8c9d4,
-    block-title-background: #96c5d4,
-    code-background: #f5f2f0,
-    subtle-background: hsl(0deg 0% 0% / 4%),
-    divider: hsl(0deg 0% 0% / 12%),
-    rule: hsl(0deg 0% 0% / 20%),
-    input-background: $color-white,
-    input-border: #ccc,
-    button-text: $color-white,
-    disabled: #ccc,
-    shadow: $color-black,
+    text: #1f2328,
+    text-muted: #57606a,
+    heading-link: #0d1117,
+    link: #0550ae,
+    link-hover: #033d8b,
+    accent: #1a7f37,
+    accent-soft: hsl(137deg 60% 30% / 12%),
+    body-background: #e4e7eb,
+    grid-dot: hsl(215deg 25% 20% / 9%),
+    header-gradient-start: #161b22,
+    header-gradient-end: #1f2630,
+    header-text: #e6edf3,
+    nav-active: hsl(137deg 55% 45% / 22%),
+    nav-hover: hsl(0deg 0% 100% / 8%),
+    nav-active-text: #56d364,
+    block-border: #c4cad1,
+    block-background: #eef0f3,
+    block-title-background: #e3e6ea,
+    window-bar: #dde1e6,
+    card-shadow: (
+      0 1px 2px hsl(215deg 30% 20% / 6%),
+      0 4px 14px hsl(215deg 30% 20% / 7%)
+    ),
+    card-shadow-hover: (
+      0 2px 4px hsl(215deg 30% 20% / 8%),
+      0 12px 28px hsl(215deg 30% 20% / 13%)
+    ),
+    code-background: #dde1e6,
+    subtle-background: hsl(215deg 30% 20% / 5%),
+    divider: hsl(215deg 25% 20% / 14%),
+    rule: hsl(215deg 25% 20% / 20%),
+    input-background: #f3f5f7,
+    input-border: #b8c0c8,
+    button-text: #fff,
+    disabled: #b8c0c8,
     logo-background: transparent,
     icon-ring: transparent,
-    toggle-track: hsl(0deg 0% 100% / 25%),
-    toggle-track-hover: hsl(0deg 0% 100% / 40%),
-    toggle-thumb: $color-white,
+    syntax-keyword: #8250df,
+    syntax-string: #0a3069,
+    syntax-property: #953800,
+    syntax-comment: #57606a,
+    toggle-track: hsl(0deg 0% 100% / 12%),
+    toggle-track-hover: hsl(0deg 0% 100% / 20%),
+    toggle-thumb: #fff,
     toggle-sun-icon: #b45309,
     // active: on the thumb
-    toggle-moon-icon: #0f2b3d
+    toggle-moon-icon: #8b949e
   ),
   dark: (
     color-scheme: dark,
-    text: #d6dbe1,
-    text-muted: #a9b1ba,
+    text: #c9d1d9,
+    text-muted: #8b949e,
     heading-link: #e6edf3,
-    link: #6cb6ff,
-    body-background: #1b1f24,
-    header-background: #173d57,
+    link: #58a6ff,
+    link-hover: #79c0ff,
+    accent: #3fb950,
+    accent-soft: hsl(137deg 55% 45% / 15%),
+    body-background: #0d1117,
+    grid-dot: hsl(0deg 0% 100% / 6%),
+    header-gradient-start: #010409,
+    header-gradient-end: #0d1117,
     header-text: #e6edf3,
-    nav-active: #2b6489,
-    nav-hover: #3d7ba3,
-    block-border: #3d6fb6,
-    block-background: #222e38,
-    block-title-background: #2a3b48,
-    code-background: #2d333b,
-    subtle-background: hsl(0deg 0% 100% / 6%),
-    divider: hsl(0deg 0% 100% / 15%),
-    rule: hsl(0deg 0% 100% / 25%),
-    input-background: #22272e,
-    input-border: #4b545e,
+    nav-active: hsl(137deg 55% 45% / 18%),
+    nav-hover: hsl(0deg 0% 100% / 7%),
+    nav-active-text: #56d364,
+    block-border: #30363d,
+    block-background: #161b22,
+    block-title-background: #1c2128,
+    window-bar: #1c2128,
+    card-shadow: (
+      0 1px 2px hsl(0deg 0% 0% / 40%),
+      0 4px 14px hsl(0deg 0% 0% / 25%)
+    ),
+    card-shadow-hover: (
+      0 2px 4px hsl(0deg 0% 0% / 45%),
+      0 12px 28px hsl(0deg 0% 0% / 40%)
+    ),
+    code-background: #1c2128,
+    subtle-background: hsl(0deg 0% 100% / 4%),
+    divider: hsl(0deg 0% 100% / 10%),
+    rule: hsl(0deg 0% 100% / 18%),
+    input-background: #0d1117,
+    input-border: #30363d,
     button-text: #0d1117,
-    disabled: #4b545e,
-    shadow: hsl(0deg 0% 100% / 30%),
+    disabled: #30363d,
     logo-background: #e6edf3,
     icon-ring: hsl(0deg 0% 100% / 45%),
-    toggle-track: hsl(0deg 0% 0% / 30%),
-    toggle-track-hover: hsl(0deg 0% 0% / 45%),
+    syntax-keyword: #d2a8ff,
+    syntax-string: #a5d6ff,
+    syntax-property: #ffa657,
+    syntax-comment: #8b949e,
+    toggle-track: hsl(0deg 0% 100% / 8%),
+    toggle-track-hover: hsl(0deg 0% 100% / 14%),
     toggle-thumb: #e6edf3,
-    toggle-sun-icon: #a9c4d6,
-    toggle-moon-icon: #173d57 // active: on the thumb
+    toggle-sun-icon: #8b949e,
+    toggle-moon-icon: #0d1117 // active: on the thumb
   )
 );
 
+// Window title bar dots (close, minimize, maximize): the same in both themes
+$window-dot-colors: (#ff5f57, #febc2e, #28c840);
+
+// Terminal of the home page: dark in both themes, like a real one
+$terminal-background: #010409;
+$terminal-bar-background: #161b22;
+$terminal-border: #30363d;
+$terminal-text: #c9d1d9;
+$terminal-muted: #8b949e;
+$terminal-prompt: #56d364;
+$terminal-link: #79c0ff;
+
 /* Fonts */
 
-$font-body: georgia, serif;
-$font-heading:
-  -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen, ubuntu, cantarell, "Fira Sans", "Droid Sans",
-  "Helvetica Neue", sans-serif;
-$font-mono: sfmono-regular, consolas, "Roboto Mono", "Droid Sans Mono", "Liberation Mono", menlo, courier, monospace;
+// Monospace for headings and interface text, sans-serif for prose. System fonts only: nothing to download.
+$font-mono:
+  "JetBrains Mono", "Cascadia Code", "Fira Code", "SF Mono", sfmono-regular, consolas, "Roboto Mono", "Liberation Mono",
+  menlo, monospace;
+$font-body:
+  system-ui,
+  -apple-system,
+  "Segoe UI",
+  roboto,
+  "Helvetica Neue",
+  "Noto Sans",
+  "Liberation Sans",
+  arial,
+  sans-serif;
+$font-heading: $font-mono;
 
 /* Spacing and sizes */
 
@@ -88,6 +146,9 @@ $spacing-md: 1rem;
 $spacing-lg: 2rem;
 $spacing-xl: 3rem;
 $radius: 4px;
+$radius-lg: 0.5rem;
+$radius-pill: 999px;
+$transition-duration: 0.2s;
 $header-icon-size: 1.75rem;
 $theme-toggle-padding: 3px;
 $theme-toggle-thumb-size: 1.625rem;

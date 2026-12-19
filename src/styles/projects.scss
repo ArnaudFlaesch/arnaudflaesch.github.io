@@ -17,19 +17,32 @@
 
 .repository-widget-container {
   @include flex-column($spacing-sm);
+  @include card;
+  @include card-hover;
 
-  padding: $spacing-sm;
-  border-radius: $radius;
-
-  @include themed {
-    box-shadow: 0 0 5px theme-color(shadow);
-  }
+  padding: $spacing-md $spacing-md $spacing-lg;
 
   .repository-widget-title {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: $spacing-sm;
+    padding-bottom: $spacing-sm;
+    border-bottom: 1px solid;
+
+    @include themed {
+      border-color: theme-color(divider);
+    }
+
+    h3 {
+      min-width: 0;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    h3 a {
+      text-decoration: none;
+    }
 
     img {
       @include logo-backing;
@@ -40,7 +53,21 @@
 .technical-stack {
   @include flex-column($spacing-md);
 
-  margin: $spacing-sm 0;
+  margin: $spacing-sm 0 0;
+
+  // Section labels
+  > div:nth-child(odd) {
+    @include ui-font;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    @include themed {
+      color: theme-color(text-muted);
+    }
+  }
 
   .repository-icons {
     display: flex;
@@ -50,11 +77,12 @@
 
   .languages-container {
     display: flex;
+    gap: 2px;
     overflow: hidden;
-    border-radius: $spacing-sm;
+    border-radius: $radius-pill;
   }
 
   .language-edge {
-    height: 1.5em;
+    height: 0.6rem;
   }
 }

@@ -16,8 +16,15 @@
   top: 0;
   z-index: 1000;
 
+  @include ui-font;
+
+  border-bottom: 1px solid;
+
+  // Dark in both themes, like a terminal
   @include themed {
-    background-color: theme-color(header-background);
+    border-color: theme-color(block-border);
+    background-image: linear-gradient(120deg, theme-color(header-gradient-start), theme-color(header-gradient-end));
+    box-shadow: theme-color(card-shadow);
   }
 }
 
@@ -51,11 +58,25 @@
   h1 {
     grid-area: title;
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     white-space: nowrap;
 
     @include from(md) {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
+    }
+
+    // Terminal prompt badge before the name
+    a::before {
+      margin-right: 0.5em;
+      padding: 0 0.3em;
+      border: 1px solid;
+      border-radius: $radius;
+      font-size: 0.8em;
+      content: ">_";
+
+      @include themed {
+        color: theme-color(nav-active-text);
+      }
     }
   }
 }
@@ -72,6 +93,7 @@
 
   @include from(md) {
     justify-content: flex-end;
+    align-items: center;
     gap: $spacing-xs;
   }
 
@@ -84,27 +106,30 @@
     gap: 0.1rem;
     min-width: 0;
     padding: $spacing-xs 0;
-    border-radius: $radius $radius 0 0;
+    border-radius: $radius-lg $radius-lg 0 0;
     font-size: 0.75rem;
-    transition: background-color 0.15s ease-in-out;
+    transition: background-color $transition-duration ease;
 
+    // From md: links written as relative paths (./cv), without icons
     @include from(md) {
       flex: 0 1 auto;
       flex-direction: row;
-      gap: $spacing-sm;
-      padding: 0 $spacing-sm;
-      border-radius: 0;
-      font-size: 1rem;
-    }
-
-    @include from(lg) {
-      padding: 0 $spacing-md;
+      align-self: center;
+      height: 2.25rem;
+      padding: 0 0.75rem;
+      border-radius: $radius;
+      font-size: 0.9rem;
+      text-transform: lowercase;
     }
 
     svg {
       flex-shrink: 0;
       width: 1.5rem;
       height: 1.5rem;
+
+      @include from(md) {
+        display: none;
+      }
     }
 
     .nav-label {
@@ -112,10 +137,18 @@
       max-width: 100%;
       text-overflow: ellipsis;
       white-space: nowrap;
+
+      @include from(md) {
+        &::before {
+          opacity: 0.6;
+          content: "./";
+        }
+      }
     }
 
     @include themed {
       &.active {
+        color: theme-color(nav-active-text);
         background-color: theme-color(nav-active);
       }
 
@@ -277,11 +310,68 @@
   @include flex-column;
 }
 
+// Markdown-like titles: "# Page title_" with a blinking cursor, "## Section"
+#page-header {
+  @include blinking-cursor;
+
+  margin-bottom: 0;
+
+  &::before {
+    content: "# ";
+
+    @include themed {
+      color: theme-color(accent);
+    }
+  }
+}
+
+#site-content h2::before {
+  content: "## ";
+
+  @include themed {
+    color: theme-color(syntax-keyword);
+  }
+}
+
+// Page description written as a code comment
 #page-description {
   margin: $spacing-md 0 $spacing-xl;
+  font-size: 1.05rem;
 
   @include below(md) {
     margin: $spacing-sm 0 $spacing-lg;
+  }
+
+  @include themed {
+    color: theme-color(text-muted);
+  }
+
+  &::before {
+    @include ui-font;
+
+    content: "// ";
+
+    @include themed {
+      color: theme-color(syntax-comment);
+    }
+  }
+}
+
+#site-page > footer {
+  @include ui-font;
+
+  &::before {
+    content: "// ";
+  }
+
+  margin-top: $spacing-xl;
+  padding-top: $spacing-md;
+  border-top: 1px solid;
+  font-size: 0.8rem;
+
+  @include themed {
+    border-color: theme-color(divider);
+    color: theme-color(text-muted);
   }
 }
 
@@ -294,10 +384,20 @@
   justify-content: center;
   gap: $spacing-md;
 
+  // From md: a card in the sidebar, kept in view while scrolling long pages
   @include from(md) {
+    @include card;
+
     flex-direction: column;
     align-items: stretch;
     gap: $spacing;
+    padding: $spacing-lg $spacing-md;
+
+    // Only when the whole card fits on screen
+    @media (height >= 56rem) {
+      position: sticky;
+      top: calc($header-height + $spacing-lg);
+    }
   }
 }
 
@@ -317,6 +417,13 @@
   border-radius: 50%;
   object-fit: cover;
 
+  // Ring around the picture: a gap of the card color, then the accent
+  @include themed {
+    box-shadow:
+      0 0 0 3px theme-color(block-background),
+      0 0 0 5px theme-color(accent);
+  }
+
   @include from(md) {
     width: 105px;
     height: 100px;
@@ -327,21 +434,32 @@
   @include flex-column($spacing-lg);
 }
 
+// Job, company and city as a JSON object, one indented entry per line
 #profile-info {
-  @include flex-column($spacing-sm);
+  margin: 0;
+  padding: $spacing-sm $spacing-md;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
 
   @include below(md) {
     display: none;
   }
 
-  > * {
-    display: flex;
-    align-items: flex-start;
+  .json-entry {
+    display: block;
+    padding-left: 1.5em;
+    text-indent: -0.5em; // long values wrap under the key
   }
 
-  .profile-icon {
-    flex-shrink: 0;
-    margin-right: $spacing-md;
+  @include themed {
+    .json-key {
+      color: theme-color(syntax-property);
+    }
+
+    .json-string {
+      color: theme-color(syntax-string);
+    }
   }
 }
 
@@ -357,14 +475,42 @@
 
   @include from(md) {
     flex-direction: column;
-    gap: $spacing-md;
+    gap: $spacing-xs;
+    padding-top: $spacing-md;
+    border-top: 1px solid;
     font-size: 0.9rem;
+
+    @include themed {
+      border-color: theme-color(divider);
+    }
   }
 
   .social-link {
     display: flex;
     align-items: center;
     color: inherit;
+    transition:
+      background-color $transition-duration ease,
+      transform $transition-duration ease;
+
+    @include below(md) {
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    // From md: a full-width row highlighted on hover
+    @include from(md) {
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $radius-pill;
+      text-decoration: none;
+
+      @include themed {
+        &:hover {
+          background-color: theme-color(accent-soft);
+        }
+      }
+    }
 
     img {
       flex-shrink: 0;

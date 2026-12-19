@@ -23,20 +23,37 @@
   column-gap: $spacing-md;
 }
 
-#job-list .cv-button {
-  margin: 0 auto;
+// "Show more" button below the experiences and formations lists
+.cv-button {
+  @include ui-font;
+
+  margin: $spacing-xs auto 0;
+  padding: 0.45rem 1.25rem;
+  border: 1px solid;
+  border-radius: $radius-pill;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    border-color: theme-color(accent);
+    color: theme-color(link);
+    background-color: transparent;
+
+    &:hover {
+      background-color: theme-color(accent-soft);
+    }
+  }
 }
 
 // Two-column block: title on the left, details on the right. Stacked below md.
 .detail-block {
+  @include card;
+
   display: flex;
   flex-direction: column;
-  border: 2px solid;
-
-  @include themed {
-    border-color: theme-color(block-border);
-    background-color: theme-color(block-background);
-  }
+  overflow: hidden;
 
   @include from(md) {
     flex-direction: row;
@@ -45,7 +62,7 @@
   .block-title {
     @include flex-column;
 
-    padding: $spacing-sm;
+    padding: $spacing-md;
     border-bottom: 1px solid;
 
     @include themed {
@@ -72,7 +89,11 @@
   .detail-info {
     flex: 1 1 75%;
     min-width: 0;
-    padding: $spacing-sm;
+    padding: $spacing-md;
+
+    @include from(md) {
+      padding: $spacing-md $spacing-lg;
+    }
   }
 }
 
@@ -93,8 +114,20 @@
 
   .job-period,
   .job-location {
-    font-size: small;
-    font-weight: bold;
+    @include ui-font;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+
+    @include themed {
+      color: theme-color(text-muted);
+    }
+  }
+
+  .job-period svg {
+    width: 1rem;
+    height: 1rem;
   }
 
   .job-period {
@@ -124,7 +157,11 @@
 }
 
 .job-details-content h3 {
-  text-align: center;
+  margin-bottom: $spacing-sm;
+
+  @include below(md) {
+    text-align: center;
+  }
 }
 
 .certifications-logos {

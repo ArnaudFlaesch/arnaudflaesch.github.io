@@ -21,21 +21,34 @@
   flex: 1;
 
   label {
+    @include ui-font;
+
     display: block;
     margin-bottom: $spacing-xs;
+    font-size: 0.85rem;
+    font-weight: 600;
   }
 
   input,
   textarea {
     width: 100%;
-    padding: $spacing-sm;
+    padding: 0.6rem 0.8rem;
     border: 1px solid;
-    border-radius: $radius;
+    border-radius: $radius-lg;
+    transition:
+      border-color $transition-duration ease,
+      box-shadow $transition-duration ease;
 
     @include themed {
       border-color: theme-color(input-border);
       color: theme-color(text);
       background-color: theme-color(input-background);
+
+      &:focus {
+        border-color: theme-color(accent);
+        outline: none;
+        box-shadow: 0 0 0 3px theme-color(accent-soft);
+      }
     }
   }
 
@@ -45,16 +58,36 @@
 }
 
 #submit-button {
+  @include ui-font;
+
   width: 100%;
   margin: 0 auto;
-  padding: $spacing-sm 1.5rem;
+  padding: 0.65rem 2rem;
   border: none;
   border-radius: $radius;
+  font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color $transition-duration ease,
+    transform $transition-duration ease;
 
   @include themed {
     color: theme-color(button-text);
     background-color: theme-color(link);
+    box-shadow: theme-color(card-shadow);
+
+    &:hover:enabled {
+      background-color: theme-color(link-hover);
+    }
+  }
+
+  &:hover:enabled {
+    transform: translateY(-1px);
+  }
+
+  // Runs like a command
+  &::before {
+    content: "> ";
   }
 
   @include from(sm) {
