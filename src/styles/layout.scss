@@ -1,288 +1,299 @@
 @use "variables" as *;
+@use "mixins" as *;
 
 /* Page frame: sticky header, profile sidebar and page content */
 
 #site-container {
+  @include flex-column;
+
+  min-height: 100vh;
+}
+
+/* Header */
+
+#fixed-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: $color-header-background;
+}
+
+// Mobile: name and language switch on the first row, navigation spanning the second row.
+// From md: name, navigation and language switch on a single row.
+#portfolio-header {
+  display: grid;
+  grid-template:
+    "title language" auto
+    "nav nav" auto / 1fr auto;
+  align-items: center;
+  column-gap: $spacing-md;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: $spacing-xs $spacing-sm 0;
+
+  @include from(md) {
+    grid-template: "title nav language" $header-height / auto 1fr auto;
+    column-gap: $spacing-lg;
+    padding: 0 $spacing-lg;
+  }
+
+  a {
+    @include unstyled-link;
+
+    color: $color-header-text;
+  }
+
+  h1 {
+    grid-area: title;
+    margin: 0;
+    font-size: 1.25rem;
+    white-space: nowrap;
+
+    @include from(md) {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+#right-navbar {
+  grid-area: nav;
+  align-self: stretch;
+}
+
+#url-list {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   height: 100%;
 
-  #fixed-header {
-    position: sticky;
-    top: 0;
-    z-index: 9999;
-    flex: 0 0 4.5rem;
-    background-color: $color-header-background;
+  @include from(md) {
+    justify-content: flex-end;
+    gap: $spacing-xs;
+  }
 
-    #portfolio-header {
-      display: flex;
-      justify-content: space-between;
-      place-items: center;
-      column-gap: 1em;
-      height: 100%;
-      padding: 0 3em;
+  > a {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    min-width: 0;
+    padding: $spacing-xs 0;
+    border-radius: $radius $radius 0 0;
+    font-size: 0.75rem;
+    transition: background-color 0.15s ease-in-out;
 
-      a {
-        display: flex;
-        column-gap: 0.5em;
-        width: fit-content;
-        color: $color-header-text;
-        text-decoration: none;
-      }
+    @include from(md) {
+      flex: 0 1 auto;
+      flex-direction: row;
+      gap: $spacing-sm;
+      padding: 0 $spacing-sm;
+      border-radius: 0;
+      font-size: 1rem;
+    }
 
-      svg {
-        width: 30px;
-      }
+    @include from(lg) {
+      padding: 0 $spacing-md;
+    }
 
-      h1 {
-        flex: 2 2 40%;
-        margin: auto 0 auto 2em;
-        font-size: x-large;
+    svg {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
 
-        @media (700px <= width <= 1150px) {
-          flex: 1 2 20%;
-          margin: unset;
-        }
+    .nav-label {
+      overflow: hidden;
+      max-width: 100%;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-        @media (width <= 700px) {
-          flex: 1 2 20%;
-          margin-left: 0.5em;
-        }
-      }
+    &.active {
+      background-color: $color-nav-active;
+    }
 
-      #right-navbar {
-        display: flex;
-        flex-basis: 70%;
-        height: 100%;
+    &:hover,
+    &:focus-visible {
+      background-color: $color-white;
+    }
+  }
+}
 
-        #url-list {
-          display: flex;
-          flex: 1 1 50%;
-          flex-wrap: wrap;
-          height: 100%;
+#switch-language {
+  grid-area: language;
 
-          > a {
-            flex: 1;
-            align-items: center;
-            padding: 0 0.5em;
-            border-radius: 2%;
+  button {
+    display: flex;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: $radius;
+    background: none;
+    cursor: pointer;
 
-            svg {
-              margin-right: 0.5em;
-            }
-
-            &.active {
-              background-color: $color-nav-active;
-            }
-
-            &:hover {
-              background-color: white;
-            }
-
-            @media (width >= 950px) {
-              justify-content: center;
-            }
-
-            @media (width <= 700px) {
-              column-gap: 0.2em;
-              padding: 0;
-
-              svg {
-                width: 1.5em;
-                height: 2em;
-              }
-            }
-          }
-
-          @media (width <= 700px) {
-            column-gap: 0.2em;
-          }
-        }
-
-        #switch-language {
-          margin: auto 0;
-
-          img {
-            min-width: 100%;
-            min-height: 2em;
-          }
-        }
-
-        @media (width >= 950px) {
-          flex: 2 1 60%;
-          column-gap: 2.2em;
-        }
-
-        @media (width <= 700px) {
-          flex: 2 1 80%;
-        }
-      }
-
-      @media (width <= 700px) {
-        column-gap: 0.5em;
-        padding: 0 0.5em;
-      }
+    &:hover,
+    &:focus-visible {
+      border-color: $color-white;
     }
   }
 
-  #site-body {
-    display: flex;
-    flex: 1 0 calc(100% - 4.5rem);
-    padding: 2em 5em;
-    overflow-y: auto;
+  img {
+    width: auto;
+    height: 1.75rem;
+  }
+}
 
+/* Body: profile sidebar and page content */
+
+// Mobile: profile on top of the content. From md: profile in a fixed-width sidebar.
+#site-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-lg;
+  width: 100%;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: $spacing-md $spacing-md $spacing-lg;
+
+  @include from(md) {
+    grid-template-columns: $sidebar-width minmax(0, 1fr);
+    gap: $spacing-xl;
+    padding: $spacing-lg;
+  }
+
+  // Blog posts: narrower reading column, profile hidden on small screens
+  &.blog-view {
     #profile-container {
-      flex: 0 1 20%;
-
-      #profile-bio {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5em;
-
-        #avatar-link {
-          width: fit-content;
-          margin: 0 auto;
-
-          #bio-avatar {
-            width: 105px;
-            height: 100px;
-            margin: 0 auto;
-            border-radius: 50%;
-          }
-        }
-
-        #profile {
-          display: flex;
-          flex-direction: column;
-          row-gap: 2em;
-          margin: 0 auto;
-
-          #profile-info {
-            display: flex;
-            flex-direction: column;
-            row-gap: 0.5em;
-            justify-content: center;
-            margin-left: 0.3em;
-
-            > * {
-              display: flex;
-            }
-
-            .profile-icon {
-              margin-right: 1rem;
-            }
-
-            @media (width <= 700px) {
-              display: none;
-            }
-          }
-
-          #social-links {
-            display: flex;
-            flex-direction: column;
-            gap: 1em 0.5em;
-            font-size: 0.9rem;
-
-            .social-link {
-              display: flex;
-              align-items: center;
-              color: unset;
-
-              img {
-                border-radius: 50%;
-              }
-
-              span {
-                margin-left: 1rem;
-
-                @media (width <= 700px) {
-                  display: none;
-                }
-              }
-            }
-
-            @media (width <= 700px) {
-              flex-direction: row;
-              justify-content: center;
-              gap: 1em;
-            }
-          }
-
-          @media (width <= 700px) {
-            display: grid;
-            gap: 0.5em;
-            justify-items: center;
-          }
-        }
-      }
-
-      @media (width <= 700px) {
-        flex-basis: 10%;
+      @include below(md) {
+        display: none;
       }
     }
 
-    #site-page {
-      display: flex;
-      flex: 0 0 80%;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 0 5%;
+    #site-content {
+      max-width: $article-max-width;
+    }
+  }
+}
 
-      #site-content {
-        display: flex;
-        flex-direction: column;
+#site-page {
+  @include flex-column;
 
-        #page-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: first baseline;
+  justify-content: space-between;
+  min-width: 0;
+}
 
-          @media (width <= 700px) {
-            margin-top: 0;
-          }
-        }
+#site-content {
+  @include flex-column;
+}
 
-        #page-description {
-          margin: 1em 0 3em;
+#page-description {
+  margin: $spacing-md 0 $spacing-xl;
 
-          @media (width <= 700px) {
-            margin: 0.5em 0 2em;
-          }
-        }
+  @include below(md) {
+    margin: $spacing-sm 0 $spacing-lg;
+  }
+}
 
-        @media (width <= 700px) {
-          padding: 0 1em;
-        }
-      }
+/* Profile sidebar */
 
-      @media (width <= 700px) {
-        flex-basis: 90%;
-        max-width: 100%;
-        margin-top: 2em;
-        padding: 0.2em;
+// Mobile: small avatar next to a row of social icons. From md: stacked column with labels.
+#profile-bio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+
+  @include from(md) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: $spacing;
+  }
+}
+
+#avatar-link {
+  flex-shrink: 0;
+  width: fit-content;
+
+  @include from(md) {
+    margin: 0 auto;
+  }
+}
+
+#bio-avatar {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  object-fit: cover;
+
+  @include from(md) {
+    width: 105px;
+    height: 100px;
+  }
+}
+
+#profile {
+  @include flex-column($spacing-lg);
+}
+
+#profile-info {
+  @include flex-column($spacing-sm);
+
+  @include below(md) {
+    display: none;
+  }
+
+  > * {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .profile-icon {
+    flex-shrink: 0;
+    margin-right: $spacing-md;
+  }
+}
+
+#social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing-sm;
+
+  @include from(sm) {
+    gap: $spacing-sm $spacing-md;
+  }
+
+  @include from(md) {
+    flex-direction: column;
+    gap: $spacing-md;
+    font-size: 0.9rem;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    color: inherit;
+
+    img {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+
+      @include from(md) {
+        width: 35px;
+        height: 35px;
       }
     }
 
-    // Blog posts use a wider content column, and hide the profile on small screens
-    &.blog-view {
-      #site-page {
-        max-width: 80%;
+    span {
+      margin-left: $spacing-md;
 
-        @media (width <= 700px) {
-          max-width: 100%;
-        }
+      @include below(md) {
+        display: none;
       }
-
-      #profile-container {
-        @media (width <= 700px) {
-          display: none;
-        }
-      }
-    }
-
-    @media (width <= 700px) {
-      flex-direction: column;
-      padding: 1em 1em 2em;
     }
   }
 }

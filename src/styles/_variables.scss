@@ -1,18 +1,50 @@
+/* Colors */
+
 $color-text: #2e353f;
+$color-text-muted: #4b4545;
 $color-link: #005b99;
+$color-white: #fff;
+$color-black: #000;
 $color-body-background: #dfdddd;
 $color-header-background: #2c77a8;
-$color-header-text: black;
+$color-header-text: $color-black;
 $color-nav-active: #8bb3cc;
 $color-block-border: #1f5099;
 $color-block-background: #a8c9d4;
 $color-block-title-background: #96c5d4;
 $color-code-background: #f5f2f0;
 $color-subtle-background: hsl(0deg 0% 0% / 4%);
+$color-divider: hsl(0deg 0% 0% / 12%);
+$color-input-border: #ccc;
+$color-disabled: #ccc;
 $color-rss: #c45500; // darkest RSS orange keeping a 4.5:1 contrast with white
+
+/* Fonts */
+
 $font-body: georgia, serif;
 $font-heading:
   -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen, ubuntu, cantarell, "Fira Sans", "Droid Sans",
   "Helvetica Neue", sans-serif;
 $font-mono: sfmono-regular, consolas, "Roboto Mono", "Droid Sans Mono", "Liberation Mono", menlo, courier, monospace;
+
+/* Spacing and sizes */
+
 $spacing: 1.45rem;
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+$radius: 4px;
+$header-height: 4.5rem;
+$sidebar-width: 15rem;
+$content-max-width: 75rem;
+$article-max-width: 50rem;
+
+/* Breakpoints (min widths, mobile first) */
+
+$breakpoints: (
+  sm: 600px,
+  md: 900px,
+  lg: 1200px
+);

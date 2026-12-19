@@ -34,23 +34,28 @@ export default function SiteHeader({ locale, pathname }: { locale: Locale; pathn
       <nav id="right-navbar">
         <div id="url-list">
           {NAV_LINKS.map(({ path, label, icon }) => (
-            <Link key={path} className={isActive(path) ? "active" : undefined} href={getLocalePath(path, locale)}>
+            <Link
+              key={path}
+              className={isActive(path) ? "active" : undefined}
+              aria-current={isActive(path) ? "page" : undefined}
+              href={getLocalePath(path, locale)}
+            >
               {icon}
-              {t(label, locale)}
+              <span className="nav-label">{t(label, locale)}</span>
             </Link>
           ))}
         </div>
-
-        <div id="switch-language">
-          <button type="button" onClick={() => router.push(getLocalePath(currentPath, otherLocale))}>
-            {otherLocale === "en" ? (
-              <img height={30} alt="us flag" src="/icons/languages/us-flag.png" />
-            ) : (
-              <img height={30} alt="french flag" src="/icons/languages/french-flag.png" />
-            )}
-          </button>
-        </div>
       </nav>
+
+      <div id="switch-language">
+        <button type="button" onClick={() => router.push(getLocalePath(currentPath, otherLocale))}>
+          {otherLocale === "en" ? (
+            <img height={30} alt="us flag" src="/icons/languages/us-flag.png" />
+          ) : (
+            <img height={30} alt="french flag" src="/icons/languages/french-flag.png" />
+          )}
+        </button>
+      </div>
     </div>
   );
 }

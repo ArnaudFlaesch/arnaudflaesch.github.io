@@ -1,51 +1,53 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 /* Projects page */
 
+// One card per row on mobile, two from md
 #projects-list {
-  display: flex;
-  flex-flow: row wrap;
-  gap: 3em;
-  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-lg;
 
-  .repository-widget-container {
+  @include from(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-xl;
+  }
+}
+
+.repository-widget-container {
+  @include flex-column($spacing-sm);
+
+  padding: $spacing-sm;
+  border-radius: $radius;
+  box-shadow: 0 0 5px $color-black;
+
+  .repository-widget-title {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+}
+
+.technical-stack {
+  @include flex-column($spacing-md);
+
+  margin: $spacing-sm 0;
+
+  .repository-icons {
     display: flex;
-    flex-direction: column;
-    flex-basis: calc(50% - 1.5em);
-    row-gap: 0.5em;
-    padding: 10px;
-    border-radius: 1%;
-    box-shadow: 0 0 5px black;
+    flex-wrap: wrap;
+    gap: 0.2em 0.8em;
+  }
 
-    .repository-widget-title {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-    }
+  .languages-container {
+    display: flex;
+    overflow: hidden;
+    border-radius: $spacing-sm;
+  }
 
-    .technical-stack {
-      display: flex;
-      flex-direction: column;
-      row-gap: 1em;
-      margin: 0.5em 0;
-
-      .repository-icons {
-        display: flex;
-        flex-flow: row wrap;
-        gap: 0.2em 0.8em;
-      }
-
-      .languages-container {
-        display: flex;
-        overflow: hidden;
-        border-radius: 0.5rem;
-
-        .language-edge {
-          height: 1.5em;
-        }
-      }
-    }
-
-    @media (width <= 850px) {
-      flex-basis: 100%;
-    }
+  .language-edge {
+    height: 1.5em;
   }
 }

@@ -1,0 +1,27 @@
+@use "sass:map";
+@use "variables" as *;
+
+// Applies the content from the given breakpoint and up: @include from(md) { ... }
+@mixin from($breakpoint) {
+  @media (width >= map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+// Applies the content below the given breakpoint: @include below(md) { ... }
+@mixin below($breakpoint) {
+  @media (width < map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin flex-column($gap: 0) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+@mixin unstyled-link {
+  color: inherit;
+  text-decoration: none;
+}

@@ -1,4 +1,5 @@
 @use "variables" as *;
+@use "mixins" as *;
 
 *,
 *::before,
@@ -7,19 +8,18 @@
 }
 
 html {
-  height: 100%;
-  font: 112.5%/1.45em $font-body;
+  font: 100%/1.45em $font-body;
   text-size-adjust: 100%;
   background-color: $color-body-background;
-  overflow-y: hidden;
+  scroll-padding-top: $header-height;
 
-  @media (width <= 480px) {
-    font-size: 100%;
+  @include from(sm) {
+    font-size: 112.5%;
   }
 }
 
 body {
-  height: 100%;
+  min-height: 100vh;
   margin: 0;
   font-size: 1rem;
   color: $color-text;
@@ -34,8 +34,14 @@ a {
   color: $color-link;
 }
 
-img {
+img,
+svg,
+video {
   max-width: 100%;
+}
+
+img {
+  height: auto;
   border-style: none;
 }
 
@@ -63,15 +69,15 @@ h6 {
 }
 
 h1 {
-  font-size: 2.25rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
 }
 
 h2 {
-  font-size: 1.6267rem;
+  font-size: clamp(1.4rem, 1.25rem + 0.75vw, 1.6267rem);
 }
 
 h3 {
-  font-size: 1.3832rem;
+  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.3832rem);
 }
 
 h4 {
@@ -159,7 +165,7 @@ textarea {
 }
 
 footer {
-  margin-top: 2em;
+  margin-top: $spacing-lg;
 }
 
 /* Tables */
@@ -174,7 +180,7 @@ table {
 th,
 td {
   text-align: left;
-  border-bottom: 1px solid hsl(0deg 0% 0% / 12%);
+  border-bottom: 1px solid $color-divider;
   font-feature-settings: "tnum";
   padding: 0.725rem 0.9667rem calc(0.725rem - 1px);
 
@@ -205,7 +211,7 @@ samp {
 
 code {
   padding-block: 0.2em;
-  border-radius: 3px;
+  border-radius: $radius;
   background-color: $color-code-background;
 
   &::before,
@@ -219,7 +225,7 @@ pre {
   font-size: 0.85rem;
   line-height: 1.42;
   background: $color-subtle-background;
-  border-radius: 3px;
+  border-radius: $radius;
   overflow: auto;
   overflow-wrap: normal;
   padding: $spacing;
