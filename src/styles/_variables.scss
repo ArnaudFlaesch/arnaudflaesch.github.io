@@ -6,122 +6,127 @@ $color-black: #000;
 $color-rss: #c45500; // darkest RSS orange keeping a 4.5:1 contrast with white
 $default-theme: light;
 $themes: (
+  // Soft cool greys, never pure white; navy header
   light: (
     color-scheme: light,
-    text: #1f2328,
-    text-muted: #57606a,
-    heading-link: #0d1117,
-    link: #0550ae,
-    link-hover: #033d8b,
-    accent: #1a7f37,
-    accent-soft: hsl(137deg 60% 30% / 12%),
-    body-background: #e4e7eb,
-    grid-dot: hsl(215deg 25% 20% / 9%),
-    header-gradient-start: #161b22,
-    header-gradient-end: #1f2630,
-    header-text: #e6edf3,
-    nav-active: hsl(137deg 55% 45% / 22%),
-    nav-hover: hsl(0deg 0% 100% / 8%),
-    nav-active-text: #56d364,
-    block-border: #c4cad1,
-    block-background: #eef0f3,
-    block-title-background: #e3e6ea,
-    window-bar: #dde1e6,
+    text: #1e2433,
+    text-muted: #525c72,
+    heading-link: #121826,
+    link: #2c46b8,
+    link-hover: #1f3390,
+    accent: #3552cf,
+    accent-soft: hsl(228deg 66% 54% / 11%),
+    body-background: #e3e7ef,
+    grid-dot: hsl(226deg 35% 25% / 10%),
+    header-gradient-start: #0e1424,
+    header-gradient-end: #1a2440,
+    header-text: #e2e7f2,
+    nav-active: hsl(228deg 90% 74% / 20%),
+    nav-hover: hsl(228deg 60% 90% / 8%),
+    nav-active-text: #a9bbff,
+    block-border: #c4cbdb,
+    block-background: #eef1f6,
+    block-title-background: #e2e6ef,
+    window-bar: #dbe0eb,
     card-shadow: (
-      0 1px 2px hsl(215deg 30% 20% / 6%),
-      0 4px 14px hsl(215deg 30% 20% / 7%)
+      0 1px 2px hsl(226deg 40% 20% / 6%),
+      0 4px 14px hsl(226deg 40% 20% / 8%)
     ),
     card-shadow-hover: (
-      0 2px 4px hsl(215deg 30% 20% / 8%),
-      0 12px 28px hsl(215deg 30% 20% / 13%)
+      0 2px 4px hsl(226deg 40% 20% / 8%),
+      0 12px 28px hsl(226deg 40% 20% / 14%)
     ),
-    code-background: #dde1e6,
-    subtle-background: hsl(215deg 30% 20% / 5%),
-    divider: hsl(215deg 25% 20% / 14%),
-    rule: hsl(215deg 25% 20% / 20%),
-    input-background: #f3f5f7,
-    input-border: #b8c0c8,
+    code-background: #dde2ec,
+    subtle-background: hsl(226deg 40% 25% / 5%),
+    divider: hsl(226deg 30% 25% / 14%),
+    rule: hsl(226deg 30% 25% / 20%),
+    input-background: #f4f6fa,
+    input-border: #b5bed0,
     button-text: #fff,
-    disabled: #b8c0c8,
+    disabled: #b5bed0,
     logo-background: transparent,
     icon-ring: transparent,
-    syntax-keyword: #8250df,
-    syntax-string: #0a3069,
-    syntax-property: #953800,
-    syntax-comment: #57606a,
-    toggle-track: hsl(0deg 0% 100% / 12%),
-    toggle-track-hover: hsl(0deg 0% 100% / 20%),
+    syntax-keyword: #7440c4,
+    syntax-string: #8a5300,
+    syntax-property: #1a6585,
+    syntax-comment: #535e74,
+    syntax-number: #b23c1e,
+    toggle-track: hsl(228deg 60% 90% / 12%),
+    toggle-track-hover: hsl(228deg 60% 90% / 20%),
     toggle-thumb: #fff,
     toggle-sun-icon: #b45309,
     // active: on the thumb
-    toggle-moon-icon: #8b949e
+    toggle-moon-icon: #8f9bb8
   ),
+  // Midnight: navy-tinted surfaces rather than neutral black
   dark: (
     color-scheme: dark,
-    text: #c9d1d9,
-    text-muted: #8b949e,
-    heading-link: #e6edf3,
-    link: #58a6ff,
-    link-hover: #79c0ff,
-    accent: #3fb950,
-    accent-soft: hsl(137deg 55% 45% / 15%),
-    body-background: #0d1117,
-    grid-dot: hsl(0deg 0% 100% / 6%),
-    header-gradient-start: #010409,
-    header-gradient-end: #0d1117,
-    header-text: #e6edf3,
-    nav-active: hsl(137deg 55% 45% / 18%),
-    nav-hover: hsl(0deg 0% 100% / 7%),
-    nav-active-text: #56d364,
-    block-border: #30363d,
-    block-background: #161b22,
-    block-title-background: #1c2128,
-    window-bar: #1c2128,
+    text: #c8d0e0,
+    text-muted: #8c97b0,
+    heading-link: #e6eaf4,
+    link: #8aa4ff,
+    link-hover: #b3c3ff,
+    accent: #7390ff,
+    accent-soft: hsl(228deg 100% 72% / 14%),
+    body-background: #0b1020,
+    grid-dot: hsl(226deg 60% 85% / 6%),
+    header-gradient-start: #070a15,
+    header-gradient-end: #0b1020,
+    header-text: #e6eaf4,
+    nav-active: hsl(228deg 100% 72% / 16%),
+    nav-hover: hsl(228deg 60% 90% / 7%),
+    nav-active-text: #a9bbff,
+    block-border: #24304d,
+    block-background: #121a2e,
+    block-title-background: #172038,
+    window-bar: #172038,
     card-shadow: (
-      0 1px 2px hsl(0deg 0% 0% / 40%),
-      0 4px 14px hsl(0deg 0% 0% / 25%)
+      0 1px 2px hsl(230deg 60% 3% / 45%),
+      0 4px 14px hsl(230deg 60% 3% / 30%)
     ),
     card-shadow-hover: (
-      0 2px 4px hsl(0deg 0% 0% / 45%),
-      0 12px 28px hsl(0deg 0% 0% / 40%)
+      0 2px 4px hsl(230deg 60% 3% / 50%),
+      0 12px 28px hsl(230deg 60% 3% / 45%)
     ),
-    code-background: #1c2128,
-    subtle-background: hsl(0deg 0% 100% / 4%),
-    divider: hsl(0deg 0% 100% / 10%),
-    rule: hsl(0deg 0% 100% / 18%),
-    input-background: #0d1117,
-    input-border: #30363d,
-    button-text: #0d1117,
-    disabled: #30363d,
-    logo-background: #e6edf3,
-    icon-ring: hsl(0deg 0% 100% / 45%),
-    syntax-keyword: #d2a8ff,
-    syntax-string: #a5d6ff,
-    syntax-property: #ffa657,
-    syntax-comment: #8b949e,
-    toggle-track: hsl(0deg 0% 100% / 8%),
-    toggle-track-hover: hsl(0deg 0% 100% / 14%),
-    toggle-thumb: #e6edf3,
-    toggle-sun-icon: #8b949e,
-    toggle-moon-icon: #0d1117 // active: on the thumb
+    code-background: #0f1629,
+    subtle-background: hsl(226deg 60% 85% / 4%),
+    divider: hsl(226deg 50% 85% / 10%),
+    rule: hsl(226deg 50% 85% / 18%),
+    input-background: #0b1020,
+    input-border: #2a3756,
+    button-text: #0b1020,
+    disabled: #2a3756,
+    logo-background: #e6eaf4,
+    icon-ring: hsl(226deg 60% 90% / 45%),
+    syntax-keyword: #c3a3ff,
+    syntax-string: #f0c27b,
+    syntax-property: #7fd4f5,
+    syntax-comment: #7d8aa8,
+    syntax-number: #ff9e7a,
+    toggle-track: hsl(228deg 60% 90% / 8%),
+    toggle-track-hover: hsl(228deg 60% 90% / 14%),
+    toggle-thumb: #e6eaf4,
+    toggle-sun-icon: #8c97b0,
+    toggle-moon-icon: #0b1020 // active: on the thumb
   )
 );
 
-// Window title bar dots (close, minimize, maximize): the same in both themes
-$window-dot-colors: (#ff5f57, #febc2e, #28c840);
+// Window title bar dots (close, minimize, maximize), softened to match the palette: the same in both themes
+$window-dot-colors: (#f07a8a, #f0c27b, #8fd19e);
 
-// Terminal of the home page: dark in both themes, like a real one
-$terminal-background: #010409;
-$terminal-bar-background: #161b22;
-$terminal-border: #30363d;
-$terminal-text: #c9d1d9;
-$terminal-muted: #8b949e;
-$terminal-prompt: #56d364;
-$terminal-link: #79c0ff;
+// Terminal of the home page: midnight in both themes, like the dark theme
+$terminal-background: #070a15;
+$terminal-bar-background: #121a2e;
+$terminal-border: #24304d;
+$terminal-text: #c8d0e0;
+$terminal-muted: #7d8aa8;
+$terminal-prompt: #c3a3ff;
+$terminal-link: #8aa4ff;
 
 /* Fonts */
 
-// Monospace for headings and interface text, sans-serif for prose. System fonts only: nothing to download.
+// Sans-serif for text and headings, monospace for code and small technical labels (dates, pills, terminal).
+// System fonts only: nothing to download.
 $font-mono:
   "JetBrains Mono", "Cascadia Code", "Fira Code", "SF Mono", sfmono-regular, consolas, "Roboto Mono", "Liberation Mono",
   menlo, monospace;
@@ -135,7 +140,7 @@ $font-body:
   "Liberation Sans",
   arial,
   sans-serif;
-$font-heading: $font-mono;
+$font-heading: $font-body;
 
 /* Spacing and sizes */
 

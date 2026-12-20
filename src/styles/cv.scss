@@ -23,10 +23,8 @@
   column-gap: $spacing-md;
 }
 
-// Download link styled as a command button: "↓ Télécharger mon CV"
+// Download link as an outlined button: "↓ Télécharger mon CV"
 #cv-download-button {
-  @include ui-font;
-
   padding: 0.3rem 0.9rem;
   border: 1px solid;
   border-radius: $radius;
@@ -51,8 +49,6 @@
 
 // "Show more" button below the experiences and formations lists
 .cv-button {
-  @include ui-font;
-
   margin: $spacing-xs auto 0;
   padding: 0.45rem 1.25rem;
   border: 1px solid;

@@ -64,11 +64,7 @@
     font-size: 0.8rem;
 
     @include themed {
-      color: theme-color(syntax-comment);
-    }
-
-    &::before {
-      content: "// ";
+      color: theme-color(text-muted);
     }
   }
 

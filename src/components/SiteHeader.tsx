@@ -5,15 +5,15 @@ import { useRouter } from "next/navigation";
 import BookOutlined from "@mui/icons-material/BookOutlined";
 import Code from "@mui/icons-material/Code";
 import EmailOutlined from "@mui/icons-material/EmailOutlined";
-import HomeTwoTone from "@mui/icons-material/HomeTwoTone";
-import WorkTwoTone from "@mui/icons-material/WorkTwoTone";
+import HomeOutlined from "@mui/icons-material/HomeOutlined";
+import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
 import ThemeToggle from "~/components/ThemeToggle";
 import { DEFAULT_LOCALE, fullName, type Locale } from "~/data/SiteData";
 import { getLocalePath, parsePath, t } from "~/utils/i18n";
 
 const NAV_LINKS = [
-  { path: "/", label: "HOME.LABEL", icon: <HomeTwoTone /> },
-  { path: "/cv", label: "RESUME.LABEL", icon: <WorkTwoTone /> },
+  { path: "/", label: "HOME.LABEL", icon: <HomeOutlined /> },
+  { path: "/cv", label: "RESUME.LABEL", icon: <BusinessCenterOutlined /> },
   { path: "/blog", label: "BLOG.LABEL", icon: <BookOutlined /> },
   { path: "/projets", label: "PROJECTS.LABEL", icon: <Code /> },
   { path: "/contact", label: "CONTACT.LABEL", icon: <EmailOutlined /> }

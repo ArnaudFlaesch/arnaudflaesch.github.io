@@ -15,12 +15,9 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-
-  @include ui-font;
-
   border-bottom: 1px solid;
 
-  // Dark in both themes, like a terminal
+  // Dark in both themes
   @include themed {
     border-color: theme-color(block-border);
     background-image: linear-gradient(120deg, theme-color(header-gradient-start), theme-color(header-gradient-end));
@@ -64,20 +61,6 @@
     @include from(md) {
       font-size: 1.3rem;
     }
-
-    // Terminal prompt badge before the name
-    a::before {
-      margin-right: 0.5em;
-      padding: 0 0.3em;
-      border: 1px solid;
-      border-radius: $radius;
-      font-size: 0.8em;
-      content: ">_";
-
-      @include themed {
-        color: theme-color(nav-active-text);
-      }
-    }
   }
 }
 
@@ -110,16 +93,16 @@
     font-size: 0.75rem;
     transition: background-color $transition-duration ease;
 
-    // From md: links written as relative paths (./cv), without icons
+    // From md: icon and label on one line
     @include from(md) {
       flex: 0 1 auto;
       flex-direction: row;
       align-self: center;
+      gap: 0.4rem;
       height: 2.25rem;
       padding: 0 0.75rem;
       border-radius: $radius;
-      font-size: 0.9rem;
-      text-transform: lowercase;
+      font-size: 0.95rem;
     }
 
     svg {
@@ -128,7 +111,9 @@
       height: 1.5rem;
 
       @include from(md) {
-        display: none;
+        width: 1.15rem;
+        height: 1.15rem;
+        opacity: 0.85;
       }
     }
 
@@ -137,13 +122,6 @@
       max-width: 100%;
       text-overflow: ellipsis;
       white-space: nowrap;
-
-      @include from(md) {
-        &::before {
-          opacity: 0.6;
-          content: "./";
-        }
-      }
     }
 
     @include themed {
@@ -168,27 +146,49 @@
   gap: $spacing-sm;
 }
 
-#switch-language {
-  button {
-    display: flex;
-    align-items: center;
-    padding: 2px;
-    border: 1px solid transparent;
-    border-radius: $radius;
-    background: none;
-    cursor: pointer;
+// Same track as the theme switch, the current language highlighted like the active nav link
+#switch-language button {
+  @include ui-font;
 
-    @include themed {
-      &:hover,
-      &:focus-visible {
-        border-color: theme-color(header-text);
-      }
+  display: flex;
+  padding: $theme-toggle-padding;
+  border: none;
+  border-radius: $radius;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    background-color: theme-color(toggle-track);
+    box-shadow: inset 0 1px 2px hsl(0deg 0% 0% / 25%);
+    color: theme-color(header-text);
+
+    &:hover {
+      background-color: theme-color(toggle-track-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid theme-color(header-text);
+      outline-offset: 2px;
     }
   }
 
-  img {
-    width: auto;
-    height: $header-icon-size;
+  .language-option {
+    min-width: $theme-toggle-thumb-size;
+    padding: 0 0.35rem;
+    border-radius: 2px;
+    line-height: $theme-toggle-thumb-size;
+    opacity: 0.6;
+
+    &.active {
+      opacity: 1;
+
+      @include themed {
+        background-color: theme-color(nav-active);
+        color: theme-color(nav-active-text);
+      }
+    }
   }
 }
 
@@ -310,30 +310,10 @@
   @include flex-column;
 }
 
-// Markdown-like titles: "# Page title_" with a blinking cursor, "## Section"
 #page-header {
-  @include blinking-cursor;
-
   margin-bottom: 0;
-
-  &::before {
-    content: "# ";
-
-    @include themed {
-      color: theme-color(accent);
-    }
-  }
 }
 
-#site-content h2::before {
-  content: "## ";
-
-  @include themed {
-    color: theme-color(syntax-keyword);
-  }
-}
-
-// Page description written as a code comment
 #page-description {
   margin: $spacing-md 0 $spacing-xl;
   font-size: 1.05rem;
@@ -345,25 +325,9 @@
   @include themed {
     color: theme-color(text-muted);
   }
-
-  &::before {
-    @include ui-font;
-
-    content: "// ";
-
-    @include themed {
-      color: theme-color(syntax-comment);
-    }
-  }
 }
 
 #site-page > footer {
-  @include ui-font;
-
-  &::before {
-    content: "// ";
-  }
-
   margin-top: $spacing-xl;
   padding-top: $spacing-md;
   border-top: 1px solid;
@@ -434,31 +398,33 @@
   @include flex-column($spacing-lg);
 }
 
-// Job, company and city as a JSON object, one indented entry per line
 #profile-info {
-  margin: 0;
-  padding: $spacing-sm $spacing-md;
-  font-size: 0.75rem;
-  line-height: 1.6;
-  white-space: pre-wrap;
+  @include flex-column($spacing-sm);
+
+  font-size: 0.9rem;
 
   @include below(md) {
     display: none;
   }
 
-  .json-entry {
-    display: block;
-    padding-left: 1.5em;
-    text-indent: -0.5em; // long values wrap under the key
+  > * {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
   }
 
-  @include themed {
-    .json-key {
-      color: theme-color(syntax-property);
-    }
+  // Outlined icon in a tinted rounded square
+  .profile-icon {
+    flex-shrink: 0;
+    box-sizing: content-box;
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0.4rem;
+    border-radius: $radius-lg;
 
-    .json-string {
-      color: theme-color(syntax-string);
+    @include themed {
+      background-color: theme-color(accent-soft);
+      color: theme-color(accent);
     }
   }
 }
