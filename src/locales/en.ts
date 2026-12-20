@@ -4,6 +4,8 @@ const en: Translations = {
   // Common
   "DEVELOPED.WITH": "Developed with",
   "ICONS.BY": "Icons by",
+  AND: "and",
+  "LOGOS.CREDIT": "Company, organization and certification logos belong to their respective owners.",
   AT: "at ",
   "Développeur d'applications": "Software developer",
   "HOME.LABEL": "Home",

@@ -9,7 +9,10 @@ describe("Portfolio tests", () => {
     cy.get("h1").first().should("have.text", "Arnaud Flaesch");
     cy.get("#bio-avatar").should("have.css", "height", "100px").and("have.css", "width", "105px");
 
-    cy.get("footer").should("have.text", "© 2026, Développé avec Next.js. Icônes de : Icons8.");
+    cy.get("footer").should(
+      "have.text",
+      "© 2026, Développé avec Next.js. Icônes de : Icons8, Material Icons, Devicon, Simple Icons et Apache Struts. Les logos des entreprises, organismes et certifications appartiennent à leurs propriétaires respectifs."
+    );
 
     checkSeo({
       title: "Arnaud Flaesch - Développeur d'applications",

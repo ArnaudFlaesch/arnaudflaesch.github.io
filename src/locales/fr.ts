@@ -2,6 +2,9 @@ const fr = {
   // Common
   "DEVELOPED.WITH": "Développé avec",
   "ICONS.BY": "Icônes de",
+  AND: "et",
+  "LOGOS.CREDIT":
+    "Les logos des entreprises, organismes et certifications appartiennent à leurs propriétaires respectifs.",
   AT: "chez l'",
   "Développeur d'applications": "Développeur d'applications",
   "HOME.LABEL": "Accueil",
