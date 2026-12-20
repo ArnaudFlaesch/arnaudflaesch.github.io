@@ -99,6 +99,85 @@ $-current-theme: $default-theme;
   letter-spacing: 0;
 }
 
+// Secondary text in the interface font: dates, periods, labels
+@mixin meta-text($font-size: 0.8rem) {
+  @include ui-font;
+
+  font-size: $font-size;
+
+  @include themed {
+    color: theme-color(text-muted);
+  }
+}
+
+// List without bullets nor indentation
+@mixin unstyled-list {
+  margin-left: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Round picture with a ring: a gap of the card color, then the accent
+@mixin avatar-ring($gap, $ring) {
+  border-radius: 50%;
+  object-fit: cover;
+
+  @include themed {
+    box-shadow:
+      0 0 0 $gap theme-color(block-background),
+      0 0 0 ($gap + $ring) theme-color(accent);
+  }
+}
+
+// Link or button drawn as an outline in the accent color, tinted on hover
+@mixin outlined-button($text-color: accent) {
+  border: 1px solid;
+  border-radius: $radius;
+  font-size: 0.85rem;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    border-color: theme-color(accent);
+    color: theme-color($text-color);
+
+    &:hover {
+      background-color: theme-color(accent-soft);
+    }
+  }
+}
+
+// Sunken track of the header switches (language and theme)
+@mixin switch-track {
+  padding: $theme-toggle-padding;
+  border: none;
+  cursor: pointer;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    background-color: theme-color(toggle-track);
+    box-shadow: inset 0 1px 2px hsl(0deg 0% 0% / 25%);
+
+    &:hover {
+      background-color: theme-color(toggle-track-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid theme-color(header-text);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Tinted header strip of a card, separated from its content by a border
+@mixin card-header {
+  border-bottom: 1px solid;
+
+  @include themed {
+    border-color: theme-color(block-border);
+    background-color: theme-color(block-title-background);
+  }
+}
+
 // White (or dark) rounded surface with a soft shadow
 @mixin card {
   border: 1px solid;
