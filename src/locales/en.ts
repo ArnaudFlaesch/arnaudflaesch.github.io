@@ -12,6 +12,7 @@ const en: Translations = {
   "PROJECTS.LABEL": "Projects",
   "CONTACT.LABEL": "Contact",
   "THEME.TOGGLE": "Dark theme",
+  "LANGUAGE.SWITCH": "Switch the site to French",
   "LINKEDIN.PROFILE": "LinkedIn profile",
   "GITHUB.PROFILE": "GitHub profile",
   "SCRUM.ORG.PROFILE": "Scrum.org profile",

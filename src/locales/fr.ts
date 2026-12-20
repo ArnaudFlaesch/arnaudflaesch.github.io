@@ -10,6 +10,7 @@ const fr = {
   "PROJECTS.LABEL": "Projets",
   "CONTACT.LABEL": "Contact",
   "THEME.TOGGLE": "Thème sombre",
+  "LANGUAGE.SWITCH": "Passer le site en anglais",
   "LINKEDIN.PROFILE": "Profil LinkedIn",
   "GITHUB.PROFILE": "Profil GitHub",
   "SCRUM.ORG.PROFILE": "Profil Scrum.org",
