@@ -7,7 +7,6 @@
   text-decoration: none;
 }
 
-#site-links a,
 #blog-title a {
   @include themed {
     color: theme-color(heading-link);
@@ -15,7 +14,100 @@
 }
 
 #blog-title {
-  margin-top: $spacing-lg;
+  margin-top: $spacing-xl;
+}
+
+/* Home page terminal */
+
+#home-terminal {
+  overflow: hidden;
+  border: 1px solid $terminal-border;
+  border-radius: $radius-lg;
+  color: $terminal-text;
+  background-color: $terminal-background;
+
+  @include themed {
+    box-shadow: theme-color(card-shadow-hover);
+  }
+
+  .terminal-bar {
+    @include window-bar;
+
+    justify-content: center;
+    border-color: $terminal-border;
+    color: $terminal-muted;
+    background-color: $terminal-bar-background;
+
+    // Keeps the title centered despite the dots on the left
+    &::after {
+      width: 4.5rem;
+      content: "";
+    }
+  }
+
+  .terminal-body {
+    @include ui-font;
+
+    padding: $spacing-md;
+    font-size: 0.85rem;
+    line-height: 1.7;
+
+    @include from(sm) {
+      padding: $spacing-md $spacing-lg $spacing-lg;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .terminal-command {
+    margin-top: $spacing-sm;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .terminal-prompt {
+    color: $terminal-prompt;
+    font-weight: bold;
+  }
+
+  .terminal-last-line {
+    @include blinking-cursor($terminal-text);
+  }
+
+  // ls output: name, then its description as a comment (on its own line on mobile)
+  .terminal-listing {
+    margin: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      margin: 0;
+
+      @include from(sm) {
+        grid-template-columns: 8ch minmax(0, 1fr);
+        column-gap: $spacing-md;
+      }
+    }
+
+    a {
+      width: fit-content;
+      color: $terminal-link;
+      font-weight: bold;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .terminal-comment {
+    color: $terminal-muted;
+  }
 }
 
 #rss-link-container {
