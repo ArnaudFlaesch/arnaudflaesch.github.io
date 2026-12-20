@@ -23,28 +23,59 @@
   @include flex-column($spacing-sm);
 }
 
-// Download link as an outlined button: "↓ Télécharger mon CV"
-#cv-download-button {
-  @include outlined-button;
+// Icon before the label of the CV buttons
+%button-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 
-  padding: 0.3rem 0.9rem;
-  text-decoration: none;
-
-  &::before {
-    margin-right: 0.4em;
-    content: "↓";
+  .button-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
   }
 }
 
-// "Show more" button below the experiences and formations lists
+// Filled with the link color, for the main actions of the page: drawn over an outlined button
+@mixin filled-button {
+  @include themed {
+    border-color: theme-color(link);
+    color: theme-color(button-text);
+    background-color: theme-color(link);
+
+    &:hover {
+      border-color: theme-color(link-hover);
+      color: theme-color(button-text);
+      background-color: theme-color(link-hover);
+    }
+  }
+}
+
+// Download link as a filled button, with a download icon
+#cv-download-button {
+  @extend %button-with-icon;
+  @include outlined-button;
+  @include filled-button;
+
+  padding: 0.35rem 1rem 0.35rem 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+// Button showing more (filled, chevron down) or fewer (outlined, chevron up) experiences
 .cv-button {
+  @extend %button-with-icon;
   @include outlined-button(link);
 
   margin: $spacing-xs auto 0;
-  padding: 0.45rem 1.25rem;
+  padding: 0.45rem 1.25rem 0.45rem 0.9rem;
   font-weight: 600;
   background-color: transparent;
   cursor: pointer;
+
+  &:not(.expanded) {
+    @include filled-button;
+  }
 }
 
 // Two-column block: title on the left, details on the right. Stacked below md.

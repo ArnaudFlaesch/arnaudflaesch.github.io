@@ -1,5 +1,7 @@
 "use client";
 
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
 import { useState, type ReactNode } from "react";
 
 interface ExpandableListProps {
@@ -9,7 +11,10 @@ interface ExpandableListProps {
   showLessLabel: string;
 }
 
-/** Shows the first `initialCount` items; the others stay in the DOM but hidden until expanded. */
+/**
+ * Shows the first `initialCount` items; the others stay in the DOM but hidden until expanded.
+ * The button points down and is tinted while there is more to show, then points up as a plain outline.
+ */
 export default function ExpandableList({ items, initialCount, showMoreLabel, showLessLabel }: ExpandableListProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -20,7 +25,17 @@ export default function ExpandableList({ items, initialCount, showMoreLabel, sho
           {item}
         </div>
       ))}
-      <button type="button" className="cv-button" onClick={() => setIsExpanded(!isExpanded)}>
+      <button
+        type="button"
+        className={isExpanded ? "cv-button expanded" : "cv-button"}
+        aria-expanded={isExpanded}
+        onClick={() => setIsExpanded(!isExpanded)}
+      >
+        {isExpanded ? (
+          <ExpandLess className="button-icon" aria-hidden />
+        ) : (
+          <ExpandMore className="button-icon" aria-hidden />
+        )}
         {isExpanded ? showLessLabel : showMoreLabel}
       </button>
     </>
