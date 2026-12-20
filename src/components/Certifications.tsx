@@ -1,41 +1,49 @@
-import ImageTooltip from "~/components/ImageTooltip";
-import DetailBlock from "~/components/DetailBlock";
 import { certificationsData } from "~/data/CertificationData";
 import type { Locale } from "~/data/SiteData";
-import { formatDate } from "~/utils/date";
+import { formatDate, toIsoDate } from "~/utils/date";
 import { t } from "~/utils/i18n";
 
-const DEFAULT_BADGE_SIZE = 115;
-
+/** One card per organization: its logo and name, then each certification with its badge and date */
 export default function Certifications({ locale }: { locale: Locale }) {
   return (
     <div id="certifications-list">
       <h2>Certifications</h2>
 
-      {certificationsData.map(({ title, certifications, imageSize = DEFAULT_BADGE_SIZE, imageHeight = imageSize }) => (
-        <DetailBlock
-          key={title[0].label}
-          title={title.map(({ label, date }) => (
-            <h4 key={label}>
-              {t(label, locale)} - {formatDate(date, locale)}
-            </h4>
-          ))}
-        >
-          <div className="certifications-logos">
-            {certifications.map(({ name, badgeLink, imagePath }) => (
-              <a key={name} href={badgeLink} target="_blank" rel="noopener noreferrer">
-                <ImageTooltip
-                  title={t(name, locale)}
-                  src={imagePath}
-                  width={imageSize}
-                  height={imageHeight}
-                  alt={t(name, locale)}
-                />
+      <div className="certification-groups">
+        {certificationsData.map(({ organization, certifications }) => (
+          <section key={organization.name} className="certification-group" aria-label={organization.name}>
+            <header>
+              <a
+                className="certification-organization"
+                href={organization.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img className={organization.whiteLogo ? "white-logo" : undefined} src={organization.logoPath} alt="" />
+                <h4 className={organization.wordmark ? "visually-hidden" : undefined}>{organization.name}</h4>
               </a>
-            ))}
-          </div>
-        </DetailBlock>
-      ))}
+              <span className="certification-count">{certifications.length}</span>
+            </header>
+
+            <ul>
+              {certifications.map(({ name, date, badgeLink, imagePath, landscape }) => (
+                <li key={name}>
+                  <a
+                    className={landscape ? "certification landscape" : "certification"}
+                    href={badgeLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img src={imagePath} alt="" width={landscape ? 384 : 80} height={landscape ? 230 : 80} />
+                    <span className="certification-name">{t(name, locale)}</span>
+                    <time dateTime={toIsoDate(date)}>{formatDate(date, locale)}</time>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

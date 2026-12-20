@@ -197,15 +197,168 @@
   }
 }
 
-.certifications-logos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  gap: $spacing-sm $spacing-md;
+// One card per organization, in two columns from md (balanced like a masonry)
+.certification-groups {
+  columns: 1;
+  column-gap: $spacing-md;
 
-  > * {
+  @include from(md) {
+    columns: 2;
+  }
+}
+
+.certification-group {
+  @include card;
+
+  break-inside: avoid;
+  margin-bottom: $spacing-md;
+  overflow: hidden;
+
+  header {
     display: flex;
-    place-content: center;
     align-items: center;
+    justify-content: space-between;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    border-bottom: 1px solid;
+
+    @include themed {
+      border-color: theme-color(block-border);
+      background-color: theme-color(block-title-background);
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: $spacing-xs 0;
+    list-style: none;
+  }
+}
+
+// Organization logo and name, linking to its website
+.certification-organization {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  text-decoration: none;
+
+  @include themed {
+    color: theme-color(text);
+  }
+
+  h4 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  &:hover h4 {
+    text-decoration: underline;
+  }
+
+  img {
+    flex-shrink: 0;
+    width: auto;
+    max-width: 9rem;
+    height: 1.75rem;
+    object-fit: contain;
+  }
+
+  // Dark logos need a light backing in the dark theme
+  img:not(.white-logo) {
+    @include logo-backing;
+  }
+
+  // White logo: black on the light theme, as is on the dark one
+  .white-logo {
+    filter: brightness(0);
+
+    @include in-theme(dark) {
+      filter: none;
+    }
+  }
+}
+
+// Number of certifications from this organization
+.certification-count {
+  @include ui-font;
+
+  flex-shrink: 0;
+  min-width: 1.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: $radius-pill;
+  font-size: 0.75rem;
+  text-align: center;
+
+  @include themed {
+    background-color: theme-color(accent-soft);
+    color: theme-color(accent);
+  }
+}
+
+// A certification: badge, name and date, linking to the badge
+.certification {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  column-gap: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  text-decoration: none;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    color: theme-color(text);
+
+    &:hover,
+    &:focus-visible {
+      background-color: theme-color(subtle-background);
+    }
+  }
+
+  img {
+    grid-row: span 2;
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+  }
+
+  // A scanned certificate: a large thumbnail above the name instead of a square badge
+  &.landscape {
+    grid-template-columns: 1fr;
+    row-gap: $spacing-xs;
+
+    img {
+      grid-row: auto;
+      width: 100%;
+      max-width: 24rem;
+      height: auto;
+      margin-bottom: $spacing-xs;
+      border: 1px solid;
+      border-radius: $radius;
+
+      @include themed {
+        border-color: theme-color(block-border);
+      }
+    }
+  }
+
+  .certification-name {
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  &:hover .certification-name {
+    text-decoration: underline;
+  }
+
+  time {
+    @include ui-font;
+
+    font-size: 0.8rem;
+
+    @include themed {
+      color: theme-color(text-muted);
+    }
   }
 }

@@ -1,19 +1,29 @@
 import { scrumOrgLink } from "./SiteData";
 
-interface ICertificationData {
+/** The organization issuing the certifications: the header of its card */
+interface ICertificationOrganization {
   name: string;
-  badgeLink: string;
-  imagePath: string;
+  link: string;
+  logoPath: string;
+  /** White logo, darkened in the light theme */
+  whiteLogo?: boolean;
+  /** The logo already spells the name: the name is only read by screen readers */
+  wordmark?: boolean;
 }
 
-interface ICertificationGroup {
-  title: {
-    label: string;
-    date: Date;
-  }[];
-  certifications: ICertificationData[];
-  imageSize?: number;
-  imageHeight?: number;
+interface ICertification {
+  /** Name or i18n key */
+  name: string;
+  date: Date;
+  badgeLink: string;
+  imagePath: string;
+  /** Landscape image (a scanned certificate rather than a badge), shown wider */
+  landscape?: boolean;
+}
+
+export interface ICertificationGroup {
+  organization: ICertificationOrganization;
+  certifications: ICertification[];
 }
 
 const githubActionsBadgeLink = "https://www.credly.com/badges/bcc83162-8396-4e95-b73d-b89ad2658027";
@@ -30,116 +40,126 @@ const inrCertificateLink = "https://numerique-responsable.univ-lr.fr/ecocertific
 
 export const certificationsData: ICertificationGroup[] = [
   {
-    title: [{ label: "Google Cloud Professional Cloud Developer & Digital Leader", date: new Date(2024, 5, 4) }],
-    imageSize: 130,
-    certifications: [
-      {
-        name: "Google Cloud Professional Cloud Developer",
-        badgeLink: googleCloudProfessionalDeveloperBadgeLink,
-        imagePath: "/certifications/professional-cloud-developer-certification.png"
-      },
-      {
-        name: "Google Cloud Digital Leader",
-        badgeLink: googleCloudDigitalLeaderBadgeLink,
-        imagePath: "/certifications/cloud-digital-leader-certification.png"
-      }
-    ]
-  },
-  {
-    title: [
-      { label: "GitHub Actions & Advanced Security", date: new Date(2024, 2, 1) },
-      { label: "GitHub Foundations", date: new Date(2024, 6, 5) },
-      { label: "GitHub Copilot", date: new Date(2024, 7, 16) },
-      { label: "GitHub Administration", date: new Date(2024, 8, 30) }
-    ],
-    imageSize: 135,
+    organization: { name: "GitHub", link: "https://github.com/", logoPath: "/icons/tools/github.png" },
     certifications: [
       {
         name: "GitHub Actions",
+        date: new Date(2024, 2, 1),
         badgeLink: githubActionsBadgeLink,
-        imagePath: "/certifications/github-advanced-security.png"
-      },
-      {
-        name: "GitHub Advanced Security",
-        badgeLink: githubAdvancedSecurityBadgeLink,
         imagePath: "/certifications/github-actions.png"
       },
       {
+        name: "GitHub Advanced Security",
+        date: new Date(2024, 2, 1),
+        badgeLink: githubAdvancedSecurityBadgeLink,
+        imagePath: "/certifications/github-advanced-security.png"
+      },
+      {
         name: "GitHub Foundations",
+        date: new Date(2024, 6, 5),
         badgeLink: githubFoundationsBadgeLink,
         imagePath: "/certifications/github-foundations.png"
       },
       {
         name: "GitHub Copilot",
+        date: new Date(2024, 7, 16),
         badgeLink: githubCopilotBadgeLink,
         imagePath: "/certifications/github-copilot.png"
       },
       {
         name: "GitHub Administration",
+        date: new Date(2024, 8, 30),
         badgeLink: githubAdministrationBadgeLink,
         imagePath: "/certifications/github-administration.png"
       }
     ]
   },
   {
-    title: [{ label: "Professional Scrum Master 1 & 2", date: new Date(2023, 11, 1) }],
+    organization: {
+      name: "Google Cloud",
+      link: "https://cloud.google.com/",
+      logoPath: "/icons/tools/google-cloud.png"
+    },
     certifications: [
       {
-        name: "Professional Scrum Master 1",
-        badgeLink: scrumOrgLink,
-        imagePath: "/certifications/professional-scrum-master-i-psm-i.png"
+        name: "Professional Cloud Developer",
+        date: new Date(2024, 5, 4),
+        badgeLink: googleCloudProfessionalDeveloperBadgeLink,
+        imagePath: "/certifications/professional-cloud-developer-certification.png"
       },
       {
-        name: "Professional Scrum Master 2",
-        badgeLink: scrumOrgLink,
-        imagePath: "/certifications/professional-scrum-master-ii-psm-ii.png"
+        name: "Cloud Digital Leader",
+        date: new Date(2024, 5, 4),
+        badgeLink: googleCloudDigitalLeaderBadgeLink,
+        imagePath: "/certifications/cloud-digital-leader-certification.png"
       }
     ]
   },
   {
-    title: [
-      { label: "Professional Product Owner 1 & Professional Scrum with Kanban 1", date: new Date(2025, 6, 1) },
-      { label: "Professional Product Owner 2", date: new Date(2025, 9, 4) }
-    ],
-    certifications: [
-      {
-        name: "Professional Product Owner 1",
-        badgeLink: scrumOrgLink,
-        imagePath: "/certifications/PSPO1.png"
-      },
-      {
-        name: "Professional Product Owner 2",
-        badgeLink: scrumOrgLink,
-        imagePath: "/certifications/PSPO2.png"
-      },
-      {
-        name: "Professional Scrum with Kanban 1",
-        badgeLink: scrumOrgLink,
-        imagePath: "/certifications/PSK1.png"
-      }
-    ]
-  },
-  {
-    title: [{ label: "SAFe 6 Agilist", date: new Date(2024, 4, 16) }],
-    imageSize: 115,
-    imageHeight: 135,
+    organization: {
+      name: "Scaled Agile",
+      link: "https://scaledagile.com/",
+      logoPath: "/certifications/organizations/scaled-agile.svg",
+      whiteLogo: true
+    },
     certifications: [
       {
         name: "SAFe 6 Agilist",
+        date: new Date(2024, 4, 16),
         badgeLink: leadingSafeBadgeLink,
         imagePath: "/certifications/certified-safe-6-agilist.png"
       }
     ]
   },
   {
-    title: [{ label: "SUSTAINABLE.IT.KNOWLEDGE.CERTIFICATE", date: new Date(2024, 3, 1) }],
-    imageSize: 450,
-    imageHeight: 270,
+    organization: { name: "Scrum.org", link: "https://www.scrum.org/", logoPath: "/icons/socials/scrum-org-icon.png" },
+    certifications: [
+      {
+        name: "Professional Scrum Master I",
+        date: new Date(2023, 11, 1),
+        badgeLink: scrumOrgLink,
+        imagePath: "/certifications/professional-scrum-master-i-psm-i.png"
+      },
+      {
+        name: "Professional Scrum Master II",
+        date: new Date(2023, 11, 1),
+        badgeLink: scrumOrgLink,
+        imagePath: "/certifications/professional-scrum-master-ii-psm-ii.png"
+      },
+      {
+        name: "Professional Scrum Product Owner I",
+        date: new Date(2025, 6, 1),
+        badgeLink: scrumOrgLink,
+        imagePath: "/certifications/PSPO1.png"
+      },
+      {
+        name: "Professional Scrum with Kanban I",
+        date: new Date(2025, 6, 1),
+        badgeLink: scrumOrgLink,
+        imagePath: "/certifications/PSK1.png"
+      },
+      {
+        name: "Professional Scrum Product Owner II",
+        date: new Date(2025, 9, 4),
+        badgeLink: scrumOrgLink,
+        imagePath: "/certifications/PSPO2.png"
+      }
+    ]
+  },
+  {
+    organization: {
+      name: "Institut du Numérique Responsable",
+      link: "https://institutnr.org/",
+      logoPath: "/certifications/organizations/inr.png",
+      wordmark: true
+    },
     certifications: [
       {
         name: "SUSTAINABLE.IT.KNOWLEDGE.CERTIFICATE",
+        date: new Date(2024, 3, 1),
         badgeLink: inrCertificateLink,
-        imagePath: "/certifications/numerique-responsable.png"
+        imagePath: "/certifications/numerique-responsable.png",
+        landscape: true
       }
     ]
   }
