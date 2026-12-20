@@ -273,22 +273,36 @@
 }
 
 // Author bio and share buttons: stacked on mobile, side by side from sm
+// Author, then the share buttons
 .blog-post-footer {
   @include flex-column($spacing-lg);
-
-  @include from(sm) {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
 }
 
+// Avatar on the left, name and social links on the right
 .author-bio {
-  @include flex-column(0.8em);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: $spacing-sm $spacing-md;
 
-  // Overrides the centered article images
+  // Overrides the centered, full-width article images
   img {
     margin: 0;
+    max-width: none;
+  }
+
+  .bio-avatar {
+    grid-row: span 2;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+
+    @include themed {
+      box-shadow:
+        0 0 0 2px theme-color(block-background),
+        0 0 0 4px theme-color(accent);
+    }
   }
 
   .author-socials {
@@ -296,7 +310,10 @@
     column-gap: $spacing-sm;
 
     img {
-      height: 30px;
+      @include logo-backing;
+
+      width: 2rem;
+      height: 2rem;
     }
   }
 }
@@ -320,6 +337,7 @@
 
 .blog-post-nav ul {
   display: flex;
+  margin-top: $spacing-xl;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: $spacing-md;
@@ -332,3 +350,51 @@
     text-align: right;
   }
 }
+
+/* Syntax highlighting of the article code blocks (classes added at build time by highlight.js) */
+
+// stylelint-disable selector-class-pattern -- class names set by highlight.js (hljs-built_in)
+.hljs {
+  @include themed {
+    .hljs-comment,
+    .hljs-quote {
+      color: theme-color(syntax-comment);
+      font-style: italic;
+    }
+
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-built_in,
+    .hljs-title,
+    .hljs-section {
+      color: theme-color(syntax-keyword);
+    }
+
+    .hljs-string,
+    .hljs-regexp,
+    .hljs-template-variable {
+      color: theme-color(syntax-string);
+    }
+
+    .hljs-attr,
+    .hljs-attribute,
+    .hljs-property,
+    .hljs-variable,
+    .hljs-name {
+      color: theme-color(syntax-property);
+    }
+
+    .hljs-number,
+    .hljs-literal,
+    .hljs-symbol,
+    .hljs-meta {
+      color: theme-color(syntax-number);
+    }
+
+    .hljs-bullet,
+    .hljs-punctuation {
+      color: theme-color(text-muted);
+    }
+  }
+}
+// stylelint-enable selector-class-pattern

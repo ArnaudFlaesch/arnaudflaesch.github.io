@@ -15,7 +15,7 @@ export default function Bio({ locale }: { locale: Locale }) {
       <div className="author-socials">
         {BIO_SOCIAL_LINKS.map(({ name, link, imgPath }) => (
           <a key={name} href={link} target="_blank" rel="noopener noreferrer">
-            <ImageTooltip title={name} src={imgPath} alt={name.toLowerCase()} width={40} height={40} />
+            <ImageTooltip title={name} src={imgPath} alt={name.toLowerCase()} width={32} height={32} />
           </a>
         ))}
       </div>
