@@ -1,3 +1,5 @@
+import FileDownloadOutlined from "@mui/icons-material/FileDownloadOutlined";
+
 import Certifications from "~/components/Certifications";
 import DetailBlock from "~/components/DetailBlock";
 import ExpandableList from "~/components/ExpandableList";
@@ -23,6 +25,7 @@ export default function CvPage({ locale }: { locale: Locale }) {
             href={locale === DEFAULT_LOCALE ? "/CV.pdf" : "/Resume.pdf"}
             download={`${t("RESUME", locale)} ${fullName}.pdf`}
           >
+            <FileDownloadOutlined className="button-icon" aria-hidden />
             {t("DOWNLOAD.RESUME", locale)}
           </a>
         </div>
