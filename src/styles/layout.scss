@@ -67,72 +67,72 @@
 #right-navbar {
   grid-area: nav;
   align-self: stretch;
-}
 
-#url-list {
-  display: flex;
-  justify-content: space-between;
-  height: 100%;
-
-  @include from(md) {
-    justify-content: flex-end;
-    align-items: center;
-    gap: $spacing-xs;
-  }
-
-  > a {
+  #url-list {
     display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.1rem;
-    min-width: 0;
-    padding: $spacing-xs 0;
-    border-radius: $radius-lg $radius-lg 0 0;
-    font-size: 0.75rem;
-    transition: background-color $transition-duration ease;
+    justify-content: space-between;
+    height: 100%;
 
-    // From md: icon and label on one line
     @include from(md) {
-      flex: 0 1 auto;
-      flex-direction: row;
-      align-self: center;
-      gap: 0.4rem;
-      height: 2.25rem;
-      padding: 0 0.75rem;
-      border-radius: $radius;
-      font-size: 0.95rem;
+      justify-content: flex-end;
+      align-items: center;
+      gap: $spacing-xs;
     }
 
-    svg {
-      flex-shrink: 0;
-      width: 1.5rem;
-      height: 1.5rem;
+    > a {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.1rem;
+      min-width: 0;
+      padding: $spacing-xs 0;
+      border-radius: $radius-lg $radius-lg 0 0;
+      font-size: 0.75rem;
+      transition: background-color $transition-duration ease;
 
+      // From md: icon and label on one line
       @include from(md) {
-        width: 1.15rem;
-        height: 1.15rem;
-        opacity: 0.85;
-      }
-    }
-
-    .nav-label {
-      overflow: hidden;
-      max-width: 100%;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    @include themed {
-      &.active {
-        color: theme-color(nav-active-text);
-        background-color: theme-color(nav-active);
+        flex: 0 1 auto;
+        flex-direction: row;
+        align-self: center;
+        gap: 0.4rem;
+        height: 2.25rem;
+        padding: 0 0.75rem;
+        border-radius: $radius;
+        font-size: 0.95rem;
       }
 
-      &:hover,
-      &:focus-visible {
-        background-color: theme-color(nav-hover);
+      svg {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+
+        @include from(md) {
+          width: 1.15rem;
+          height: 1.15rem;
+          opacity: 0.85;
+        }
+      }
+
+      .nav-label {
+        overflow: hidden;
+        max-width: 100%;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      @include themed {
+        &.active {
+          color: theme-color(nav-active-text);
+          background-color: theme-color(nav-active);
+        }
+
+        &:hover,
+        &:focus-visible {
+          background-color: theme-color(nav-hover);
+        }
       }
     }
   }
@@ -144,125 +144,93 @@
   grid-area: actions;
   align-items: center;
   gap: $spacing-sm;
-}
 
-// Same track as the theme switch, the current language highlighted like the active nav link
-#switch-language button {
-  @include ui-font;
+  // Same track as the theme switch, the current language highlighted like the active nav link
+  #switch-language button {
+    @include ui-font;
+    @include switch-track;
 
-  display: flex;
-  padding: $theme-toggle-padding;
-  border: none;
-  border-radius: $radius;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color $transition-duration ease;
+    display: flex;
+    border-radius: $radius;
+    font-size: 0.75rem;
+    text-transform: uppercase;
 
-  @include themed {
-    background-color: theme-color(toggle-track);
-    box-shadow: inset 0 1px 2px hsl(0deg 0% 0% / 25%);
-    color: theme-color(header-text);
-
-    &:hover {
-      background-color: theme-color(toggle-track-hover);
+    @include themed {
+      color: theme-color(header-text);
     }
 
-    &:focus-visible {
-      outline: 2px solid theme-color(header-text);
-      outline-offset: 2px;
-    }
-  }
+    .language-option {
+      min-width: $theme-toggle-thumb-size;
+      padding: 0 0.35rem;
+      border-radius: 2px;
+      line-height: $theme-toggle-thumb-size;
+      opacity: 0.6;
 
-  .language-option {
-    min-width: $theme-toggle-thumb-size;
-    padding: 0 0.35rem;
-    border-radius: 2px;
-    line-height: $theme-toggle-thumb-size;
-    opacity: 0.6;
+      &.active {
+        opacity: 1;
 
-    &.active {
-      opacity: 1;
-
-      @include themed {
-        background-color: theme-color(nav-active);
-        color: theme-color(nav-active-text);
+        @include themed {
+          background-color: theme-color(nav-active);
+          color: theme-color(nav-active-text);
+        }
       }
     }
   }
-}
 
-// Switch: a track holding both icons, the thumb slides behind the icon of the active theme
-#theme-toggle {
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: $theme-toggle-padding;
-  border: none;
-  border-radius: $theme-toggle-thumb-size;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+  // Switch: a track holding both icons, the thumb slides behind the icon of the active theme
+  #theme-toggle {
+    @include switch-track;
 
-  @include themed {
-    background-color: theme-color(toggle-track);
-    box-shadow: inset 0 1px 2px hsl(0deg 0% 0% / 25%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: $theme-toggle-thumb-size;
 
-    &:hover {
-      background-color: theme-color(toggle-track-hover);
+    svg {
+      position: relative; // above the thumb
+      box-sizing: border-box;
+      width: $theme-toggle-thumb-size;
+      height: $theme-toggle-thumb-size;
+      padding: 0.25rem;
+      transition: color 0.25s ease;
     }
 
-    &:focus-visible {
-      outline: 2px solid theme-color(header-text);
-      outline-offset: 2px;
+    #theme-toggle-thumb {
+      position: absolute;
+      top: $theme-toggle-padding;
+      left: $theme-toggle-padding;
+      width: $theme-toggle-thumb-size;
+      height: $theme-toggle-thumb-size;
+      border-radius: 50%;
+      transition: transform 0.25s ease;
+
+      @include themed {
+        background-color: theme-color(toggle-thumb);
+        box-shadow: 0 1px 3px hsl(0deg 0% 0% / 35%);
+      }
+
+      @include in-theme(dark) {
+        transform: translateX(100%);
+      }
     }
-  }
 
-  svg {
-    position: relative; // above the thumb
-    box-sizing: border-box;
-    width: $theme-toggle-thumb-size;
-    height: $theme-toggle-thumb-size;
-    padding: 0.25rem;
-    transition: color 0.25s ease;
-  }
-}
+    @include themed {
+      #theme-toggle-light {
+        color: theme-color(toggle-sun-icon);
+      }
 
-#theme-toggle-thumb {
-  position: absolute;
-  top: $theme-toggle-padding;
-  left: $theme-toggle-padding;
-  width: $theme-toggle-thumb-size;
-  height: $theme-toggle-thumb-size;
-  border-radius: 50%;
-  transition: transform 0.25s ease;
+      #theme-toggle-dark {
+        color: theme-color(toggle-moon-icon);
+      }
+    }
 
-  @include themed {
-    background-color: theme-color(toggle-thumb);
-    box-shadow: 0 1px 3px hsl(0deg 0% 0% / 35%);
-  }
-
-  @include in-theme(dark) {
-    transform: translateX(100%);
-  }
-}
-
-#theme-toggle-light {
-  @include themed {
-    color: theme-color(toggle-sun-icon);
-  }
-}
-
-#theme-toggle-dark {
-  @include themed {
-    color: theme-color(toggle-moon-icon);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #theme-toggle,
-  #theme-toggle svg,
-  #theme-toggle-thumb {
-    transition: none;
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      svg,
+      #theme-toggle-thumb {
+        transition: none;
+      }
+    }
   }
 }
 
@@ -304,6 +272,18 @@
 
   justify-content: space-between;
   min-width: 0;
+
+  > footer {
+    margin-top: $spacing-xl;
+    padding-top: $spacing-md;
+    border-top: 1px solid;
+    font-size: 0.8rem;
+
+    @include themed {
+      border-color: theme-color(divider);
+      color: theme-color(text-muted);
+    }
+  }
 }
 
 #site-content {
@@ -323,18 +303,6 @@
   }
 
   @include themed {
-    color: theme-color(text-muted);
-  }
-}
-
-#site-page > footer {
-  margin-top: $spacing-xl;
-  padding-top: $spacing-md;
-  border-top: 1px solid;
-  font-size: 0.8rem;
-
-  @include themed {
-    border-color: theme-color(divider);
     color: theme-color(text-muted);
   }
 }
@@ -363,143 +331,136 @@
       top: calc($header-height + $spacing-lg);
     }
   }
-}
 
-#avatar-link {
-  flex-shrink: 0;
-  width: fit-content;
-
-  @include from(md) {
-    margin: 0 auto;
-  }
-}
-
-#bio-avatar {
-  display: block;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  object-fit: cover;
-
-  // Ring around the picture: a gap of the card color, then the accent
-  @include themed {
-    box-shadow:
-      0 0 0 3px theme-color(block-background),
-      0 0 0 5px theme-color(accent);
-  }
-
-  @include from(md) {
-    width: 105px;
-    height: 100px;
-  }
-}
-
-#profile {
-  @include flex-column($spacing-lg);
-}
-
-#profile-info {
-  @include flex-column($spacing-sm);
-
-  font-size: 0.9rem;
-
-  @include below(md) {
-    display: none;
-  }
-
-  > * {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  // Outlined icon in a tinted rounded square
-  .profile-icon {
+  #avatar-link {
     flex-shrink: 0;
-    box-sizing: content-box;
-    width: 1.1rem;
-    height: 1.1rem;
-    padding: 0.4rem;
-    border-radius: $radius-lg;
+    width: fit-content;
 
-    @include themed {
-      background-color: theme-color(accent-soft);
-      color: theme-color(accent);
-    }
-  }
-}
-
-#social-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: $spacing-sm;
-
-  @include from(sm) {
-    gap: $spacing-sm $spacing-md;
-  }
-
-  @include from(md) {
-    flex-direction: column;
-    gap: $spacing-xs;
-    padding-top: $spacing-md;
-    border-top: 1px solid;
-    font-size: 0.9rem;
-
-    @include themed {
-      border-color: theme-color(divider);
-    }
-  }
-
-  .social-link {
-    display: flex;
-    align-items: center;
-    color: inherit;
-    transition:
-      background-color $transition-duration ease,
-      transform $transition-duration ease;
-
-    @include below(md) {
-      &:hover {
-        transform: translateY(-2px);
-      }
-    }
-
-    // From md: a full-width row highlighted on hover
     @include from(md) {
-      padding: $spacing-xs $spacing-sm;
-      border-radius: $radius-pill;
-      text-decoration: none;
+      margin: 0 auto;
+    }
+  }
 
-      @include themed {
-        &:hover {
+  #bio-avatar {
+    @include avatar-ring(3px, 2px);
+
+    display: block;
+    width: 4rem;
+    height: 4rem;
+
+    @include from(md) {
+      width: 105px;
+      height: 100px;
+    }
+  }
+
+  #profile {
+    @include flex-column($spacing-lg);
+
+    #profile-info {
+      @include flex-column($spacing-sm);
+
+      font-size: 0.9rem;
+
+      @include below(md) {
+        display: none;
+      }
+
+      > * {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      // Outlined icon in a tinted rounded square
+      .profile-icon {
+        flex-shrink: 0;
+        box-sizing: content-box;
+        width: 1.1rem;
+        height: 1.1rem;
+        padding: 0.4rem;
+        border-radius: $radius-lg;
+
+        @include themed {
           background-color: theme-color(accent-soft);
+          color: theme-color(accent);
         }
       }
     }
 
-    img {
-      flex-shrink: 0;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 50%;
+    #social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: $spacing-sm;
 
-      // Keeps the dark round icons (GitHub, Medium) visible on the dark theme
-      @include themed {
-        box-shadow: 0 0 0 1px theme-color(icon-ring);
+      @include from(sm) {
+        gap: $spacing-sm $spacing-md;
       }
 
       @include from(md) {
-        width: 35px;
-        height: 35px;
+        flex-direction: column;
+        gap: $spacing-xs;
+        padding-top: $spacing-md;
+        border-top: 1px solid;
+        font-size: 0.9rem;
+
+        @include themed {
+          border-color: theme-color(divider);
+        }
       }
-    }
 
-    span {
-      margin-left: $spacing-md;
+      .social-link {
+        display: flex;
+        align-items: center;
+        color: inherit;
+        transition:
+          background-color $transition-duration ease,
+          transform $transition-duration ease;
 
-      @include below(md) {
-        display: none;
+        @include below(md) {
+          &:hover {
+            transform: translateY(-2px);
+          }
+        }
+
+        // From md: a full-width row highlighted on hover
+        @include from(md) {
+          padding: $spacing-xs $spacing-sm;
+          border-radius: $radius-pill;
+          text-decoration: none;
+
+          @include themed {
+            &:hover {
+              background-color: theme-color(accent-soft);
+            }
+          }
+        }
+
+        img {
+          flex-shrink: 0;
+          width: 2rem;
+          height: 2rem;
+          border-radius: 50%;
+
+          // Keeps the dark round icons (GitHub, Medium) visible on the dark theme
+          @include themed {
+            box-shadow: 0 0 0 1px theme-color(icon-ring);
+          }
+
+          @include from(md) {
+            width: 35px;
+            height: 35px;
+          }
+        }
+
+        span {
+          margin-left: $spacing-md;
+
+          @include below(md) {
+            display: none;
+          }
+        }
       }
     }
   }

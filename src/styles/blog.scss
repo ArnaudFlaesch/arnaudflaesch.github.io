@@ -3,18 +3,16 @@
 
 /* Home page, blog list and blog posts */
 
-#blog-title a {
-  text-decoration: none;
-}
-
-#blog-title a {
-  @include themed {
-    color: theme-color(heading-link);
-  }
-}
-
 #blog-title {
   margin-top: $spacing-xl;
+
+  a {
+    text-decoration: none;
+
+    @include themed {
+      color: theme-color(heading-link);
+    }
+  }
 }
 
 /* Home page terminal */
@@ -80,8 +78,9 @@
 
   // ls output: name, then its description as a comment (on its own line on mobile)
   .terminal-listing {
+    @include unstyled-list;
+
     margin: 0;
-    list-style: none;
 
     li {
       display: grid;
@@ -115,102 +114,94 @@
   align-items: center;
   column-gap: $spacing-md;
   margin-bottom: $spacing-lg;
-}
 
-#rss-feed-icon {
-  width: 25px;
-  height: 25px;
-  border-radius: 5px;
-  color: $color-white;
-  background-color: $color-rss;
+  #rss-feed-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 5px;
+    color: $color-white;
+    background-color: $color-rss;
+  }
 }
 
 /* Post list */
 
 .post-list {
   @include flex-column($spacing-lg);
-
-  margin-left: 0;
-  list-style-type: none;
+  @include unstyled-list;
 
   > li {
     margin: 0;
   }
-}
 
-.post-list-item {
-  @include card;
-  @include card-hover;
+  .post-list-item {
+    @include card;
+    @include card-hover;
 
-  a {
-    @include unstyled-link;
+    a {
+      @include unstyled-link;
 
-    display: block;
-    padding: $spacing-md;
+      display: block;
+      padding: $spacing-md;
 
-    // Only the title is highlighted on hover, not the whole card
-    @include themed {
-      &:hover {
-        color: theme-color(text);
-      }
-    }
-
-    @include from(sm) {
-      padding: $spacing-md $spacing-lg $spacing-lg;
-    }
-  }
-
-  h3 {
-    margin-bottom: $spacing-xs;
-    transition: color $transition-duration ease;
-  }
-
-  @include themed {
-    &:hover h3 {
-      color: theme-color(link);
-    }
-  }
-
-  header {
-    margin-bottom: $spacing-md;
-
-    time {
-      @include ui-font;
-
-      font-size: 0.8rem;
-
+      // Only the title is highlighted on hover, not the whole card
       @include themed {
-        color: theme-color(text-muted);
+        &:hover {
+          color: theme-color(text);
+        }
+      }
+
+      @include from(sm) {
+        padding: $spacing-md $spacing-lg $spacing-lg;
+      }
+    }
+
+    h3 {
+      margin-bottom: $spacing-xs;
+      transition: color $transition-duration ease;
+    }
+
+    @include themed {
+      &:hover h3 {
+        color: theme-color(link);
+      }
+    }
+
+    header {
+      margin-bottom: $spacing-md;
+
+      time {
+        @include meta-text;
       }
     }
   }
-}
 
-// Thumbnail above the description on mobile, next to it from sm
-.article-preview {
-  @include flex-column($spacing-sm);
-
-  @include from(sm) {
-    flex-direction: row;
-    gap: $spacing-md;
-  }
-
-  .blog-thumbnail {
-    flex-shrink: 0;
-    width: 100%;
-    max-height: 300px;
-    border-radius: $radius-lg;
-    object-fit: cover;
+  // Thumbnail above the description on mobile, next to it from sm
+  .article-preview {
+    @include flex-column($spacing-sm);
 
     @include from(sm) {
-      width: 40%;
-      max-width: 300px;
+      flex-direction: row;
+      gap: $spacing-md;
     }
-  }
 
-  .description {
-    max-width: 25em;
-    margin-bottom: 0;
+    .blog-thumbnail {
+      flex-shrink: 0;
+      width: 100%;
+      max-height: 300px;
+      border-radius: $radius-lg;
+      object-fit: cover;
+
+      @include from(sm) {
+        width: 40%;
+        max-width: 300px;
+      }
+    }
+
+    .description {
+      max-width: 25em;
+      margin-bottom: 0;
+    }
   }
 }
 
@@ -226,13 +217,7 @@
   }
 
   > header time {
-    @include ui-font;
-
-    font-size: 0.85rem;
-
-    @include themed {
-      color: theme-color(text-muted);
-    }
+    @include meta-text(0.85rem);
   }
 
   img {
@@ -270,80 +255,72 @@
   figure .article-illustration {
     margin: $spacing-md auto $spacing-sm;
   }
-}
 
-// Author bio and share buttons: stacked on mobile, side by side from sm
-// Author, then the share buttons
-.blog-post-footer {
-  @include flex-column($spacing-lg);
-}
+  // Author, then the share buttons
+  .blog-post-footer {
+    @include flex-column($spacing-lg);
 
-// Avatar on the left, name and social links on the right
-.author-bio {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: $spacing-sm $spacing-md;
+    // Avatar on the left, name and social links on the right
+    .author-bio {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: $spacing-sm $spacing-md;
 
-  // Overrides the centered, full-width article images
-  img {
-    margin: 0;
-    max-width: none;
-  }
+      // Overrides the centered, full-width article images
+      img {
+        margin: 0;
+        max-width: none;
+      }
 
-  .bio-avatar {
-    grid-row: span 2;
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 50%;
-    object-fit: cover;
+      .bio-avatar {
+        @include avatar-ring(2px, 2px);
 
-    @include themed {
-      box-shadow:
-        0 0 0 2px theme-color(block-background),
-        0 0 0 4px theme-color(accent);
+        grid-row: span 2;
+        width: 4.5rem;
+        height: 4.5rem;
+      }
+
+      .author-socials {
+        display: flex;
+        column-gap: $spacing-sm;
+
+        img {
+          @include logo-backing;
+
+          width: 2rem;
+          height: 2rem;
+        }
+      }
     }
-  }
 
-  .author-socials {
-    display: flex;
-    column-gap: $spacing-sm;
+    .share-article-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: $spacing-sm;
 
-    img {
-      @include logo-backing;
+      #share-buttons {
+        display: flex;
+        gap: $spacing-xs;
 
-      width: 2rem;
-      height: 2rem;
-    }
-  }
-}
-
-.share-article-container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $spacing-sm;
-
-  #share-buttons {
-    display: flex;
-    gap: $spacing-xs;
-
-    svg {
-      width: 37px;
-      height: 37px;
+        svg {
+          width: 37px;
+          height: 37px;
+        }
+      }
     }
   }
 }
 
 .blog-post-nav ul {
+  @include unstyled-list;
+
   display: flex;
-  margin-top: $spacing-xl;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: $spacing-md;
-  margin-left: 0;
-  padding: 0;
-  list-style: none;
+  margin-top: $spacing-xl;
 
   li:last-child {
     margin-left: auto;

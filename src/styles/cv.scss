@@ -5,6 +5,14 @@
 
 #cv-page {
   @include flex-column($spacing-lg);
+
+  #jobs-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: $spacing-md;
+  }
 }
 
 #job-list,
@@ -15,58 +23,28 @@
   @include flex-column($spacing-sm);
 }
 
-#jobs-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  column-gap: $spacing-md;
-}
-
 // Download link as an outlined button: "↓ Télécharger mon CV"
 #cv-download-button {
+  @include outlined-button;
+
   padding: 0.3rem 0.9rem;
-  border: 1px solid;
-  border-radius: $radius;
-  font-size: 0.85rem;
   text-decoration: none;
-  transition: background-color $transition-duration ease;
 
   &::before {
     margin-right: 0.4em;
     content: "↓";
   }
-
-  @include themed {
-    border-color: theme-color(accent);
-    color: theme-color(accent);
-
-    &:hover {
-      background-color: theme-color(accent-soft);
-    }
-  }
 }
 
 // "Show more" button below the experiences and formations lists
 .cv-button {
+  @include outlined-button(link);
+
   margin: $spacing-xs auto 0;
   padding: 0.45rem 1.25rem;
-  border: 1px solid;
-  border-radius: $radius;
-  font-size: 0.85rem;
   font-weight: 600;
+  background-color: transparent;
   cursor: pointer;
-  transition: background-color $transition-duration ease;
-
-  @include themed {
-    border-color: theme-color(accent);
-    color: theme-color(link);
-    background-color: transparent;
-
-    &:hover {
-      background-color: theme-color(accent-soft);
-    }
-  }
 }
 
 // Two-column block: title on the left, details on the right. Stacked below md.
@@ -83,23 +61,16 @@
 
   .block-title {
     @include flex-column;
+    @include card-header;
 
     padding: $spacing-md;
-    border-bottom: 1px solid;
 
-    @include themed {
-      border-color: theme-color(block-border);
-      background-color: theme-color(block-title-background);
-    }
-
+    // From md: the title column on the left, keeping the border color of the header
     @include from(md) {
       flex: 0 0 25%;
-      border-right: 1px solid;
+      border-right-style: solid;
+      border-right-width: 1px;
       border-bottom: none;
-
-      @include themed {
-        border-color: theme-color(block-border);
-      }
     }
 
     > * {
@@ -136,20 +107,10 @@
 
   .job-period,
   .job-location {
-    @include ui-font;
+    @include meta-text;
 
-    font-size: 0.8rem;
     font-weight: 600;
     text-align: center;
-
-    @include themed {
-      color: theme-color(text-muted);
-    }
-  }
-
-  .job-period svg {
-    width: 1rem;
-    height: 1rem;
   }
 
   .job-period {
@@ -159,6 +120,11 @@
 
     @include from(lg) {
       flex-direction: row;
+    }
+
+    svg {
+      width: 1rem;
+      height: 1rem;
     }
   }
 
@@ -197,168 +163,163 @@
   }
 }
 
-// One card per organization, in two columns from md (balanced like a masonry)
-.certification-groups {
-  columns: 1;
-  column-gap: $spacing-md;
+/* Certifications, grouped by organization */
 
-  @include from(md) {
-    columns: 2;
+#certifications-list {
+  // One card per organization, in two columns from md (balanced like a masonry)
+  .certification-groups {
+    columns: 1;
+    column-gap: $spacing-md;
+
+    @include from(md) {
+      columns: 2;
+    }
   }
-}
 
-.certification-group {
-  @include card;
+  .certification-group {
+    @include card;
 
-  break-inside: avoid;
-  margin-bottom: $spacing-md;
-  overflow: hidden;
+    break-inside: avoid;
+    margin-bottom: $spacing-md;
+    overflow: hidden;
 
-  header {
+    header {
+      @include card-header;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacing-sm;
+      padding: $spacing-sm $spacing-md;
+    }
+
+    ul {
+      @include unstyled-list;
+
+      margin: 0;
+      padding: $spacing-xs 0;
+    }
+  }
+
+  // Organization logo and name, linking to its website
+  .certification-organization {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: $spacing-sm;
-    padding: $spacing-sm $spacing-md;
-    border-bottom: 1px solid;
+    gap: 0.6rem;
+    min-width: 0;
+    text-decoration: none;
 
     @include themed {
-      border-color: theme-color(block-border);
-      background-color: theme-color(block-title-background);
+      color: theme-color(text);
     }
-  }
 
-  ul {
-    margin: 0;
-    padding: $spacing-xs 0;
-    list-style: none;
-  }
-}
-
-// Organization logo and name, linking to its website
-.certification-organization {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-width: 0;
-  text-decoration: none;
-
-  @include themed {
-    color: theme-color(text);
-  }
-
-  h4 {
-    margin: 0;
-    font-size: 1rem;
-  }
-
-  &:hover h4 {
-    text-decoration: underline;
-  }
-
-  img {
-    flex-shrink: 0;
-    width: auto;
-    max-width: 9rem;
-    height: 1.75rem;
-    object-fit: contain;
-  }
-
-  // Dark logos need a light backing in the dark theme
-  img:not(.white-logo) {
-    @include logo-backing;
-  }
-
-  // White logo: black on the light theme, as is on the dark one
-  .white-logo {
-    filter: brightness(0);
-
-    @include in-theme(dark) {
-      filter: none;
+    h4 {
+      margin: 0;
+      font-size: 1rem;
     }
-  }
-}
 
-// Number of certifications from this organization
-.certification-count {
-  @include ui-font;
-
-  flex-shrink: 0;
-  min-width: 1.5rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: $radius-pill;
-  font-size: 0.75rem;
-  text-align: center;
-
-  @include themed {
-    background-color: theme-color(accent-soft);
-    color: theme-color(accent);
-  }
-}
-
-// A certification: badge, name and date, linking to the badge
-.certification {
-  display: grid;
-  grid-template-columns: 5rem 1fr;
-  align-items: center;
-  column-gap: $spacing-md;
-  padding: $spacing-sm $spacing-md;
-  text-decoration: none;
-  transition: background-color $transition-duration ease;
-
-  @include themed {
-    color: theme-color(text);
-
-    &:hover,
-    &:focus-visible {
-      background-color: theme-color(subtle-background);
+    &:hover h4 {
+      text-decoration: underline;
     }
-  }
-
-  img {
-    grid-row: span 2;
-    width: 5rem;
-    height: 5rem;
-    object-fit: contain;
-  }
-
-  // A scanned certificate: a large thumbnail above the name instead of a square badge
-  &.landscape {
-    grid-template-columns: 1fr;
-    row-gap: $spacing-xs;
 
     img {
-      grid-row: auto;
-      width: 100%;
-      max-width: 24rem;
-      height: auto;
-      margin-bottom: $spacing-xs;
-      border: 1px solid;
-      border-radius: $radius;
+      flex-shrink: 0;
+      width: auto;
+      max-width: 9rem;
+      height: 1.75rem;
+      object-fit: contain;
+    }
 
-      @include themed {
-        border-color: theme-color(block-border);
+    // Dark logos need a light backing in the dark theme
+    img:not(.white-logo) {
+      @include logo-backing;
+    }
+
+    // White logo: black on the light theme, as is on the dark one
+    .white-logo {
+      filter: brightness(0);
+
+      @include in-theme(dark) {
+        filter: none;
       }
     }
   }
 
-  .certification-name {
-    overflow-wrap: anywhere;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  &:hover .certification-name {
-    text-decoration: underline;
-  }
-
-  time {
+  // Number of certifications from this organization
+  .certification-count {
     @include ui-font;
 
-    font-size: 0.8rem;
+    flex-shrink: 0;
+    min-width: 1.5rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: $radius-pill;
+    font-size: 0.75rem;
+    text-align: center;
 
     @include themed {
-      color: theme-color(text-muted);
+      background-color: theme-color(accent-soft);
+      color: theme-color(accent);
+    }
+  }
+
+  // A certification: badge, name and date, linking to the badge
+  .certification {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    align-items: center;
+    column-gap: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    text-decoration: none;
+    transition: background-color $transition-duration ease;
+
+    @include themed {
+      color: theme-color(text);
+
+      &:hover,
+      &:focus-visible {
+        background-color: theme-color(subtle-background);
+      }
+    }
+
+    img {
+      grid-row: span 2;
+      width: 5rem;
+      height: 5rem;
+      object-fit: contain;
+    }
+
+    // A scanned certificate: a large thumbnail above the name instead of a square badge
+    &.landscape {
+      grid-template-columns: 1fr;
+      row-gap: $spacing-xs;
+
+      img {
+        grid-row: auto;
+        width: 100%;
+        max-width: 24rem;
+        height: auto;
+        margin-bottom: $spacing-xs;
+        border: 1px solid;
+        border-radius: $radius;
+
+        @include themed {
+          border-color: theme-color(block-border);
+        }
+      }
+    }
+
+    .certification-name {
+      overflow-wrap: anywhere;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    &:hover .certification-name {
+      text-decoration: underline;
+    }
+
+    time {
+      @include meta-text;
     }
   }
 }

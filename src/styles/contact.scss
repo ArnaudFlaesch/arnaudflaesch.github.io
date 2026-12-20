@@ -5,91 +5,91 @@
 
 #contact-form {
   @include flex-column($spacing-lg);
-}
 
-// Name and email stacked on mobile, side by side from sm
-#contact-informations {
-  @include flex-column($spacing-md);
+  // Name and email stacked on mobile, side by side from sm
+  #contact-informations {
+    @include flex-column($spacing-md);
 
-  @include from(sm) {
-    flex-direction: row;
-    gap: $spacing-xl;
-  }
-}
-
-.form-field {
-  flex: 1;
-
-  label {
-    display: block;
-    margin-bottom: $spacing-xs;
-    font-size: 0.85rem;
-    font-weight: 600;
+    @include from(sm) {
+      flex-direction: row;
+      gap: $spacing-xl;
+    }
   }
 
-  input,
-  textarea {
-    width: 100%;
-    padding: 0.6rem 0.8rem;
-    border: 1px solid;
-    border-radius: $radius-lg;
-    transition:
-      border-color $transition-duration ease,
-      box-shadow $transition-duration ease;
+  .form-field {
+    flex: 1;
 
-    @include themed {
-      border-color: theme-color(input-border);
-      color: theme-color(text);
-      background-color: theme-color(input-background);
+    label {
+      display: block;
+      margin-bottom: $spacing-xs;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
 
-      &:focus {
-        border-color: theme-color(accent);
-        outline: none;
-        box-shadow: 0 0 0 3px theme-color(accent-soft);
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid;
+      border-radius: $radius-lg;
+      transition:
+        border-color $transition-duration ease,
+        box-shadow $transition-duration ease;
+
+      @include themed {
+        border-color: theme-color(input-border);
+        color: theme-color(text);
+        background-color: theme-color(input-background);
+
+        &:focus {
+          border-color: theme-color(accent);
+          outline: none;
+          box-shadow: 0 0 0 3px theme-color(accent-soft);
+        }
       }
     }
-  }
 
-  textarea {
-    resize: vertical;
-  }
-}
-
-#submit-button {
-  width: 100%;
-  margin: 0 auto;
-  padding: 0.65rem 2rem;
-  border: none;
-  border-radius: $radius;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color $transition-duration ease,
-    transform $transition-duration ease;
-
-  @include themed {
-    color: theme-color(button-text);
-    background-color: theme-color(link);
-    box-shadow: theme-color(card-shadow);
-
-    &:hover:enabled {
-      background-color: theme-color(link-hover);
+    textarea {
+      resize: vertical;
     }
   }
 
-  &:hover:enabled {
-    transform: translateY(-1px);
-  }
-
-  @include from(sm) {
-    width: auto;
-  }
-
-  &:disabled {
-    cursor: not-allowed;
+  #submit-button {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0.65rem 2rem;
+    border: none;
+    border-radius: $radius;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color $transition-duration ease,
+      transform $transition-duration ease;
 
     @include themed {
-      background-color: theme-color(disabled);
+      color: theme-color(button-text);
+      background-color: theme-color(link);
+      box-shadow: theme-color(card-shadow);
+
+      &:hover:enabled {
+        background-color: theme-color(link-hover);
+      }
+    }
+
+    &:hover:enabled {
+      transform: translateY(-1px);
+    }
+
+    @include from(sm) {
+      width: auto;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+
+      @include themed {
+        background-color: theme-color(disabled);
+      }
     }
   }
 }

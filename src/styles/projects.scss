@@ -13,100 +13,95 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: $spacing-xl;
   }
-}
 
-// Each project in an editor window: the title bar holds the name and the GitHub link
-.repository-widget-container {
-  @include flex-column($spacing-md);
-  @include card;
-  @include card-hover;
+  // Each project in an editor window: the title bar holds the name and the GitHub link
+  .repository-widget-container {
+    @include flex-column($spacing-md);
+    @include card;
+    @include card-hover;
 
-  overflow: hidden;
-  padding-bottom: $spacing-lg;
-
-  > :not(.repository-widget-title) {
-    padding-inline: $spacing-md;
-  }
-
-  .repository-widget-title {
-    @include window-bar;
-
-    h3 {
-      flex: 1;
-      min-width: 0;
-      margin: 0;
-      font-size: 1rem;
-      overflow-wrap: anywhere;
-    }
-
-    h3 a {
-      text-decoration: none;
-    }
-
-    img {
-      @include logo-backing;
-
-      display: block;
-      width: 1.5rem;
-      height: 1.5rem;
-    }
-  }
-}
-
-.technical-stack {
-  @include flex-column($spacing-sm);
-
-  // Section labels, written as comments
-  > div:nth-child(odd) {
-    @include ui-font;
-
-    margin-top: $spacing-sm;
-    font-size: 0.8rem;
-
-    @include themed {
-      color: theme-color(text-muted);
-    }
-  }
-
-  .languages-container {
-    display: flex;
-    gap: 2px;
     overflow: hidden;
-    border-radius: $radius-pill;
-  }
+    padding-bottom: $spacing-lg;
 
-  .language-edge {
-    height: 0.5rem;
-  }
-}
+    > :not(.repository-widget-title) {
+      padding-inline: $spacing-md;
+    }
 
-// Languages with their GitHub color and share, under the bar
-.language-legend {
-  @include ui-font;
+    .repository-widget-title {
+      @include window-bar;
 
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-xs $spacing-md;
-  margin: 0;
-  font-size: 0.75rem;
-  list-style: none;
+      h3 {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        font-size: 1rem;
+        overflow-wrap: anywhere;
 
-  li {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin: 0;
-  }
+        a {
+          text-decoration: none;
+        }
+      }
 
-  .language-dot {
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-  }
+      img {
+        @include logo-backing;
 
-  .language-share {
-    @include themed {
-      color: theme-color(text-muted);
+        display: block;
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+
+    .technical-stack {
+      @include flex-column($spacing-sm);
+
+      // Section labels, written as comments
+      > div:nth-child(odd) {
+        @include meta-text;
+
+        margin-top: $spacing-sm;
+      }
+
+      .languages-container {
+        display: flex;
+        gap: 2px;
+        overflow: hidden;
+        border-radius: $radius-pill;
+      }
+
+      .language-edge {
+        height: 0.5rem;
+      }
+
+      // Languages with their GitHub color and share, under the bar
+      .language-legend {
+        @include ui-font;
+        @include unstyled-list;
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-xs $spacing-md;
+        margin: 0;
+        font-size: 0.75rem;
+
+        li {
+          display: flex;
+          align-items: center;
+          gap: 0.35rem;
+          margin: 0;
+        }
+
+        .language-dot {
+          width: 0.6rem;
+          height: 0.6rem;
+          border-radius: 50%;
+        }
+
+        .language-share {
+          @include themed {
+            color: theme-color(text-muted);
+          }
+        }
+      }
     }
   }
 }
