@@ -15,28 +15,27 @@
   }
 }
 
+// Each project in an editor window: the title bar holds the name and the GitHub link
 .repository-widget-container {
-  @include flex-column($spacing-sm);
+  @include flex-column($spacing-md);
   @include card;
   @include card-hover;
 
-  padding: $spacing-md $spacing-md $spacing-lg;
+  overflow: hidden;
+  padding-bottom: $spacing-lg;
+
+  > :not(.repository-widget-title) {
+    padding-inline: $spacing-md;
+  }
 
   .repository-widget-title {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: $spacing-sm;
-    padding-bottom: $spacing-sm;
-    border-bottom: 1px solid;
-
-    @include themed {
-      border-color: theme-color(divider);
-    }
+    @include window-bar;
 
     h3 {
+      flex: 1;
       min-width: 0;
       margin: 0;
+      font-size: 1rem;
       overflow-wrap: anywhere;
     }
 
@@ -46,33 +45,31 @@
 
     img {
       @include logo-backing;
+
+      display: block;
+      width: 1.5rem;
+      height: 1.5rem;
     }
   }
 }
 
 .technical-stack {
-  @include flex-column($spacing-md);
+  @include flex-column($spacing-sm);
 
-  margin: $spacing-sm 0 0;
-
-  // Section labels
+  // Section labels, written as comments
   > div:nth-child(odd) {
     @include ui-font;
 
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    margin-top: $spacing-sm;
+    font-size: 0.8rem;
 
     @include themed {
-      color: theme-color(text-muted);
+      color: theme-color(syntax-comment);
     }
-  }
 
-  .repository-icons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2em 0.8em;
+    &::before {
+      content: "// ";
+    }
   }
 
   .languages-container {
@@ -83,6 +80,37 @@
   }
 
   .language-edge {
+    height: 0.5rem;
+  }
+}
+
+// Languages with their GitHub color and share, under the bar
+.language-legend {
+  @include ui-font;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs $spacing-md;
+  margin: 0;
+  font-size: 0.75rem;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+  }
+
+  .language-dot {
+    width: 0.6rem;
     height: 0.6rem;
+    border-radius: 50%;
+  }
+
+  .language-share {
+    @include themed {
+      color: theme-color(text-muted);
+    }
   }
 }

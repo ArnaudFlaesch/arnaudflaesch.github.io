@@ -23,6 +23,32 @@
   column-gap: $spacing-md;
 }
 
+// Download link styled as a command button: "↓ Télécharger mon CV"
+#cv-download-button {
+  @include ui-font;
+
+  padding: 0.3rem 0.9rem;
+  border: 1px solid;
+  border-radius: $radius;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background-color $transition-duration ease;
+
+  &::before {
+    margin-right: 0.4em;
+    content: "↓";
+  }
+
+  @include themed {
+    border-color: theme-color(accent);
+    color: theme-color(accent);
+
+    &:hover {
+      background-color: theme-color(accent-soft);
+    }
+  }
+}
+
 // "Show more" button below the experiences and formations lists
 .cv-button {
   @include ui-font;
@@ -30,7 +56,7 @@
   margin: $spacing-xs auto 0;
   padding: 0.45rem 1.25rem;
   border: 1px solid;
-  border-radius: $radius-pill;
+  border-radius: $radius;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -175,10 +201,4 @@
     place-content: center;
     align-items: center;
   }
-}
-
-#skills-list .detail-info {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-md;
 }

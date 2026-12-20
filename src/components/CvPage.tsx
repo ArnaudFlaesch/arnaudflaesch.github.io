@@ -2,7 +2,7 @@ import Certifications from "~/components/Certifications";
 import DetailBlock from "~/components/DetailBlock";
 import ExpandableList from "~/components/ExpandableList";
 import Experience from "~/components/Experience";
-import TechIcon from "~/components/TechIcon";
+import TechPill from "~/components/TechPill";
 import { formationData } from "~/data/EducationData";
 import { hobbiesList } from "~/data/HobbiesData";
 import { DEFAULT_LOCALE, fullName, type Locale } from "~/data/SiteData";
@@ -49,9 +49,11 @@ export default function CvPage({ locale }: { locale: Locale }) {
         <h2>{t("LANGUAGES.TOOLS", locale)}</h2>
         {skills.map(({ label, skills }) => (
           <DetailBlock key={label} title={<h3>{t(label, locale)}</h3>}>
-            {skills.map((skill) => (
-              <TechIcon key={skill.name} category={label} skill={skill} />
-            ))}
+            <div className="tech-pill-list">
+              {skills.map((skill) => (
+                <TechPill key={skill.name} category={label} skill={skill} />
+              ))}
+            </div>
           </DetailBlock>
         ))}
       </div>

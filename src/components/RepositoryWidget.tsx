@@ -1,9 +1,11 @@
 import ImageTooltip from "~/components/ImageTooltip";
-import TechIcon from "~/components/TechIcon";
+import TechPill from "~/components/TechPill";
 import type { IProjectData } from "~/data/ProjectsData";
 import type { Locale } from "~/data/SiteData";
 import type { IRepository } from "~/model/IRepository";
 import { t } from "~/utils/i18n";
+
+const percentFormat = (locale: Locale) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
 
 interface RepositoryWidgetProps {
   project: IProjectData;
@@ -39,9 +41,9 @@ export default function RepositoryWidget({ project, repository, locale }: Reposi
 
       <div className="technical-stack">
         <div>{t("TECHNICAL.STACK", locale)} :</div>
-        <div className="repository-icons">
+        <div className="repository-icons tech-pill-list">
           {project.repoIcons.map((icon) => (
-            <TechIcon key={icon.name} category={icon.label} skill={icon} />
+            <TechPill key={icon.name} category={icon.label} skill={icon} />
           ))}
         </div>
 
@@ -56,6 +58,15 @@ export default function RepositoryWidget({ project, repository, locale }: Reposi
             />
           ))}
         </div>
+        <ul className="language-legend">
+          {edges.map(({ node, size }) => (
+            <li key={node.name}>
+              <span className="language-dot" style={{ backgroundColor: node.color }} />
+              {node.name}
+              <span className="language-share">{percentFormat(locale).format(size / totalSize)}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
