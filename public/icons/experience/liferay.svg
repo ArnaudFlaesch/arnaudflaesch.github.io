@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Liferay">
+  <rect x="1" y="1" width="22" height="22" rx="3" fill="#0b63ce"/>
+  <g fill="#fff">
+    <rect x="4" y="4" width="4.5" height="4.5" rx=".6"/>
+    <rect x="9.75" y="4" width="4.5" height="4.5" rx=".6" opacity=".8"/>
+    <rect x="15.5" y="4" width="4.5" height="4.5" rx=".6" opacity=".6"/>
+    <rect x="4" y="9.75" width="4.5" height="4.5" rx=".6" opacity=".8"/>
+    <rect x="9.75" y="9.75" width="4.5" height="4.5" rx=".6" opacity=".6"/>
+    <rect x="15.5" y="9.75" width="4.5" height="4.5" rx=".6" opacity=".4"/>
+    <rect x="4" y="15.5" width="4.5" height="4.5" rx=".6" opacity=".6"/>
+    <rect x="9.75" y="15.5" width="4.5" height="4.5" rx=".6" opacity=".4"/>
+    <rect x="15.5" y="15.5" width="4.5" height="4.5" rx=".6" opacity=".2"/>
+  </g>
+</svg>

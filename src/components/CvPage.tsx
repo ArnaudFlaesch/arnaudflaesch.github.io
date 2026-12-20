@@ -28,7 +28,7 @@ export default function CvPage({ locale }: { locale: Locale }) {
         </div>
         <ExpandableList
           items={jobData.map((job) => (
-            <Experience key={job.name} experience={job} locale={locale} />
+            <Experience key={job.name} experience={job} locale={locale} showSkills />
           ))}
           initialCount={DEFAULT_NUMBER_OF_JOBS_TO_SHOW}
           showMoreLabel={t("SEE.MORE.EXPERIENCES", locale)}
