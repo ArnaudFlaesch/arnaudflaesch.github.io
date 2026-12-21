@@ -1,4 +1,3 @@
-@use "sass:list";
 @use "sass:map";
 @use "sass:selector";
 @use "variables" as *;
@@ -218,9 +217,7 @@ $-current-theme: $default-theme;
   }
 }
 
-$-window-dot-size: 0.65rem;
-
-// Title bar of an editor or terminal window: the three dots, then the content (a title)
+// Title bar of an editor or terminal window, holding its title
 @mixin window-bar {
   @include ui-font;
 
@@ -236,20 +233,6 @@ $-window-dot-size: 0.65rem;
     border-color: theme-color(block-border);
     color: theme-color(text-muted);
     background-color: theme-color(window-bar);
-  }
-
-  // One dot, the two others are its shadows
-  &::before {
-    flex-shrink: 0;
-    width: $-window-dot-size;
-    height: $-window-dot-size;
-    margin-right: $-window-dot-size * 3.2;
-    border-radius: 50%;
-    background-color: list.nth($window-dot-colors, 1);
-    box-shadow:
-      ($-window-dot-size * 1.6) 0 0 list.nth($window-dot-colors, 2),
-      ($-window-dot-size * 3.2) 0 0 list.nth($window-dot-colors, 3);
-    content: "";
   }
 }
 
