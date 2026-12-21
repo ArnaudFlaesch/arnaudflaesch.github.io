@@ -14,7 +14,7 @@
     gap: $spacing-xl;
   }
 
-  // Each project in an editor window: the title bar holds the name and the GitHub link
+  // Each project in an editor window, its GitHub path in the title bar
   .repository-widget-container {
     @include flex-column($spacing-md);
     @include card;
@@ -34,11 +34,21 @@
         flex: 1;
         min-width: 0;
         margin: 0;
-        font-size: 1rem;
-        overflow-wrap: anywhere;
+        font-family: $font-mono;
+        font-size: 0.95rem;
+        letter-spacing: 0;
+        overflow-wrap: break-word;
 
         a {
           text-decoration: none;
+        }
+      }
+
+      .repository-owner {
+        font-weight: normal;
+
+        @include themed {
+          color: theme-color(text-muted);
         }
       }
 
@@ -51,10 +61,14 @@
       }
     }
 
+    .repository-description {
+      margin: 0;
+    }
+
     .technical-stack {
       @include flex-column($spacing-sm);
 
-      // Section labels, written as comments
+      // Section labels
       > div:nth-child(odd) {
         @include meta-text;
 

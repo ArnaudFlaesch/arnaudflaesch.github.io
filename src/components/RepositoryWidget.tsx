@@ -13,8 +13,10 @@ interface RepositoryWidgetProps {
   locale: Locale;
 }
 
+/** A project as an editor window: its GitHub path in the title bar, then its description and stack */
 export default function RepositoryWidget({ project, repository, locale }: RepositoryWidgetProps) {
   const { name, url, languages } = repository;
+  const owner = new URL(url).pathname.split("/")[1];
   const edges = languages.edges.toSorted((a, b) => b.size - a.size);
   const totalSize = languages.totalSize || 1;
 
@@ -23,6 +25,8 @@ export default function RepositoryWidget({ project, repository, locale }: Reposi
       <div className="repository-widget-title">
         <h3>
           <a href={url} target="_blank" rel="noopener noreferrer">
+            <span className="repository-owner">{owner}/</span>
+            <wbr />
             {name}
           </a>
         </h3>
@@ -37,17 +41,17 @@ export default function RepositoryWidget({ project, repository, locale }: Reposi
         </a>
       </div>
 
-      <div>{t(project.description, locale)}</div>
+      <p className="repository-description">{t(project.description, locale)}</p>
 
       <div className="technical-stack">
-        <div>{t("TECHNICAL.STACK", locale)} :</div>
+        <div>{t("TECHNICAL.STACK", locale)}</div>
         <div className="repository-icons tech-pill-list">
           {project.repoIcons.map((icon) => (
             <TechPill key={icon.name} category={icon.label} skill={icon} />
           ))}
         </div>
 
-        <div>{t("LANGUAGES.USED", locale)} :</div>
+        <div>{t("LANGUAGES.USED", locale)}</div>
         <div className="languages-container">
           {edges.map(({ node, size }) => (
             <div
