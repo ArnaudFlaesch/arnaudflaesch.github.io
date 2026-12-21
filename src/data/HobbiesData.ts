@@ -1,7 +1,12 @@
-import type { ITranslatableElement } from "~/model/ITranslatableElement";
+import DirectionsRunOutlined from "@mui/icons-material/DirectionsRunOutlined";
+import FlightTakeoffOutlined from "@mui/icons-material/FlightTakeoffOutlined";
+import VolunteerActivismOutlined from "@mui/icons-material/VolunteerActivismOutlined";
 
-export const hobbiesList: ITranslatableElement[] = [
+import type { IHobby } from "~/model/IHobby";
+
+export const hobbiesList: IHobby[] = [
   {
+    icon: DirectionsRunOutlined,
     fr: {
       title: "Course à pieds",
       description:
@@ -14,6 +19,7 @@ export const hobbiesList: ITranslatableElement[] = [
     }
   },
   {
+    icon: VolunteerActivismOutlined,
     fr: {
       title: "Bénévolat",
       description: "Actions de bénévolat pour des évènements sportifs et culturels à Paris et à Montréal."
@@ -24,6 +30,7 @@ export const hobbiesList: ITranslatableElement[] = [
     }
   },
   {
+    icon: FlightTakeoffOutlined,
     fr: {
       title: "Voyages",
       description: "Japon, Canada, États-Unis (New York et côte ouest), Londres et Hong Kong."

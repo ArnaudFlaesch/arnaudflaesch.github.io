@@ -21,6 +21,17 @@
 #skills-list,
 #hobbies-list {
   @include flex-column($spacing-sm);
+
+  // Icon of the hobby before its title
+  .hobby-title {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  .hobby-icon {
+    @include tinted-icon;
+  }
 }
 
 // Icon before the label of the CV buttons
