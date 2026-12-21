@@ -1,4 +1,4 @@
-import { scrumOrgLink } from "./SiteData";
+import { credlyLink, scrumOrgLink } from "./SiteData";
 
 /** The organization issuing the certifications: the header of its card */
 interface ICertificationOrganization {
@@ -77,7 +77,7 @@ export const certificationsData: ICertificationGroup[] = [
   {
     organization: {
       name: "Google Cloud",
-      link: "https://cloud.google.com/",
+      link: credlyLink,
       logoPath: "/icons/tools/google-cloud.png"
     },
     certifications: [
@@ -112,7 +112,7 @@ export const certificationsData: ICertificationGroup[] = [
     ]
   },
   {
-    organization: { name: "Scrum.org", link: "https://www.scrum.org/", logoPath: "/icons/socials/scrum-org-icon.png" },
+    organization: { name: "Scrum.org", link: scrumOrgLink, logoPath: "/icons/socials/scrum-org-icon.png" },
     certifications: [
       {
         name: "Professional Scrum Master I",

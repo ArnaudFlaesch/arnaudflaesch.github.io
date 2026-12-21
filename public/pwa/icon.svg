@@ -6,7 +6,7 @@
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#background)"/>
-  <g fill="none" stroke="#a9bbff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#7fb6f0" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
     <path d="M120 380 190 132 260 380M146 290h88"/>
     <path d="M310 380V132h100M310 252h82"/>
   </g>
