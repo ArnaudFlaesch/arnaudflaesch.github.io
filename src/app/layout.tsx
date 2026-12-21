@@ -1,4 +1,7 @@
+import type { Viewport } from "next";
 import type { ReactNode } from "react";
+import { PWA_THEME_COLOR } from "~/app/manifest";
+import ServiceWorkerRegistration from "~/components/ServiceWorkerRegistration";
 import SiteLayout from "~/components/SiteLayout";
 import { DEFAULT_LOCALE } from "~/data/SiteData";
 import { buildMetadata } from "~/utils/seo";
@@ -10,7 +13,13 @@ import "~/styles/cv.scss";
 import "~/styles/projects.scss";
 import "~/styles/contact.scss";
 
-export const metadata = buildMetadata({ path: "/", locale: DEFAULT_LOCALE });
+export const metadata = {
+  ...buildMetadata({ path: "/", locale: DEFAULT_LOCALE }),
+  appleWebApp: { capable: true, title: "AF", statusBarStyle: "black-translucent" },
+  icons: { apple: "/pwa/apple-touch-icon.png" }
+};
+
+export const viewport: Viewport = { themeColor: PWA_THEME_COLOR };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -24,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         */}
         <script {...THEME_INIT_SCRIPT} />
         <SiteLayout>{children}</SiteLayout>
+        <ServiceWorkerRegistration />
       </body>
     </html>
   );
