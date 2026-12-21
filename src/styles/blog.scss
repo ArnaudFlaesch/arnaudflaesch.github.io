@@ -35,12 +35,6 @@
     border-color: $terminal-border;
     color: $terminal-muted;
     background-color: $terminal-bar-background;
-
-    // Keeps the title centered despite the dots on the left
-    &::after {
-      width: 4.5rem;
-      content: "";
-    }
   }
 
   .terminal-body {

@@ -111,9 +111,6 @@ $themes: (
   )
 );
 
-// Window title bar dots (close, minimize, maximize), softened to match the palette: the same in both themes
-$window-dot-colors: (#f07a8a, #f0c27b, #8fd19e);
-
 // Terminal of the home page: midnight in both themes, like the dark theme
 $terminal-background: #070a15;
 $terminal-bar-background: #121a2e;
