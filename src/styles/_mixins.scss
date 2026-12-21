@@ -109,6 +109,21 @@ $-current-theme: $default-theme;
   }
 }
 
+// Outlined icon in a tinted rounded square
+@mixin tinted-icon($size: 1.1rem) {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  width: $size;
+  height: $size;
+  padding: 0.4rem;
+  border-radius: $radius-lg;
+
+  @include themed {
+    background-color: theme-color(accent-soft);
+    color: theme-color(accent);
+  }
+}
+
 // List without bullets nor indentation
 @mixin unstyled-list {
   margin-left: 0;

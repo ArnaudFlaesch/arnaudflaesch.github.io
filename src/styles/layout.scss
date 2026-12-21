@@ -372,19 +372,8 @@
         gap: 0.6rem;
       }
 
-      // Outlined icon in a tinted rounded square
       .profile-icon {
-        flex-shrink: 0;
-        box-sizing: content-box;
-        width: 1.1rem;
-        height: 1.1rem;
-        padding: 0.4rem;
-        border-radius: $radius-lg;
-
-        @include themed {
-          background-color: theme-color(accent-soft);
-          color: theme-color(accent);
-        }
+        @include tinted-icon;
       }
     }
 

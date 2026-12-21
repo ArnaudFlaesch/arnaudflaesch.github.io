@@ -64,7 +64,15 @@ export default function CvPage({ locale }: { locale: Locale }) {
       <div id="hobbies-list">
         <h2>{t("HOBBIES", locale)}</h2>
         {hobbiesList.map((hobby) => (
-          <DetailBlock key={hobby.fr.title} title={<h3>{hobby[locale].title}</h3>}>
+          <DetailBlock
+            key={hobby.fr.title}
+            title={
+              <h3 className="hobby-title">
+                <hobby.icon className="hobby-icon" aria-hidden />
+                {hobby[locale].title}
+              </h3>
+            }
+          >
             {hobby[locale].description}
           </DetailBlock>
         ))}
