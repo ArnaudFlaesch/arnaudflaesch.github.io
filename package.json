@@ -5,6 +5,12 @@
   "description": "Site web personnel",
   "homepage": "https://arnaudflaesch.github.io",
   "private": true,
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ],
   "engines": {
     "node": "26.x",
     "npm": "11.x || 12.x"
