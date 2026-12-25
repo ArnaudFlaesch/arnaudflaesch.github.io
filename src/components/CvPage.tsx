@@ -1,8 +1,10 @@
+import FileDownloadOutlined from "@mui/icons-material/FileDownloadOutlined";
+
 import Certifications from "~/components/Certifications";
 import DetailBlock from "~/components/DetailBlock";
 import ExpandableList from "~/components/ExpandableList";
 import Experience from "~/components/Experience";
-import TechIcon from "~/components/TechIcon";
+import TechPill from "~/components/TechPill";
 import { formationData } from "~/data/EducationData";
 import { hobbiesList } from "~/data/HobbiesData";
 import { DEFAULT_LOCALE, fullName, type Locale } from "~/data/SiteData";
@@ -23,12 +25,13 @@ export default function CvPage({ locale }: { locale: Locale }) {
             href={locale === DEFAULT_LOCALE ? "/CV.pdf" : "/Resume.pdf"}
             download={`${t("RESUME", locale)} ${fullName}.pdf`}
           >
+            <FileDownloadOutlined className="button-icon" aria-hidden />
             {t("DOWNLOAD.RESUME", locale)}
           </a>
         </div>
         <ExpandableList
           items={jobData.map((job) => (
-            <Experience key={job.name} experience={job} locale={locale} />
+            <Experience key={job.name} experience={job} locale={locale} showSkills />
           ))}
           initialCount={DEFAULT_NUMBER_OF_JOBS_TO_SHOW}
           showMoreLabel={t("SEE.MORE.EXPERIENCES", locale)}
@@ -49,9 +52,11 @@ export default function CvPage({ locale }: { locale: Locale }) {
         <h2>{t("LANGUAGES.TOOLS", locale)}</h2>
         {skills.map(({ label, skills }) => (
           <DetailBlock key={label} title={<h3>{t(label, locale)}</h3>}>
-            {skills.map((skill) => (
-              <TechIcon key={skill.name} category={label} skill={skill} />
-            ))}
+            <div className="tech-pill-list">
+              {skills.map((skill) => (
+                <TechPill key={skill.name} category={label} skill={skill} />
+              ))}
+            </div>
           </DetailBlock>
         ))}
       </div>
@@ -59,7 +64,15 @@ export default function CvPage({ locale }: { locale: Locale }) {
       <div id="hobbies-list">
         <h2>{t("HOBBIES", locale)}</h2>
         {hobbiesList.map((hobby) => (
-          <DetailBlock key={hobby.fr.title} title={<h3>{hobby[locale].title}</h3>}>
+          <DetailBlock
+            key={hobby.fr.title}
+            title={
+              <h3 className="hobby-title">
+                <hobby.icon className="hobby-icon" aria-hidden />
+                {hobby[locale].title}
+              </h3>
+            }
+          >
             {hobby[locale].description}
           </DetailBlock>
         ))}

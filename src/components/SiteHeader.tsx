@@ -5,14 +5,15 @@ import { useRouter } from "next/navigation";
 import BookOutlined from "@mui/icons-material/BookOutlined";
 import Code from "@mui/icons-material/Code";
 import EmailOutlined from "@mui/icons-material/EmailOutlined";
-import HomeTwoTone from "@mui/icons-material/HomeTwoTone";
-import WorkTwoTone from "@mui/icons-material/WorkTwoTone";
-import { DEFAULT_LOCALE, fullName, type Locale } from "~/data/SiteData";
+import HomeOutlined from "@mui/icons-material/HomeOutlined";
+import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
+import ThemeToggle from "~/components/ThemeToggle";
+import { DEFAULT_LOCALE, fullName, LOCALES, type Locale } from "~/data/SiteData";
 import { getLocalePath, parsePath, t } from "~/utils/i18n";
 
 const NAV_LINKS = [
-  { path: "/", label: "HOME.LABEL", icon: <HomeTwoTone /> },
-  { path: "/cv", label: "RESUME.LABEL", icon: <WorkTwoTone /> },
+  { path: "/", label: "HOME.LABEL", icon: <HomeOutlined /> },
+  { path: "/cv", label: "RESUME.LABEL", icon: <BusinessCenterOutlined /> },
   { path: "/blog", label: "BLOG.LABEL", icon: <BookOutlined /> },
   { path: "/projets", label: "PROJECTS.LABEL", icon: <Code /> },
   { path: "/contact", label: "CONTACT.LABEL", icon: <EmailOutlined /> }
@@ -33,24 +34,44 @@ export default function SiteHeader({ locale, pathname }: { locale: Locale; pathn
       </h1>
       <nav id="right-navbar">
         <div id="url-list">
-          {NAV_LINKS.map(({ path, label, icon }) => (
-            <Link key={path} className={isActive(path) ? "active" : undefined} href={getLocalePath(path, locale)}>
-              {icon}
-              {t(label, locale)}
-            </Link>
-          ))}
-        </div>
-
-        <div id="switch-language">
-          <button type="button" onClick={() => router.push(getLocalePath(currentPath, otherLocale))}>
-            {otherLocale === "en" ? (
-              <img height={30} alt="us flag" src="/icons/languages/us-flag.png" />
-            ) : (
-              <img height={30} alt="french flag" src="/icons/languages/french-flag.png" />
-            )}
-          </button>
+          {NAV_LINKS.map(({ path, label, icon }) => {
+            const active = isActive(path);
+            return (
+              <Link
+                key={path}
+                className={active ? "active" : undefined}
+                aria-current={active ? "page" : undefined}
+                href={getLocalePath(path, locale)}
+              >
+                {icon}
+                <span className="nav-label">{t(label, locale)}</span>
+              </Link>
+            );
+          })}
         </div>
       </nav>
+
+      <div id="header-actions">
+        <ThemeToggle locale={locale} />
+        <div id="switch-language">
+          {/* Both languages side by side, the current one highlighted: a click switches to the other */}
+          <button
+            type="button"
+            aria-label={t("LANGUAGE.SWITCH", locale)}
+            onClick={() => router.push(getLocalePath(currentPath, otherLocale))}
+          >
+            {LOCALES.map((language) => (
+              <span
+                key={language}
+                lang={language}
+                className={language === locale ? "language-option active" : "language-option"}
+              >
+                {language}
+              </span>
+            ))}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

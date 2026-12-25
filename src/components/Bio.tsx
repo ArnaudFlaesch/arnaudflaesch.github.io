@@ -1,4 +1,4 @@
-import Tooltip from "@mui/material/Tooltip";
+import ImageTooltip from "~/components/ImageTooltip";
 import { profileSocialLinks } from "~/data/ProfileSocialsData";
 import { defaultImageUrl, fullName, type Locale } from "~/data/SiteData";
 import { t } from "~/utils/i18n";
@@ -15,9 +15,7 @@ export default function Bio({ locale }: { locale: Locale }) {
       <div className="author-socials">
         {BIO_SOCIAL_LINKS.map(({ name, link, imgPath }) => (
           <a key={name} href={link} target="_blank" rel="noopener noreferrer">
-            <Tooltip title={name}>
-              <img src={imgPath} alt={name.toLowerCase()} width={40} height={40} />
-            </Tooltip>
+            <ImageTooltip title={name} src={imgPath} alt={name.toLowerCase()} width={32} height={32} />
           </a>
         ))}
       </div>

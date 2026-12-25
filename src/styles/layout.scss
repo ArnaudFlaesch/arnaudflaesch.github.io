@@ -1,288 +1,456 @@
 @use "variables" as *;
+@use "mixins" as *;
 
 /* Page frame: sticky header, profile sidebar and page content */
 
 #site-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  @include flex-column;
 
-  #fixed-header {
-    position: sticky;
-    top: 0;
-    z-index: 9999;
-    flex: 0 0 4.5rem;
-    background-color: $color-header-background;
+  min-height: 100vh;
+}
 
-    #portfolio-header {
+/* Header */
+
+#fixed-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid;
+
+  // Dark in both themes
+  @include themed {
+    border-color: theme-color(block-border);
+    background-image: linear-gradient(120deg, theme-color(header-gradient-start), theme-color(header-gradient-end));
+    box-shadow: theme-color(card-shadow);
+  }
+}
+
+// Mobile: name and language switch on the first row, navigation spanning the second row.
+// From md: name, navigation and language switch on a single row.
+#portfolio-header {
+  display: grid;
+  grid-template:
+    "title actions" auto
+    "nav nav" auto / 1fr auto;
+  align-items: center;
+  column-gap: $spacing-md;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: $spacing-xs $spacing-sm 0;
+
+  @include from(md) {
+    grid-template: "title nav actions" $header-height / auto 1fr auto;
+    column-gap: $spacing-lg;
+    padding: 0 $spacing-lg;
+  }
+
+  a {
+    @include unstyled-link;
+
+    @include themed {
+      color: theme-color(header-text);
+    }
+  }
+
+  h1 {
+    grid-area: title;
+    margin: 0;
+    font-size: 1.1rem;
+    white-space: nowrap;
+
+    @include from(md) {
+      font-size: 1.3rem;
+    }
+  }
+}
+
+#right-navbar {
+  grid-area: nav;
+  align-self: stretch;
+
+  #url-list {
+    display: flex;
+    justify-content: space-between;
+    height: 100%;
+
+    @include from(md) {
+      justify-content: flex-end;
+      align-items: center;
+      gap: $spacing-xs;
+    }
+
+    > a {
       display: flex;
-      justify-content: space-between;
-      place-items: center;
-      column-gap: 1em;
-      height: 100%;
-      padding: 0 3em;
+      flex: 1 1 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.1rem;
+      min-width: 0;
+      padding: $spacing-xs 0;
+      border-radius: $radius-lg $radius-lg 0 0;
+      font-size: 0.75rem;
+      transition: background-color $transition-duration ease;
 
-      a {
-        display: flex;
-        column-gap: 0.5em;
-        width: fit-content;
-        color: $color-header-text;
-        text-decoration: none;
+      // From md: icon and label on one line
+      @include from(md) {
+        flex: 0 1 auto;
+        flex-direction: row;
+        align-self: center;
+        gap: 0.4rem;
+        height: 2.25rem;
+        padding: 0 0.75rem;
+        border-radius: $radius;
+        font-size: 0.95rem;
       }
 
       svg {
-        width: 30px;
-      }
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 1.5rem;
 
-      h1 {
-        flex: 2 2 40%;
-        margin: auto 0 auto 2em;
-        font-size: x-large;
-
-        @media (700px <= width <= 1150px) {
-          flex: 1 2 20%;
-          margin: unset;
-        }
-
-        @media (width <= 700px) {
-          flex: 1 2 20%;
-          margin-left: 0.5em;
+        @include from(md) {
+          width: 1.15rem;
+          height: 1.15rem;
+          opacity: 0.85;
         }
       }
 
-      #right-navbar {
-        display: flex;
-        flex-basis: 70%;
-        height: 100%;
-
-        #url-list {
-          display: flex;
-          flex: 1 1 50%;
-          flex-wrap: wrap;
-          height: 100%;
-
-          > a {
-            flex: 1;
-            align-items: center;
-            padding: 0 0.5em;
-            border-radius: 2%;
-
-            svg {
-              margin-right: 0.5em;
-            }
-
-            &.active {
-              background-color: $color-nav-active;
-            }
-
-            &:hover {
-              background-color: white;
-            }
-
-            @media (width >= 950px) {
-              justify-content: center;
-            }
-
-            @media (width <= 700px) {
-              column-gap: 0.2em;
-              padding: 0;
-
-              svg {
-                width: 1.5em;
-                height: 2em;
-              }
-            }
-          }
-
-          @media (width <= 700px) {
-            column-gap: 0.2em;
-          }
-        }
-
-        #switch-language {
-          margin: auto 0;
-
-          img {
-            min-width: 100%;
-            min-height: 2em;
-          }
-        }
-
-        @media (width >= 950px) {
-          flex: 2 1 60%;
-          column-gap: 2.2em;
-        }
-
-        @media (width <= 700px) {
-          flex: 2 1 80%;
-        }
+      .nav-label {
+        overflow: hidden;
+        max-width: 100%;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
-      @media (width <= 700px) {
-        column-gap: 0.5em;
-        padding: 0 0.5em;
+      @include themed {
+        &.active {
+          color: theme-color(nav-active-text);
+          background-color: theme-color(nav-active);
+        }
+
+        &:hover,
+        &:focus-visible {
+          background-color: theme-color(nav-hover);
+        }
+      }
+    }
+  }
+}
+
+// Language and theme switches
+#header-actions {
+  display: flex;
+  grid-area: actions;
+  align-items: center;
+  gap: $spacing-sm;
+
+  // Same track as the theme switch, the current language highlighted like the active nav link
+  #switch-language button {
+    @include ui-font;
+    @include switch-track;
+
+    display: flex;
+    border-radius: $radius;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+
+    @include themed {
+      color: theme-color(header-text);
+    }
+
+    .language-option {
+      min-width: $theme-toggle-thumb-size;
+      padding: 0 0.35rem;
+      border-radius: 2px;
+      line-height: $theme-toggle-thumb-size;
+      opacity: 0.6;
+
+      &.active {
+        opacity: 1;
+
+        @include themed {
+          background-color: theme-color(nav-active);
+          color: theme-color(nav-active-text);
+        }
       }
     }
   }
 
-  #site-body {
+  // Switch: a track holding both icons, the thumb slides behind the icon of the active theme
+  #theme-toggle {
+    @include switch-track;
+
+    position: relative;
     display: flex;
-    flex: 1 0 calc(100% - 4.5rem);
-    padding: 2em 5em;
-    overflow-y: auto;
+    align-items: center;
+    border-radius: $theme-toggle-thumb-size;
 
+    svg {
+      position: relative; // above the thumb
+      box-sizing: border-box;
+      width: $theme-toggle-thumb-size;
+      height: $theme-toggle-thumb-size;
+      padding: 0.25rem;
+      transition: color 0.25s ease;
+    }
+
+    #theme-toggle-thumb {
+      position: absolute;
+      top: $theme-toggle-padding;
+      left: $theme-toggle-padding;
+      width: $theme-toggle-thumb-size;
+      height: $theme-toggle-thumb-size;
+      border-radius: 50%;
+      transition: transform 0.25s ease;
+
+      @include themed {
+        background-color: theme-color(toggle-thumb);
+        box-shadow: 0 1px 3px hsl(0deg 0% 0% / 35%);
+      }
+
+      @include in-theme(dark) {
+        transform: translateX(100%);
+      }
+    }
+
+    @include themed {
+      #theme-toggle-light {
+        color: theme-color(toggle-sun-icon);
+      }
+
+      #theme-toggle-dark {
+        color: theme-color(toggle-moon-icon);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      svg,
+      #theme-toggle-thumb {
+        transition: none;
+      }
+    }
+  }
+}
+
+/* Body: profile sidebar and page content */
+
+// Mobile: profile on top of the content. From md: profile in a fixed-width sidebar.
+#site-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-lg;
+  width: 100%;
+  max-width: $content-max-width;
+  margin: 0 auto;
+  padding: $spacing-md $spacing-md $spacing-lg;
+
+  @include from(md) {
+    grid-template-columns: $sidebar-width minmax(0, 1fr);
+    gap: $spacing-xl;
+    padding: $spacing-lg;
+  }
+
+  // Blog posts: narrower reading column, profile hidden on small screens
+  &.blog-view {
     #profile-container {
-      flex: 0 1 20%;
-
-      #profile-bio {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5em;
-
-        #avatar-link {
-          width: fit-content;
-          margin: 0 auto;
-
-          #bio-avatar {
-            width: 105px;
-            height: 100px;
-            margin: 0 auto;
-            border-radius: 50%;
-          }
-        }
-
-        #profile {
-          display: flex;
-          flex-direction: column;
-          row-gap: 2em;
-          margin: 0 auto;
-
-          #profile-info {
-            display: flex;
-            flex-direction: column;
-            row-gap: 0.5em;
-            justify-content: center;
-            margin-left: 0.3em;
-
-            > * {
-              display: flex;
-            }
-
-            .profile-icon {
-              margin-right: 1rem;
-            }
-
-            @media (width <= 700px) {
-              display: none;
-            }
-          }
-
-          #social-links {
-            display: flex;
-            flex-direction: column;
-            gap: 1em 0.5em;
-            font-size: 0.9rem;
-
-            .social-link {
-              display: flex;
-              align-items: center;
-              color: unset;
-
-              img {
-                border-radius: 50%;
-              }
-
-              span {
-                margin-left: 1rem;
-
-                @media (width <= 700px) {
-                  display: none;
-                }
-              }
-            }
-
-            @media (width <= 700px) {
-              flex-direction: row;
-              justify-content: center;
-              gap: 1em;
-            }
-          }
-
-          @media (width <= 700px) {
-            display: grid;
-            gap: 0.5em;
-            justify-items: center;
-          }
-        }
-      }
-
-      @media (width <= 700px) {
-        flex-basis: 10%;
+      @include below(md) {
+        display: none;
       }
     }
 
-    #site-page {
+    #site-content {
+      max-width: $article-max-width;
+    }
+  }
+}
+
+#site-page {
+  @include flex-column;
+
+  justify-content: space-between;
+  min-width: 0;
+
+  > footer {
+    margin-top: $spacing-xl;
+    padding-top: $spacing-md;
+    border-top: 1px solid;
+    font-size: 0.8rem;
+
+    @include themed {
+      border-color: theme-color(divider);
+      color: theme-color(text-muted);
+    }
+  }
+}
+
+#site-content {
+  @include flex-column;
+}
+
+#page-header {
+  margin-bottom: 0;
+}
+
+#page-description {
+  margin: $spacing-md 0 $spacing-xl;
+  font-size: 1.05rem;
+
+  @include below(md) {
+    margin: $spacing-sm 0 $spacing-lg;
+  }
+
+  @include themed {
+    color: theme-color(text-muted);
+  }
+}
+
+/* Profile sidebar */
+
+// Mobile: small avatar next to a row of social icons. From md: stacked column with labels.
+#profile-bio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+
+  // From md: a card in the sidebar, kept in view while scrolling long pages
+  @include from(md) {
+    @include card;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: $spacing;
+    padding: $spacing-lg $spacing-md;
+
+    // Only when the whole card fits on screen
+    @media (height >= 56rem) {
+      position: sticky;
+      top: calc($header-height + $spacing-lg);
+    }
+  }
+
+  #avatar-link {
+    flex-shrink: 0;
+    width: fit-content;
+
+    @include from(md) {
+      margin: 0 auto;
+    }
+  }
+
+  #bio-avatar {
+    @include avatar-ring(3px, 2px);
+
+    display: block;
+    width: 4rem;
+    height: 4rem;
+
+    @include from(md) {
+      width: 105px;
+      height: 100px;
+    }
+  }
+
+  #profile {
+    @include flex-column($spacing-lg);
+
+    #profile-info {
+      @include flex-column($spacing-sm);
+
+      font-size: 0.9rem;
+
+      @include below(md) {
+        display: none;
+      }
+
+      > * {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .profile-icon {
+        @include tinted-icon;
+      }
+    }
+
+    #social-links {
       display: flex;
-      flex: 0 0 80%;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 0 5%;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: $spacing-sm;
 
-      #site-content {
-        display: flex;
+      @include from(sm) {
+        gap: $spacing-sm $spacing-md;
+      }
+
+      @include from(md) {
         flex-direction: column;
+        gap: $spacing-xs;
+        padding-top: $spacing-md;
+        border-top: 1px solid;
+        font-size: 0.9rem;
 
-        #page-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: first baseline;
+        @include themed {
+          border-color: theme-color(divider);
+        }
+      }
 
-          @media (width <= 700px) {
-            margin-top: 0;
+      .social-link {
+        display: flex;
+        align-items: center;
+        color: inherit;
+        transition:
+          background-color $transition-duration ease,
+          transform $transition-duration ease;
+
+        @include below(md) {
+          &:hover {
+            transform: translateY(-2px);
           }
         }
 
-        #page-description {
-          margin: 1em 0 3em;
+        // From md: a full-width row highlighted on hover
+        @include from(md) {
+          padding: $spacing-xs $spacing-sm;
+          border-radius: $radius-pill;
+          text-decoration: none;
 
-          @media (width <= 700px) {
-            margin: 0.5em 0 2em;
+          @include themed {
+            &:hover {
+              background-color: theme-color(accent-soft);
+            }
           }
         }
 
-        @media (width <= 700px) {
-          padding: 0 1em;
+        img {
+          flex-shrink: 0;
+          width: 2rem;
+          height: 2rem;
+          border-radius: 50%;
+
+          // Keeps the dark round icons (GitHub, Medium) visible on the dark theme
+          @include themed {
+            box-shadow: 0 0 0 1px theme-color(icon-ring);
+          }
+
+          @include from(md) {
+            width: 35px;
+            height: 35px;
+          }
+        }
+
+        span {
+          margin-left: $spacing-md;
+
+          @include below(md) {
+            display: none;
+          }
         }
       }
-
-      @media (width <= 700px) {
-        flex-basis: 90%;
-        max-width: 100%;
-        margin-top: 2em;
-        padding: 0.2em;
-      }
-    }
-
-    // Blog posts use a wider content column, and hide the profile on small screens
-    &.blog-view {
-      #site-page {
-        max-width: 80%;
-
-        @media (width <= 700px) {
-          max-width: 100%;
-        }
-      }
-
-      #profile-container {
-        @media (width <= 700px) {
-          display: none;
-        }
-      }
-    }
-
-    @media (width <= 700px) {
-      flex-direction: column;
-      padding: 1em 1em 2em;
     }
   }
 }

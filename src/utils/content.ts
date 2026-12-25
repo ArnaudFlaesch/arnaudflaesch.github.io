@@ -2,7 +2,28 @@ import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import matter from "gray-matter";
-import { marked } from "marked";
+import { Marked } from "marked";
+import { markedHighlight } from "marked-highlight";
+import hljs from "highlight.js/lib/core";
+import bash from "highlight.js/lib/languages/bash";
+import javascript from "highlight.js/lib/languages/javascript";
+import json from "highlight.js/lib/languages/json";
+import typescript from "highlight.js/lib/languages/typescript";
+import yaml from "highlight.js/lib/languages/yaml";
+
+// Only the languages used by the articles ("yml" is an alias of yaml)
+for (const [name, language] of Object.entries({ bash, javascript, json, typescript, yaml })) {
+  hljs.registerLanguage(name, language);
+}
+
+// Code blocks are highlighted at build time: the HTML gets hljs-* classes, colored by blog.scss
+const marked = new Marked(
+  markedHighlight({
+    langPrefix: "hljs language-",
+    highlight: (code, lang) =>
+      hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : hljs.highlightAuto(code).value
+  })
+);
 
 export interface BlogPost {
   slug: string;

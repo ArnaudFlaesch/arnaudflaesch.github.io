@@ -1,0 +1,274 @@
+@use "sass:map";
+@use "sass:selector";
+@use "variables" as *;
+
+// Applies the content from the given breakpoint and up: @include from(md) { ... }
+@mixin from($breakpoint) {
+  @media (width >= map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+// Applies the content below the given breakpoint: @include below(md) { ... }
+@mixin below($breakpoint) {
+  @media (width < map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin flex-column($gap: 0) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+@mixin unstyled-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Theming */
+
+$-current-theme: $default-theme;
+
+// Value of the theme being written by the themed mixin. Fails the build on an unknown key.
+@function theme-color($key) {
+  $colors: map.get($themes, $-current-theme);
+
+  @if not map.has-key($colors, $key) {
+    @error "Unknown theme color `#{$key}` for theme `#{$-current-theme}`.";
+  }
+
+  @return map.get($colors, $key);
+}
+
+// Writes the content once per theme, with theme-color() returning that theme's values:
+// as-is for the default theme, under `:root.<theme>-mode &` for the others.
+// The theme class is set on <html> by the inline script of the root layout (see utils/theme.ts).
+@mixin themed {
+  @each $theme in map.keys($themes) {
+    $-current-theme: $theme !global;
+
+    @if $theme == $default-theme {
+      @content;
+    } @else {
+      @include in-theme($theme) {
+        @content;
+      }
+    }
+  }
+
+  $-current-theme: $default-theme !global;
+}
+
+// Applies the content only when the given non-default theme is active, for differences that are not colors.
+// Inside the root element (html, :root) the theme class is added to the selector itself instead of an ancestor.
+@mixin in-theme($theme) {
+  $theme-root: ":root.#{$theme}-mode";
+
+  @if "#{&}" == "html" or "#{&}" == ":root" {
+    @at-root #{selector.unify(&, $theme-root)} {
+      @content;
+    }
+  } @else {
+    #{$theme-root} & {
+      @content;
+    }
+  }
+}
+
+// Light backing behind images drawn for light backgrounds (logos, tool icons), so they stay readable in dark themes
+@mixin logo-backing {
+  border-radius: $radius;
+
+  @include themed {
+    background-color: theme-color(logo-background);
+  }
+
+  @include in-theme(dark) {
+    padding: $logo-backing-padding;
+  }
+}
+
+/* Shared components */
+
+// Monospace font for interface text: navigation, dates, labels and buttons
+@mixin ui-font {
+  font-family: $font-mono;
+  letter-spacing: 0;
+}
+
+// Secondary text in the interface font: dates, periods, labels
+@mixin meta-text($font-size: 0.8rem) {
+  @include ui-font;
+
+  font-size: $font-size;
+
+  @include themed {
+    color: theme-color(text-muted);
+  }
+}
+
+// Outlined icon in a tinted rounded square
+@mixin tinted-icon($size: 1.1rem) {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  width: $size;
+  height: $size;
+  padding: 0.4rem;
+  border-radius: $radius-lg;
+
+  @include themed {
+    background-color: theme-color(accent-soft);
+    color: theme-color(accent);
+  }
+}
+
+// List without bullets nor indentation
+@mixin unstyled-list {
+  margin-left: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Round picture with a ring: a gap of the card color, then the accent
+@mixin avatar-ring($gap, $ring) {
+  border-radius: 50%;
+  object-fit: cover;
+
+  @include themed {
+    box-shadow:
+      0 0 0 $gap theme-color(block-background),
+      0 0 0 ($gap + $ring) theme-color(accent);
+  }
+}
+
+// Link or button drawn as an outline in the accent color, tinted on hover
+@mixin outlined-button($text-color: accent) {
+  border: 1px solid;
+  border-radius: $radius;
+  font-size: 0.85rem;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    border-color: theme-color(accent);
+    color: theme-color($text-color);
+
+    &:hover {
+      background-color: theme-color(accent-soft);
+    }
+  }
+}
+
+// Sunken track of the header switches (language and theme)
+@mixin switch-track {
+  padding: $theme-toggle-padding;
+  border: none;
+  cursor: pointer;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    background-color: theme-color(toggle-track);
+    box-shadow: inset 0 1px 2px hsl(0deg 0% 0% / 25%);
+
+    &:hover {
+      background-color: theme-color(toggle-track-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid theme-color(header-text);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Tinted header strip of a card, separated from its content by a border
+@mixin card-header {
+  border-bottom: 1px solid;
+
+  @include themed {
+    border-color: theme-color(block-border);
+    background-color: theme-color(block-title-background);
+  }
+}
+
+// White (or dark) rounded surface with a soft shadow
+@mixin card {
+  border: 1px solid;
+  border-radius: $radius-lg;
+
+  @include themed {
+    border-color: theme-color(block-border);
+    background-color: theme-color(block-background);
+    box-shadow: theme-color(card-shadow);
+  }
+}
+
+// Card rising slightly on hover, for cards that are links
+@mixin card-hover {
+  transition:
+    transform $transition-duration ease,
+    box-shadow $transition-duration ease;
+
+  @include themed {
+    &:hover,
+    &:focus-within {
+      box-shadow: theme-color(card-shadow-hover);
+    }
+  }
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
+
+// Title bar of an editor or terminal window, holding its title
+@mixin window-bar {
+  @include ui-font;
+
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  min-height: 2.25rem;
+  padding: $spacing-xs $spacing-md;
+  border-bottom: 1px solid;
+  font-size: 0.8rem;
+
+  @include themed {
+    border-color: theme-color(block-border);
+    color: theme-color(text-muted);
+    background-color: theme-color(window-bar);
+  }
+}
+
+// Terminal cursor blinking after the content (keyframes in base.scss), in the accent color unless one is given
+@mixin blinking-cursor($color: null) {
+  &::after {
+    margin-left: 0.1em;
+    font-weight: normal;
+    animation: cursor-blink 1.1s steps(1) infinite;
+    content: "_";
+
+    @if $color {
+      color: $color;
+    } @else {
+      @include themed {
+        color: theme-color(accent);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
