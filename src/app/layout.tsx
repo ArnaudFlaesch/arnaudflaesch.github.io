@@ -16,7 +16,14 @@ import "~/styles/contact.scss";
 export const metadata = {
   ...buildMetadata({ path: "/", locale: DEFAULT_LOCALE }),
   appleWebApp: { capable: true, title: "AF", statusBarStyle: "black-translucent" },
-  icons: { apple: "/pwa/apple-touch-icon.png" }
+  // "AF" monogram: vector for current browsers, .ico (16, 32 and 48 px) for the others
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" }
+    ],
+    apple: "/pwa/apple-touch-icon.png"
+  }
 };
 
 export const viewport: Viewport = { themeColor: PWA_THEME_COLOR };
