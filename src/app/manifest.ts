@@ -5,7 +5,7 @@ import { t } from "~/utils/i18n";
 export const dynamic = "force-static";
 
 /** Midnight of the header, in both themes */
-export const PWA_THEME_COLOR = "#0e1424";
+export const PWA_THEME_COLOR = "#0e1724";
 
 /** Web app manifest: lets the site be installed as an app */
 export default function manifest(): MetadataRoute.Manifest {
