@@ -140,10 +140,9 @@
 
 // Language and theme switches
 #header-actions {
-  display: flex;
+  @include flex-row($spacing-sm);
+
   grid-area: actions;
-  align-items: center;
-  gap: $spacing-sm;
 
   // Same track as the theme switch, the current language highlighted like the active nav link
   #switch-language button {
@@ -180,10 +179,9 @@
   // Switch: a track holding both icons, the thumb slides behind the icon of the active theme
   #theme-toggle {
     @include switch-track;
+    @include flex-row;
 
     position: relative;
-    display: flex;
-    align-items: center;
     border-radius: $theme-toggle-thumb-size;
 
     svg {
@@ -311,10 +309,9 @@
 
 // Mobile: small avatar next to a row of social icons. From md: stacked column with labels.
 #profile-bio {
-  display: flex;
-  align-items: center;
+  @include flex-row($spacing-md);
+
   justify-content: center;
-  gap: $spacing-md;
 
   // From md: a card in the sidebar, kept in view while scrolling long pages
   @include from(md) {
@@ -367,9 +364,7 @@
       }
 
       > * {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
+        @include flex-row(0.6rem);
       }
 
       .profile-icon {
@@ -400,8 +395,8 @@
       }
 
       .social-link {
-        display: flex;
-        align-items: center;
+        @include flex-row;
+
         color: inherit;
         transition:
           background-color $transition-duration ease,

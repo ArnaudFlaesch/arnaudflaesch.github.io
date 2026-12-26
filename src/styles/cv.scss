@@ -21,13 +21,11 @@
 #skills-list,
 #hobbies-list {
   @include flex-column($spacing-sm);
+}
 
-  // Icon of the hobby before its title
-  .hobby-title {
-    display: flex;
-    align-items: center;
-    gap: $spacing-sm;
-  }
+// Icon of the hobby before its title
+.hobby-title {
+  @include flex-row($spacing-sm);
 
   .hobby-icon {
     @include tinted-icon;
@@ -92,9 +90,8 @@
 // Two-column block: title on the left, details on the right. Stacked below md.
 .detail-block {
   @include card;
+  @include flex-column;
 
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
 
   @include from(md) {
@@ -156,8 +153,8 @@
   }
 
   .job-period {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
+
     align-items: center;
 
     @include from(lg) {
@@ -227,11 +224,9 @@
 
     header {
       @include card-header;
+      @include flex-row($spacing-sm);
 
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: $spacing-sm;
       padding: $spacing-sm $spacing-md;
     }
 
@@ -245,9 +240,8 @@
 
   // Organization logo and name, linking to its website
   .certification-organization {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+    @include flex-row(0.6rem);
+
     min-width: 0;
     text-decoration: none;
 

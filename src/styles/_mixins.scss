@@ -16,9 +16,17 @@
   }
 }
 
-@mixin flex-column($gap: 0) {
+// Items stacked in a column
+@mixin flex-column($gap: null) {
   display: flex;
   flex-direction: column;
+  gap: $gap;
+}
+
+// Items in a row, centered vertically
+@mixin flex-row($gap: null) {
+  display: flex;
+  align-items: center;
   gap: $gap;
 }
 
@@ -235,10 +243,8 @@ $-current-theme: $default-theme;
 // Title bar of an editor or terminal window, holding its title
 @mixin window-bar {
   @include ui-font;
+  @include flex-row($spacing-sm);
 
-  display: flex;
-  align-items: center;
-  gap: $spacing-sm;
   min-height: 2.25rem;
   padding: $spacing-xs $spacing-md;
   border-bottom: 1px solid;

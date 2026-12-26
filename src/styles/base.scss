@@ -26,7 +26,6 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  font-size: 1rem;
   overflow-wrap: break-word;
   font-kerning: normal;
   font-feature-settings: "kern", "liga", "clig", "calt";
@@ -80,17 +79,24 @@ a {
 }
 
 img,
-svg,
-video {
+svg {
   max-width: 100%;
 }
 
 img {
   height: auto;
-  border-style: none;
 }
 
 /* Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.01em;
+}
 
 h1,
 h2,
@@ -105,15 +111,6 @@ h3 {
   @include themed {
     color: theme-color(heading-link);
   }
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  letter-spacing: -0.01em;
 }
 
 h1 {
@@ -141,17 +138,11 @@ h6 {
 }
 
 p,
-dl,
-dd,
 figure,
 form,
 blockquote,
 table,
-pre,
-hgroup,
-address,
-iframe,
-noscript {
+pre {
   margin: 0 0 $spacing;
   padding: 0;
 }
@@ -186,10 +177,6 @@ p *:last-child {
   margin-bottom: 0;
 }
 
-small {
-  font-size: 80%;
-}
-
 hr {
   height: 1px;
   margin: 0 0 calc($spacing - 1px);
@@ -201,15 +188,8 @@ hr {
   }
 }
 
-abbr[title] {
-  border-bottom: 1px dotted;
-  cursor: help;
-  text-decoration: none;
-}
-
 button,
 input,
-select,
 textarea {
   font: inherit;
   margin: 0;
@@ -247,20 +227,13 @@ td {
 /* Code */
 
 code,
-kbd,
-samp,
 pre {
   font-family: $font-mono;
-}
-
-code,
-kbd,
-samp {
   font-size: 0.85rem;
-  line-height: $spacing;
 }
 
 code {
+  line-height: $spacing;
   padding-block: 0.2em;
   border-radius: $radius;
 
@@ -276,7 +249,6 @@ code {
 }
 
 pre {
-  font-size: 0.85rem;
   line-height: 1.42;
   border: 1px solid;
   border-radius: $radius-lg;
