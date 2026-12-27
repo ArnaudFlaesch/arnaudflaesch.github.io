@@ -40,11 +40,9 @@ async function fetchAndCache(cache, request) {
  */
 async function networkFirst(request) {
   const cache = await caches.open(cacheName);
-  try {
-    return await fetchAndCache(cache, request);
-  } catch {
-    return (await cache.match(request)) ?? (await cache.match(offlineFallback)) ?? Response.error();
-  }
+  return fetchAndCache(cache, request).catch(
+    async () => (await cache.match(request)) ?? (await cache.match(offlineFallback)) ?? Response.error()
+  );
 }
 
 /**
