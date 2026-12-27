@@ -69,7 +69,7 @@ src/data/          Contenu des pages : expériences, formation, compétences, ce
 src/locales/       Textes de l'interface en français et en anglais
 src/model/         Types TypeScript
 src/styles/        SCSS : variables, mixins, puis un fichier par partie du site
-src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème
+src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème, classes CSS conditionnelles
 ```
 
 ## Écrire un article
@@ -120,3 +120,5 @@ Le site est déployé sur GitHub Pages :
 
 - automatiquement après chaque push sur `master`
 - depuis n'importe quelle branche, en lançant le workflow manuellement depuis l'onglet Actions avec « deploy » coché
+- depuis une pull request, en lui ajoutant le label `deploy` : elle est alors déployée à chaque nouveau commit, jusqu'au
+  retrait du label
