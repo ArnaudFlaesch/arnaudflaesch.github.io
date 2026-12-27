@@ -4,6 +4,8 @@ const en: Translations = {
   // Common
   "DEVELOPED.WITH": "Developed with",
   "ICONS.BY": "Icons by",
+  AND: "and",
+  "LOGOS.CREDIT": "Company, organization and certification logos belong to their respective owners.",
   AT: "at ",
   "Développeur d'applications": "Software developer",
   "HOME.LABEL": "Home",
@@ -11,6 +13,8 @@ const en: Translations = {
   "BLOG.LABEL": "Blog",
   "PROJECTS.LABEL": "Projects",
   "CONTACT.LABEL": "Contact",
+  "THEME.TOGGLE": "Dark theme",
+  "LANGUAGE.SWITCH": "Switch the site to French",
   "LINKEDIN.PROFILE": "LinkedIn profile",
   "GITHUB.PROFILE": "GitHub profile",
   "SCRUM.ORG.PROFILE": "Scrum.org profile",

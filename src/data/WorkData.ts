@@ -11,19 +11,19 @@ export const jobData: IExperience[] = [
     description_fr: [
       "Réalisation de projets internes chez la DSI de l'Institut Pasteur.",
       "",
-      "Environnement technique : Spring Boot 3, Kotlin, Angular 20 et Postgresql.",
+      "Environnement technique : Spring Boot 4, Kotlin, Angular 22 et Postgresql.",
       "",
       "Participation aux 20km de Paris 2024 avec l'entreprise."
     ],
     description_en: [
       "Development of internal projects at the IT department of the Institut Pasteur.",
       "",
-      "Technical environnement : Spring Boot 3, Kotlin, Angular 20 and Postgresql.",
+      "Technical environment : Spring Boot 4, Kotlin, Angular 22 and Postgresql.",
       "",
       "Participation to the 2024 20km of Paris with the company."
     ],
 
-    skills: [],
+    skills: ["Kotlin", "Spring Boot", "Angular", "Typescript", "PostgreSQL", "Kubernetes", "Helm"],
     website: "https://www.pasteur.fr"
   },
   {
@@ -54,7 +54,7 @@ export const jobData: IExperience[] = [
       "",
       "Participation to the 2023 edition of the No Finish Line Paris with a team of runners from the company."
     ],
-    skills: [],
+    skills: ["Java", "Spring Boot", "Kafka", "MongoDB"],
     website: "https://www.publicissapient.fr/"
   },
   {
@@ -87,7 +87,7 @@ export const jobData: IExperience[] = [
       "",
       "Technical environment : Angular 10, Kotlin, Sass, Spring Boot, PostgreSQL, MongoDB, Docker and Jenkins."
     ],
-    skills: ["Angular 2", "Java 8", "SQL", "Spring Boot"],
+    skills: ["Angular", "Kotlin", "Spring Boot", "Sass", "PostgreSQL", "MongoDB", "Docker", "Jenkins", "Cypress"],
     website: "https://www.tbmaestro.com/"
   },
   {
@@ -122,22 +122,7 @@ export const jobData: IExperience[] = [
       "",
       "Participation to the 2017 edition of the Paris Ekiden with other runners of the company."
     ],
-    skills: [
-      "JavaScript ES6",
-      "Java 8",
-      "Tomcat 9",
-      "Webpack",
-      "Gulp",
-      "CSS",
-      "JQuery",
-      "Sonar",
-      "Jenkins",
-      "Struts 2",
-      "SQL",
-      "Spring Boot",
-      "Sass",
-      "Git"
-    ],
+    skills: ["Java", "Struts 2", "Javascript", "JQuery", "OpenLayers", "SQL", "Sass", "Jenkins", "Git"],
     website: "https://www.soprasteria.com/fr"
   },
   {
@@ -163,7 +148,7 @@ export const jobData: IExperience[] = [
       "Agile team of 6 people."
     ],
     website: "https://www.franprix.fr/",
-    skills: ["Java 7", "Vaadin 7", "Liferay", "JSF 2", "Tomcat 7", "SVN"]
+    skills: ["Java", "JSF 2", "Vaadin", "Liferay", "Tomcat"]
   },
   {
     title_fr: "Développeur Web",
@@ -182,7 +167,7 @@ export const jobData: IExperience[] = [
       "Development of a tool that manages products for phamarceutical laboratories : creation, import and XML export to pharmaceutical authorities (EMA)."
     ],
     website: "https://www.ab-cube.com/",
-    skills: ["PHP", "SQL", "JavaScript", "Git"]
+    skills: ["PHP", "SQL", "Javascript", "Git"]
   },
   {
     title_fr: "Développeur Java",
@@ -201,7 +186,7 @@ export const jobData: IExperience[] = [
       "The goal was to update the web pages to respect the new UI norms and to replace the old framework (Struts 1) with JSF 2."
     ],
     website: "https://www.gmf.fr/",
-    skills: ["Java 7", "JSF 2", "Struts 1", "Git"]
+    skills: ["Java", "JSF 2", "Struts", "Git"]
   },
   {
     title_fr: "Développeur Java / JS",
@@ -223,7 +208,7 @@ export const jobData: IExperience[] = [
       "Team of two people.",
       "Technical environment : PHP, MySQL, JavaScript and CSS."
     ],
-    skills: ["PHP", "SQL", "JavaScript", "JQuery", "CSS"],
+    skills: ["PHP", "MySQL", "Javascript", "JQuery", "CSS"],
     website: "https://www.lareserve-paris.com/"
   }
 ];

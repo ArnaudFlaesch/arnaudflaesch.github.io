@@ -2,6 +2,9 @@ const fr = {
   // Common
   "DEVELOPED.WITH": "Développé avec",
   "ICONS.BY": "Icônes de",
+  AND: "et",
+  "LOGOS.CREDIT":
+    "Les logos des entreprises, organismes et certifications appartiennent à leurs propriétaires respectifs.",
   AT: "chez l'",
   "Développeur d'applications": "Développeur d'applications",
   "HOME.LABEL": "Accueil",
@@ -9,6 +12,8 @@ const fr = {
   "BLOG.LABEL": "Blog",
   "PROJECTS.LABEL": "Projets",
   "CONTACT.LABEL": "Contact",
+  "THEME.TOGGLE": "Thème sombre",
+  "LANGUAGE.SWITCH": "Passer le site en anglais",
   "LINKEDIN.PROFILE": "Profil LinkedIn",
   "GITHUB.PROFILE": "Profil GitHub",
   "SCRUM.ORG.PROFILE": "Profil Scrum.org",

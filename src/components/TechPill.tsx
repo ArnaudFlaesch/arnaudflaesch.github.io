@@ -1,0 +1,15 @@
+import type { ISkill } from "~/model/ISkill";
+import { getIconPath } from "~/utils/icons";
+
+/**
+ * A language or tool: its logo and its name in a pill. The logo is decorative, the name is the label.
+ * Without a category (no logo available), only the name is shown.
+ */
+export default function TechPill({ category, skill }: { category?: string; skill: ISkill }) {
+  return (
+    <span className="tech-pill">
+      {category && <img src={getIconPath(category, skill)} width={20} height={20} alt="" />}
+      {skill.name}
+    </span>
+  );
+}

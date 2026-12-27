@@ -5,3 +5,120 @@
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/2b43b4cf025046198a6d333eb2a4c346)](https://app.codacy.com/gh/ArnaudFlaesch/arnaudflaesch.github.io/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![Known Vulnerabilities](https://snyk.io/test/github/ArnaudFlaesch/arnaudflaesch.github.io/badge.svg)](https://snyk.io/test/github/ArnaudFlaesch/arnaudflaesch.github.io)
 [![Cypress.io](https://img.shields.io/badge/tested%20with-Cypress-04C38E.svg)](https://www.cypress.io/)
+
+Mon site personnel, publié sur [arnaudflaesch.github.io](https://arnaudflaesch.github.io) : CV, projets personnels,
+blog et formulaire de contact, en français et en anglais.
+
+## Fonctionnalités
+
+- Pages : accueil (sous forme de terminal), CV avec CV PDF téléchargeables, certifications, projets GitHub, blog et
+  formulaire de contact
+- Français par défaut, anglais sous `/en`
+- Thèmes clair et sombre, selon la préférence du système puis mémorisés, sans flash au chargement
+- Mise en page responsive, du téléphone (375 px) à l'ordinateur
+- Installable comme une application et consultable hors ligne (manifeste et service worker)
+- Flux RSS, sitemap et métadonnées SEO sur chaque page
+
+## Technologies
+
+- [Next.js](https://nextjs.org/) 16 (App Router) et React 19, en TypeScript, exporté en site statique
+- [Sass](https://sass-lang.com/) pour les styles, [MUI](https://mui.com/) pour les icônes
+- Articles en Markdown lus avec [gray-matter](https://github.com/jonschlinkert/gray-matter) et
+  [marked](https://marked.js.org/), code coloré au build avec [highlight.js](https://highlightjs.org/)
+- [Cypress](https://www.cypress.io/) pour les tests de bout en bout
+- ESLint, Stylelint, Prettier et markdownlint
+
+## Démarrage
+
+Prérequis : Node.js 26 et npm 11 ou plus récent.
+
+```bash
+npm ci
+npm run dev
+```
+
+Le site est alors disponible sur <http://localhost:3000>.
+
+La page Projets récupère les langages de chaque dépôt via l'API GitHub. Sans jeton, elle utilise les répartitions
+enregistrées dans `src/utils/github.ts`. Pour utiliser l'API, définir un jeton GitHub dans `PORTFOLIO_GITHUB_TOKEN`.
+
+## Scripts
+
+| Commande              | Description                                                    |
+| --------------------- | -------------------------------------------------------------- |
+| `npm run dev`         | Serveur de développement avec rechargement à chaud             |
+| `npm run build`       | Build de production (`STATIC_EXPORT=true` exporte dans `out/`) |
+| `npm start`           | Sert le build de production                                    |
+| `npm run clean`       | Supprime `.next/` et `out/`                                    |
+| `npm run eslint`      | Analyse le code TypeScript (`eslint:fix` pour corriger)        |
+| `npm run lint:styles` | Analyse le SCSS (`lint:styles:fix` pour corriger)              |
+| `npm run lint:md`     | Analyse les fichiers Markdown (`lint:md:fix` pour corriger)    |
+| `npm run code:check`  | Vérifie le formatage (`code:format` pour formater)             |
+| `npm run cy:open`     | Ouvre Cypress                                                  |
+| `npm run cy:run`      | Lance les tests Cypress sans interface (après `npm start`)     |
+
+## Structure du projet
+
+```text
+content/blog/      Articles du blog, un dossier par article
+cypress/           Tests de bout en bout
+public/            Fichiers statiques : CV PDF, images, logos, icônes, service worker
+src/app/           Routes, layout, manifeste, flux RSS, sitemap et robots.txt
+src/components/    Composants React des pages
+src/data/          Contenu des pages : expériences, formation, compétences, certifications, projets…
+src/locales/       Textes de l'interface en français et en anglais
+src/model/         Types TypeScript
+src/styles/        SCSS : variables, mixins, puis un fichier par partie du site
+src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème, classes CSS conditionnelles
+```
+
+## Écrire un article
+
+Ajouter dans `content/blog/` un dossier nommé comme l'URL de l'article, avec un fichier `index.md` commençant par :
+
+```markdown
+---
+title: Titre de l'article
+date: "2026-12-26T18:00"
+description: Résumé affiché dans la liste des articles et dans les métadonnées.
+image: 2026/1-article/illustration.png
+imageSubtitle: Légende de l'illustration
+tags: ["Tag", "Autre tag"]
+---
+```
+
+Les images vont dans `public/blog/`, au chemin indiqué dans `image`.
+
+## Styles et thèmes
+
+- `src/styles/_variables.scss` contient les couleurs de chaque thème, les polices, les espacements et les points de
+  rupture
+- Les couleurs ne sont lues qu'avec `theme-color()` dans le mixin `themed`, qui écrit la règle une fois par thème
+- `src/styles/_mixins.scss` contient les points de rupture (`from`, `below`), des utilitaires de mise en page et les
+  composants partagés (cartes, barres de fenêtre, boutons)
+- Les couleurs de texte gardent un contraste d'au moins 4,5:1 avec leur fond, dans les deux thèmes
+
+## Tests
+
+Les tests Cypress s'exécutent sur le build de production :
+
+```bash
+npm run build
+npm start
+npm run cy:run
+```
+
+La CI les lance dans Firefox avec `cypress-test.config.ts`, qui ajoute des captures d'écran en cas d'échec et un
+rapport de tests.
+
+## CI et déploiement
+
+Le [workflow de CI](.github/workflows/ci.yml) analyse, construit et teste chaque pull request et chaque push sur
+`master`, puis envoie le code à SonarQube Cloud.
+
+Le site est déployé sur GitHub Pages :
+
+- automatiquement après chaque push sur `master`
+- depuis n'importe quelle branche, en lançant le workflow manuellement depuis l'onglet Actions avec « deploy » coché
+- depuis une pull request, en lui ajoutant le label `deploy` : elle est alors déployée à chaque nouveau commit, jusqu'au
+  retrait du label
