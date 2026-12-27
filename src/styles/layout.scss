@@ -373,10 +373,9 @@
     }
 
     #social-links {
-      display: flex;
-      flex-wrap: wrap;
+      @include flex-wrap($spacing-sm);
+
       justify-content: center;
-      gap: $spacing-sm;
 
       @include from(sm) {
         gap: $spacing-sm $spacing-md;

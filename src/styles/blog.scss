@@ -289,10 +289,9 @@
     }
 
     .share-article-container {
-      display: flex;
-      flex-wrap: wrap;
+      @include flex-wrap($spacing-sm);
+
       align-items: center;
-      gap: $spacing-sm;
 
       #share-buttons {
         display: flex;
@@ -309,11 +308,9 @@
 
 .blog-post-nav ul {
   @include unstyled-list;
+  @include flex-wrap($spacing-md);
 
-  display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: $spacing-md;
   margin-top: $spacing-xl;
 
   li:last-child {

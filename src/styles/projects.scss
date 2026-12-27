@@ -31,12 +31,12 @@
       @include window-bar;
 
       h3 {
+        @include ui-font;
+
         flex: 1;
         min-width: 0;
         margin: 0;
-        font-family: $font-mono;
         font-size: 0.95rem;
-        letter-spacing: 0;
         overflow-wrap: break-word;
 
         a {
@@ -90,10 +90,8 @@
       .language-legend {
         @include ui-font;
         @include unstyled-list;
+        @include flex-wrap($spacing-xs $spacing-md);
 
-        display: flex;
-        flex-wrap: wrap;
-        gap: $spacing-xs $spacing-md;
         margin: 0;
         font-size: 0.75rem;
 

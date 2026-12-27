@@ -30,6 +30,13 @@
   gap: $gap;
 }
 
+// Items in a row, wrapping onto new lines
+@mixin flex-wrap($gap: null) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap;
+}
+
 @mixin unstyled-link {
   color: inherit;
   text-decoration: none;
