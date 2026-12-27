@@ -20,43 +20,41 @@ self.addEventListener("activate", (event) => {
 });
 
 /**
- * Answers with the network and keeps a copy of the response; offline, answers with the copy, or the home page.
+ * Fetches the request from the network and keeps a copy of a successful response.
+ * @param {Cache} cache cache of the site
+ * @param {Request} request page or file requested by the browser
+ * @returns {Promise<Response>} the response from the network
+ */
+async function fetchAndCache(cache, request) {
+  const response = await fetch(request);
+  if (response.ok) {
+    cache.put(request, response.clone());
+  }
+  return response;
+}
+
+/**
+ * Answers with the network; offline, answers with the copy in the cache, or the home page, or a network error.
  * @param {Request} request page requested by the browser
  * @returns {Promise<Response>} the response from the network, or from the cache when offline
  */
 async function networkFirst(request) {
   const cache = await caches.open(cacheName);
   try {
-    const response = await fetch(request);
-    if (response.ok) {
-      cache.put(request, response.clone());
-    }
-    return response;
-  } catch (error) {
-    const cached = (await cache.match(request)) ?? (await cache.match(offlineFallback));
-    if (cached) {
-      return cached;
-    }
-    throw error;
+    return await fetchAndCache(cache, request);
+  } catch {
+    return (await cache.match(request)) ?? (await cache.match(offlineFallback)) ?? Response.error();
   }
 }
 
 /**
- * Answers with the copy in the cache, or fetches the file from the network and keeps a copy of it.
+ * Answers with the copy in the cache, or fetches the file from the network the first time.
  * @param {Request} request build file or image requested by the browser
  * @returns {Promise<Response>} the response from the cache, or from the network the first time
  */
 async function cacheFirst(request) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  if (cached) {
-    return cached;
-  }
-  const response = await fetch(request);
-  if (response.ok) {
-    cache.put(request, response.clone());
-  }
-  return response;
+  return (await cache.match(request)) ?? fetchAndCache(cache, request);
 }
 
 self.addEventListener("fetch", (event) => {
