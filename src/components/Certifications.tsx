@@ -1,5 +1,6 @@
 import { certificationsData } from "~/data/CertificationData";
 import type { Locale } from "~/data/SiteData";
+import { classNames } from "~/utils/classNames";
 import { formatDate, toIsoDate } from "~/utils/date";
 import { t } from "~/utils/i18n";
 
@@ -29,7 +30,7 @@ export default function Certifications({ locale }: { locale: Locale }) {
               {certifications.map(({ name, date, badgeLink, imagePath, landscape }) => (
                 <li key={name}>
                   <a
-                    className={landscape ? "certification landscape" : "certification"}
+                    className={classNames("certification", landscape && "landscape")}
                     href={badgeLink}
                     target="_blank"
                     rel="noopener noreferrer"

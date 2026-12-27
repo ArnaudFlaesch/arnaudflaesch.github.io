@@ -3,6 +3,7 @@
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import { useState, type ReactNode } from "react";
+import { classNames } from "~/utils/classNames";
 
 interface ExpandableListProps {
   items: ReactNode[];
@@ -27,7 +28,7 @@ export default function ExpandableList({ items, initialCount, showMoreLabel, sho
       ))}
       <button
         type="button"
-        className={isExpanded ? "cv-button expanded" : "cv-button"}
+        className={classNames("cv-button", isExpanded && "expanded")}
         aria-expanded={isExpanded}
         onClick={() => setIsExpanded(!isExpanded)}
       >

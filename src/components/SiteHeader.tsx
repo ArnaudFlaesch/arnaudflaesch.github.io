@@ -9,6 +9,7 @@ import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
 import ThemeToggle from "~/components/ThemeToggle";
 import { DEFAULT_LOCALE, fullName, LOCALES, type Locale } from "~/data/SiteData";
+import { classNames } from "~/utils/classNames";
 import { getLocalePath, parsePath, t } from "~/utils/i18n";
 
 const NAV_LINKS = [
@@ -64,7 +65,7 @@ export default function SiteHeader({ locale, pathname }: { locale: Locale; pathn
               <span
                 key={language}
                 lang={language}
-                className={language === locale ? "language-option active" : "language-option"}
+                className={classNames("language-option", language === locale && "active")}
               >
                 {language}
               </span>
