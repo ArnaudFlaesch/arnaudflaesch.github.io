@@ -5,16 +5,7 @@ import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import type { Locale } from "~/data/SiteData";
 import { t } from "~/utils/i18n";
-import {
-  applyTheme,
-  getActiveTheme,
-  getPreferredTheme,
-  subscribeToTheme,
-  toggleTheme,
-  watchSystemTheme
-} from "~/utils/theme";
-
-const isDarkThemeActive = () => getActiveTheme() === "dark";
+import { applyPreferredTheme, isDarkThemeActive, subscribeToTheme, toggleTheme, watchSystemTheme } from "~/utils/theme";
 
 /**
  * Light/dark switch. Its look follows the theme class of <html> in CSS, so it is right before hydration and the server
@@ -25,7 +16,7 @@ export default function ThemeToggle({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     // Re-applied on mount: the class set by the inline script is lost if React re-creates <html> on the client
-    applyTheme(getPreferredTheme());
+    applyPreferredTheme();
     return watchSystemTheme();
   }, []);
 

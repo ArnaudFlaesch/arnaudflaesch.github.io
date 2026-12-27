@@ -1,7 +1,7 @@
 /*
  * Sets the theme class on <html> before the first paint, so the dark theme never flashes light.
  * Loaded as a blocking script at the start of the <body> of the root layout (src/app/layout.tsx), which passes the
- * settings defined in src/utils/theme.ts as data attributes. Same rules as getPreferredTheme() in that file:
+ * settings defined in src/utils/theme.ts as data attributes. Same rules as prefersDarkTheme() in that file:
  * the visitor's stored choice if valid, otherwise the system preference.
  */
 (function () {

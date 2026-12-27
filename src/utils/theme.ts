@@ -1,53 +1,36 @@
-export type Theme = "light" | "dark";
-
 const STORAGE_KEY = "theme";
 // Must match the class written by the in-theme(dark) mixin (src/styles/_mixins.scss)
 const DARK_MODE_CLASS = "dark-mode";
 const DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 
-function isTheme(value: string | null): value is Theme {
-  return value === "light" || value === "dark";
-}
-
-function getStoredTheme(): Theme | null {
+/** The visitor's stored choice if valid, otherwise the system preference (same rules as public/scripts/theme-init.js) */
+function prefersDarkTheme(): boolean {
   const stored = localStorage.getItem(STORAGE_KEY);
-  return isTheme(stored) ? stored : null;
+  return stored === "dark" || (stored !== "light" && window.matchMedia(DARK_SCHEME_QUERY).matches);
 }
 
-function getSystemTheme(): Theme {
-  return window.matchMedia(DARK_SCHEME_QUERY).matches ? "dark" : "light";
+export function isDarkThemeActive(): boolean {
+  return document.documentElement.classList.contains(DARK_MODE_CLASS);
 }
 
-export function getActiveTheme(): Theme {
-  return document.documentElement.classList.contains(DARK_MODE_CLASS) ? "dark" : "light";
-}
-
-/** The visitor's choice if any, otherwise the system preference. */
-export function getPreferredTheme(): Theme {
-  return getStoredTheme() ?? getSystemTheme();
-}
-
-export function applyTheme(theme: Theme): void {
-  document.documentElement.classList.toggle(DARK_MODE_CLASS, theme === "dark");
+export function applyPreferredTheme(): void {
+  document.documentElement.classList.toggle(DARK_MODE_CLASS, prefersDarkTheme());
 }
 
 /** Switches to the other theme and remembers it as the visitor's choice. */
 export function toggleTheme(): void {
-  const theme: Theme = getActiveTheme() === "dark" ? "light" : "dark";
-  applyTheme(theme);
-  localStorage.setItem(STORAGE_KEY, theme);
+  const isDark = document.documentElement.classList.toggle(DARK_MODE_CLASS);
+  localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
 }
 
-/** Follows system theme changes as long as the visitor has not picked a theme. Returns the unsubscribe function. */
+/**
+ * Follows system theme changes, which only matter while the visitor has not picked a theme.
+ * Returns the unsubscribe function.
+ */
 export function watchSystemTheme(): () => void {
   const media = window.matchMedia(DARK_SCHEME_QUERY);
-  const onChange = () => {
-    if (!getStoredTheme()) {
-      applyTheme(getSystemTheme());
-    }
-  };
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
+  media.addEventListener("change", applyPreferredTheme);
+  return () => media.removeEventListener("change", applyPreferredTheme);
 }
 
 /** Calls `onChange` whenever the theme class of <html> changes. Returns the unsubscribe function. */
