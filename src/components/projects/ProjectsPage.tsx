@@ -1,7 +1,8 @@
-import RepositoryWidget from "~/components/RepositoryWidget";
+import RepositoryWidget from "~/components/projects/RepositoryWidget";
 import { projectsInfo } from "~/data/ProjectsData";
 import type { Locale } from "~/data/SiteData";
 import { fetchProjectData } from "~/utils/github";
+import "./projects.scss";
 
 export default async function ProjectsPage({ locale }: { locale: Locale }) {
   const repositories = await Promise.all(projectsInfo.map((project) => fetchProjectData(project.name)));

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ImageTooltip from "~/components/ImageTooltip";
+import ImageTooltip from "~/components/ui/ImageTooltip";
 import PlaceOutlined from "@mui/icons-material/PlaceOutlined";
 import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
 import { profileSocialLinks } from "~/data/ProfileSocialsData";

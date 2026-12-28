@@ -1,4 +1,4 @@
-import PageIntro from "~/components/PageIntro";
+import PageIntro from "~/components/ui/PageIntro";
 import { DEFAULT_LOCALE } from "~/data/SiteData";
 import { t } from "~/utils/i18n";
 import { buildMetadata } from "~/utils/seo";

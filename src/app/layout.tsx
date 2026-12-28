@@ -1,17 +1,13 @@
 import type { Viewport } from "next";
 import type { ReactNode } from "react";
 import { PWA_THEME_COLOR } from "~/app/manifest";
-import ServiceWorkerRegistration from "~/components/ServiceWorkerRegistration";
-import SiteLayout from "~/components/SiteLayout";
+import ServiceWorkerRegistration from "~/components/layout/ServiceWorkerRegistration";
+import SiteLayout from "~/components/layout/SiteLayout";
 import { DEFAULT_LOCALE } from "~/data/SiteData";
 import { buildMetadata } from "~/utils/seo";
 import { THEME_INIT_SCRIPT } from "~/utils/theme";
 import "~/styles/base.scss";
 import "~/styles/layout.scss";
-import "~/styles/blog.scss";
-import "~/styles/cv.scss";
-import "~/styles/projects.scss";
-import "~/styles/contact.scss";
 
 export const metadata = {
   ...buildMetadata({ path: "/", locale: DEFAULT_LOCALE }),

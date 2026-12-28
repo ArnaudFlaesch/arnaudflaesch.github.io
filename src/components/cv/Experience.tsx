@@ -1,6 +1,6 @@
 import ArrowForward from "@mui/icons-material/ArrowForward";
-import DetailBlock from "~/components/DetailBlock";
-import TechPill from "~/components/TechPill";
+import DetailBlock from "~/components/cv/DetailBlock";
+import TechPill from "~/components/ui/TechPill";
 import type { Locale } from "~/data/SiteData";
 import { findSkill } from "~/data/SkillsData";
 import type { IExperience } from "~/model/IExperience";

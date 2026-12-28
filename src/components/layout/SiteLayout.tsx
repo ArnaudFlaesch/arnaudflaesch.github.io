@@ -2,9 +2,9 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import SiteFooter from "~/components/SiteFooter";
-import SiteHeader from "~/components/SiteHeader";
-import SiteProfile from "~/components/SiteProfile";
+import SiteFooter from "~/components/layout/SiteFooter";
+import SiteHeader from "~/components/layout/SiteHeader";
+import SiteProfile from "~/components/layout/SiteProfile";
 import { parsePath } from "~/utils/i18n";
 import { useStaleMetadataCleanup } from "~/utils/useStaleMetadataCleanup";
 

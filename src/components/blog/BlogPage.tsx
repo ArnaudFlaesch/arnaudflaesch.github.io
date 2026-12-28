@@ -1,8 +1,9 @@
 import RssFeed from "@mui/icons-material/RssFeed";
-import PostList from "~/components/PostList";
+import PostList from "~/components/blog/PostList";
 import { rssFeedFile, type Locale } from "~/data/SiteData";
 import { getAllPosts } from "~/utils/content";
 import { t } from "~/utils/i18n";
+import "./blog.scss";
 
 export default function BlogPage({ locale }: { locale: Locale }) {
   return (

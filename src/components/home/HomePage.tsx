@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import PostList from "~/components/PostList";
+import PostList from "~/components/blog/PostList";
 import { city, company, fullName, jobName, rssFeedFile, type Locale } from "~/data/SiteData";
 import { getAllPosts } from "~/utils/content";
 import { getLocalePath, t } from "~/utils/i18n";
+import "./home.scss";
 
 const RECENT_POSTS_COUNT = 5;
 

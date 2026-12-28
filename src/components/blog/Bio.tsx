@@ -1,4 +1,4 @@
-import ImageTooltip from "~/components/ImageTooltip";
+import ImageTooltip from "~/components/ui/ImageTooltip";
 import { profileSocialLinks } from "~/data/ProfileSocialsData";
 import { defaultImageUrl, fullName, type Locale } from "~/data/SiteData";
 import { t } from "~/utils/i18n";

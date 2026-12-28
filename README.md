@@ -64,11 +64,12 @@ content/blog/      Articles du blog, un dossier par article
 cypress/           Tests de bout en bout
 public/            Fichiers statiques : CV PDF, images, logos, icônes, service worker
 src/app/           Routes, layout, manifeste, flux RSS, sitemap et robots.txt
-src/components/    Composants React des pages
+src/components/    Composants React, un dossier par page (home, blog, cv, projects, contact, not-found) avec
+                   sa feuille SCSS, plus layout/ (en-tête, pied de page, profil, thème) et ui/ (composants partagés)
 src/data/          Contenu des pages : expériences, formation, compétences, certifications, projets…
 src/locales/       Textes de l'interface en français et en anglais
 src/model/         Types TypeScript
-src/styles/        SCSS : variables, mixins, puis un fichier par partie du site
+src/styles/        SCSS globaux : variables, mixins, styles de base et mise en page commune
 src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème, classes CSS conditionnelles
 ```
 
@@ -96,6 +97,8 @@ Les images vont dans `public/blog/`, au chemin indiqué dans `image`.
 - Les couleurs ne sont lues qu'avec `theme-color()` dans le mixin `themed`, qui écrit la règle une fois par thème
 - `src/styles/_mixins.scss` contient les points de rupture (`from`, `below`), des utilitaires de mise en page et les
   composants partagés (cartes, barres de fenêtre, boutons)
+- `base.scss` et `layout.scss` sont importés dans `src/app/layout.tsx`, avant les styles des pages ; chaque page importe
+  sa propre feuille (`src/components/cv/cv.scss` dans `CvPage.tsx`, par exemple)
 - Les couleurs de texte gardent un contraste d'au moins 4,5:1 avec leur fond, dans les deux thèmes
 
 ## Tests

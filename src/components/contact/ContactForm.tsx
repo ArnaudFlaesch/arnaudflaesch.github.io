@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import type { Locale } from "~/data/SiteData";
 import { t } from "~/utils/i18n";
+import "./contact.scss";
 
 const FORMSPREE_URL = "https://formspree.io/f/mkndgrkd";
 const SENT_MESSAGE_DURATION_MS = 5000;

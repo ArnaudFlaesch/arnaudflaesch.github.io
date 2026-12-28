@@ -3,6 +3,7 @@ import type { Locale } from "~/data/SiteData";
 import type { BlogPost } from "~/utils/content";
 import { FULL_DATE, formatDate } from "~/utils/date";
 import { getLocalePath } from "~/utils/i18n";
+import "./blog.scss";
 
 export default function PostList({ posts, locale }: { posts: BlogPost[]; locale: Locale }) {
   return (

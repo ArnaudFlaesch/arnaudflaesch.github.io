@@ -1,16 +1,17 @@
 import FileDownloadOutlined from "@mui/icons-material/FileDownloadOutlined";
 
-import Certifications from "~/components/Certifications";
-import DetailBlock from "~/components/DetailBlock";
-import ExpandableList from "~/components/ExpandableList";
-import Experience from "~/components/Experience";
-import TechPill from "~/components/TechPill";
+import Certifications from "~/components/cv/Certifications";
+import DetailBlock from "~/components/cv/DetailBlock";
+import ExpandableList from "~/components/cv/ExpandableList";
+import Experience from "~/components/cv/Experience";
+import TechPill from "~/components/ui/TechPill";
 import { formationData } from "~/data/EducationData";
 import { hobbiesList } from "~/data/HobbiesData";
 import { DEFAULT_LOCALE, fullName, type Locale } from "~/data/SiteData";
 import { skills } from "~/data/SkillsData";
 import { jobData } from "~/data/WorkData";
 import { t } from "~/utils/i18n";
+import "./cv.scss";
 
 const DEFAULT_NUMBER_OF_JOBS_TO_SHOW = 3;
 

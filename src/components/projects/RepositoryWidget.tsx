@@ -1,5 +1,5 @@
-import ImageTooltip from "~/components/ImageTooltip";
-import TechPill from "~/components/TechPill";
+import ImageTooltip from "~/components/ui/ImageTooltip";
+import TechPill from "~/components/ui/TechPill";
 import type { IProjectData } from "~/data/ProjectsData";
 import type { Locale } from "~/data/SiteData";
 import type { IRepository } from "~/model/IRepository";

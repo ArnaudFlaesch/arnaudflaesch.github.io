@@ -1,4 +1,4 @@
-import { checkSeo } from "../../support/seo";
+import { checkSeo } from "../support/seo";
 
 describe("CV page tests", () => {
   beforeEach(() => {

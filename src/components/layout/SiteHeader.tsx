@@ -7,7 +7,7 @@ import Code from "@mui/icons-material/Code";
 import EmailOutlined from "@mui/icons-material/EmailOutlined";
 import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
-import ThemeToggle from "~/components/ThemeToggle";
+import ThemeToggle from "~/components/layout/ThemeToggle";
 import { DEFAULT_LOCALE, fullName, LOCALES, type Locale } from "~/data/SiteData";
 import { classNames } from "~/utils/classNames";
 import { getLocalePath, parsePath, t } from "~/utils/i18n";
