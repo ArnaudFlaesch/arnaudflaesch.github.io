@@ -32,6 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The theme script adds a class to <html> before hydration
     <html lang={DEFAULT_LOCALE} suppressHydrationWarning>
+      <meta name="google-site-verification" content="De4UXYCLLCk9AXMfS7hMH5txDz3Syv4RquiJyQqjcCI" />
       <body>
         {/*
           Blocks the parser to apply the theme before the content is painted (next/script's beforeInteractive does not).
