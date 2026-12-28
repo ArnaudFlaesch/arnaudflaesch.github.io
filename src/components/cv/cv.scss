@@ -191,6 +191,42 @@
   }
 }
 
+// Description: paragraphs, and lists with an accent-colored marker in the interface font
+.job-description {
+  p,
+  .job-bullets {
+    margin-bottom: $spacing-md;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .job-bullets {
+    @include flex-column($spacing-sm);
+    @include unstyled-list;
+
+    li {
+      position: relative;
+      margin: 0;
+      padding-left: 1.4em;
+
+      &::before {
+        @include ui-font;
+
+        content: "▹";
+        position: absolute;
+        left: 0;
+        font-weight: bold;
+
+        @include themed {
+          color: theme-color(accent);
+        }
+      }
+    }
+  }
+}
+
 // Languages and tools of the experience, below its description
 .job-skills {
   margin-top: $spacing-md;
