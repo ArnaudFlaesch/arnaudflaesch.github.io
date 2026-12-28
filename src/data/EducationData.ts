@@ -17,7 +17,7 @@ export const formationData: IExperience[] = [
     ],
     dateDebut: new Date(2015, 8, 1),
     dateFin: new Date(2017, 6, 31),
-    skills: ["C#", "Java", "Spring Boot", "C++"],
+    skills: ["Java", "Spring Boot", "Android", "Swift", "C++", "C#", "Elm"],
     website: "https://www.esgi.fr"
   },
   {
@@ -36,7 +36,7 @@ export const formationData: IExperience[] = [
     ],
     dateDebut: new Date(2014, 8, 1),
     dateFin: new Date(2015, 5, 31),
-    skills: ["Bases de données", "Java", "PHP", "Langage de modélisation unifié (UML)", "SQL"],
+    skills: ["Java", "Python", "C", "SQL", "PHP", "UML", "Linux"],
     website: "https://www.esgi.fr"
   },
   {
@@ -56,7 +56,7 @@ export const formationData: IExperience[] = [
     ],
     dateDebut: new Date(2012, 8, 1),
     dateFin: new Date(2014, 5, 31),
-    skills: [],
+    skills: ["C", "Python", "Java", "C++", "PHP", "SQL", "HTML"],
     website: "https://www.saint-michel-de-saint-mande.fr/"
   },
   {
@@ -77,7 +77,7 @@ export const formationData: IExperience[] = [
     ],
     dateDebut: new Date(2011, 8, 1),
     dateFin: new Date(2012, 4, 31),
-    skills: [],
+    skills: ["C", "OCaml"],
     website: "https://u-paris.fr/"
   },
   {

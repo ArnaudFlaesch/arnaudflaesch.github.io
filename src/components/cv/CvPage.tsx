@@ -45,7 +45,7 @@ export default function CvPage({ locale }: { locale: Locale }) {
       <div id="formation-list">
         <h2>{t("EDUCATION", locale)}</h2>
         {formationData.map((formation) => (
-          <Experience key={formation.title_fr} experience={formation} locale={locale} />
+          <Experience key={formation.title_fr} experience={formation} locale={locale} showSkills />
         ))}
       </div>
 

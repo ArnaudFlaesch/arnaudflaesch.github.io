@@ -63,9 +63,36 @@ export const skills: { label: string; skills: ISkill[] }[] = [
   { label: "AI", skills: aiSkills }
 ];
 
+// Skills of past experiences and education that keep their logo there, without being listed in the skills section
+const unlistedSkills: { label: string; skills: ISkill[] }[] = [
+  { label: "Frontend", skills: [{ name: "JQuery", extension: "png" }] },
+  {
+    label: "Backend",
+    skills: [
+      { name: "SQL" },
+      { name: "PHP" },
+      { name: "Struts" },
+      { name: "Struts 2", path: "struts" },
+      { name: "JSF 2", path: "jsf" },
+      { name: "Vaadin" },
+      { name: "Liferay" },
+      { name: "C" },
+      { name: "C++", path: "cplusplus" },
+      { name: "C#", path: "csharp" },
+      { name: "Python" },
+      { name: "OCaml" },
+      { name: "Elm" },
+      { name: "Android" },
+      { name: "Swift" },
+      { name: "UML" }
+    ]
+  },
+  { label: "TOOLS", skills: [{ name: "Tomcat" }, { name: "Kafka" }, { name: "MongoDB", extension: "png" }] }
+];
+
 /** The skill with this name and the category holding its icon, if a logo is available for it. */
 export function findSkill(name: string): { category: string; skill: ISkill } | undefined {
-  for (const { label, skills: categorySkills } of skills) {
+  for (const { label, skills: categorySkills } of [...skills, ...unlistedSkills]) {
     const skill = categorySkills.find((candidate) => candidate.name === name);
     if (skill) {
       return { category: label, skill };
