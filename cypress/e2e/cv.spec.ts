@@ -32,13 +32,29 @@ describe("CV page tests", () => {
       "Baccalauréat Économique et Social",
       "Frontend",
       "Backend",
+      "Tests",
       "Outils",
+      "IA",
       "Course à pieds",
       "Bénévolat",
       "Voyages"
     ];
+    cy.get("h3").should("have.length", blockTitles.length);
     cy.get("h3").each((blockTitle, index) => {
       expect(blockTitle.text()).to.eq(blockTitles[index]);
+    });
+
+    // Bullet points of the job descriptions are rendered as lists
+    cy.get("#job-list .job-bullets li").should("have.length.greaterThan", 0);
+
+    // Education entries show their languages and tools
+    cy.get("#formation-list .job-skills").first().should("contain.text", "Java");
+
+    // Every skill pill has a logo that loads
+    cy.get("#cv-page .tech-pill").each((pill) => {
+      cy.wrap(pill)
+        .find("img")
+        .should(($img) => expect(($img[0] as HTMLImageElement).naturalWidth).to.be.greaterThan(0));
     });
 
     checkSeo({

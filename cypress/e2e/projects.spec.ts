@@ -6,6 +6,15 @@ describe("Projects page tests", () => {
     cy.get("#portfolio-header #url-list > a").contains("Projets").click();
   });
 
+  it("Should display each project with its stack and languages", () => {
+    cy.get(".repository-widget-container").should("have.length", 4);
+    cy.get(".repository-widget-container").each((project) => {
+      cy.wrap(project).find(".tech-pill img").should("have.length.greaterThan", 0);
+      cy.wrap(project).find(".language-legend li").should("have.length.greaterThan", 0);
+    });
+    cy.get(".repository-widget-container").first().should("contain.text", "Vitest");
+  });
+
   it("Projects SEO test", () => {
     checkSeo({
       title: "Projets personnels | Arnaud Flaesch - Développeur d'applications",
