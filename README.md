@@ -13,6 +13,7 @@ blog et formulaire de contact, en français et en anglais.
 
 - Pages : accueil (sous forme de terminal), CV avec CV PDF téléchargeables, certifications, projets GitHub, blog et
   formulaire de contact
+- Langages et outils de chaque expérience, formation et projet affichés en pastilles avec leur logo
 - Français par défaut, anglais sous `/en`
 - Thèmes clair et sombre, selon la préférence du système puis mémorisés, sans flash au chargement
 - Mise en page responsive, du téléphone (375 px) à l'ordinateur
@@ -40,7 +41,8 @@ npm run dev
 Le site est alors disponible sur <http://localhost:3000>.
 
 La page Projets récupère les langages de chaque dépôt via l'API GitHub. Sans jeton, elle utilise les répartitions
-enregistrées dans `src/utils/github.ts`. Pour utiliser l'API, définir un jeton GitHub dans `PORTFOLIO_GITHUB_TOKEN`.
+enregistrées dans `src/utils/github.ts` (tailles en octets renvoyées par l'API GitHub, à mettre à jour de temps en
+temps). Pour utiliser l'API, définir un jeton GitHub dans `PORTFOLIO_GITHUB_TOKEN`.
 
 ## Scripts
 
@@ -64,13 +66,27 @@ content/blog/      Articles du blog, un dossier par article
 cypress/           Tests de bout en bout
 public/            Fichiers statiques : CV PDF, images, logos, icônes, service worker
 src/app/           Routes, layout, manifeste, flux RSS, sitemap et robots.txt
-src/components/    Composants React des pages
+src/components/    Composants React, un dossier par page (home, blog, cv, projects, contact, not-found) avec
+                   sa feuille SCSS, plus layout/ (en-tête, pied de page, profil, thème) et ui/ (composants partagés)
 src/data/          Contenu des pages : expériences, formation, compétences, certifications, projets…
 src/locales/       Textes de l'interface en français et en anglais
 src/model/         Types TypeScript
-src/styles/        SCSS : variables, mixins, puis un fichier par partie du site
+src/styles/        SCSS globaux : variables, mixins, styles de base et mise en page commune
 src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème, classes CSS conditionnelles
 ```
+
+## Compétences et logos
+
+- `src/data/SkillsData.ts` liste les compétences de la section « Langages et technologies » du CV, par catégorie
+  (Frontend, Backend, Tests, Outils, IA) et triées par importance, comme sur le
+  [profil GitHub](https://github.com/ArnaudFlaesch/ArnaudFlaesch)
+- Le logo d'une compétence est cherché dans `public/icons/<catégorie>/`, au nom de la compétence en minuscules et sans
+  espaces, en SVG ; `path` et `extension` indiquent un autre nom de fichier ou un PNG
+- Les expériences (`WorkData.ts`), formations (`EducationData.ts`) et projets (`ProjectsData.ts`) citent leurs
+  compétences par nom ; un nom inconnu s'affiche sans logo
+- `unlistedSkills` donne un logo aux compétences des anciennes expériences et des formations, sans les afficher dans la
+  section des compétences
+- La stack de chaque projet suit son dépôt : `package.json` ou `build.gradle.kts`, `Dockerfile` et workflows de CI
 
 ## Écrire un article
 
@@ -96,6 +112,8 @@ Les images vont dans `public/blog/`, au chemin indiqué dans `image`.
 - Les couleurs ne sont lues qu'avec `theme-color()` dans le mixin `themed`, qui écrit la règle une fois par thème
 - `src/styles/_mixins.scss` contient les points de rupture (`from`, `below`), des utilitaires de mise en page et les
   composants partagés (cartes, barres de fenêtre, boutons)
+- `base.scss` et `layout.scss` sont importés dans `src/app/layout.tsx`, avant les styles des pages ; chaque page importe
+  sa propre feuille (`src/components/cv/cv.scss` dans `CvPage.tsx`, par exemple)
 - Les couleurs de texte gardent un contraste d'au moins 4,5:1 avec leur fond, dans les deux thèmes
 
 ## Tests
