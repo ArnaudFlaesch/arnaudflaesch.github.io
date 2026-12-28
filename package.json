@@ -70,5 +70,12 @@
     "stylelint-config-standard-scss": "18.0.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.77.0"
+  },
+  "overrides": {
+    "glob": "15.0.17",
+    "katex": "0.19.4",
+    "mocha": {
+      "minimatch": "11.0.28"
+    }
   }
 }
