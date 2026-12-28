@@ -2,67 +2,65 @@ import type { ISkill } from "~/model/ISkill";
 
 const frontendSkills: ISkill[] = [
   { name: "Angular", path: "angular2" },
-  { name: "ReactJS", extension: "png" },
-  { name: "Next.js", path: "nextjs" },
-  { name: "Sass" },
-  { name: "Jest" },
-  { name: "Vitest" },
-  { name: "JQuery", extension: "png" },
-  { name: "Javascript" },
   { name: "Typescript" },
-  { name: "Cypress", extension: "png" },
-  { name: "Nuxt", extension: "png" },
-  { name: "Vue.js", path: "vuejs", extension: "png" },
-  { name: "Gatsby" },
-  { name: "Chart.js", path: "chartjs" },
+  { name: "Javascript" },
+  { name: "Sass" },
   { name: "HTML", extension: "png" },
   { name: "CSS", extension: "png" },
-  { name: "TailwindCSS", extension: "png" },
-  { name: "OpenLayers" }
+  { name: "Chart.js", path: "chartjs" },
+  { name: "OpenLayers" },
+  { name: "ReactJS", extension: "png" },
+  { name: "Next.js", path: "nextjs" },
+  { name: "Material UI" }
 ];
 
 const backendSkills: ISkill[] = [
-  { name: "Java", extension: "png" },
-  { name: "Kotlin" },
   { name: "Spring Boot", path: "spring" },
-  { name: "JUnit", extension: "png" },
+  { name: "Kotlin" },
+  { name: "Java", extension: "png" },
+  { name: "PostgreSQL" },
   { name: "Gradle", extension: "png" },
-  { name: "PHP" },
-  { name: "SQL" },
-  { name: "Struts" },
-  { name: "Struts 2", path: "struts" },
-  { name: "JSF 2", path: "jsf" },
-  { name: "Vaadin" },
-  { name: "Liferay" }
+  { name: "Maven" }
+];
+
+const testSkills: ISkill[] = [
+  { name: "Cypress", extension: "png" },
+  { name: "Vitest" },
+  { name: "JUnit", extension: "png" },
+  { name: "REST Assured" },
+  { name: "Jest" }
 ];
 
 const toolsSkills: ISkill[] = [
-  { name: "Docker" },
   { name: "Git" },
   { name: "GitHub", extension: "png" },
+  { name: "GitLab" },
   { name: "Github Actions", extension: "png", path: "github-actions" },
+  { name: "Docker" },
+  { name: "Kubernetes" },
+  { name: "Helm" },
+  { name: "Sonarcloud", extension: "png" },
+  { name: "Codacy" },
+  { name: "Codecov" },
+  { name: "Renovate" },
   { name: "Jenkins" },
   { name: "Google Cloud", path: "google-cloud", extension: "png" },
-  { name: "Heroku" },
-  { name: "GraphQL", extension: "png" },
-  { name: "MySQL", extension: "png" },
-  { name: "PostgreSQL" },
-  { name: "MongoDB", extension: "png" },
+  { name: "Snyk" },
+  { name: "Linux", extension: "png" },
   { name: "Scrum", extension: "png" },
   { name: "Node.js", path: "nodejs" },
-  { name: "Linux", extension: "png" },
-  { name: "Snyk" },
-  { name: "Sonarcloud", extension: "png" },
-  { name: "Tomcat" },
-  { name: "Kafka" },
-  { name: "Kubernetes" },
-  { name: "Helm" }
+  { name: "MySQL", extension: "png" },
+  { name: "GraphQL", extension: "png" }
 ];
+
+const aiSkills: ISkill[] = [{ name: "Claude Code", path: "claude" }, { name: "GitHub Copilot" }];
 
 export const skills: { label: string; skills: ISkill[] }[] = [
   { label: "Frontend", skills: frontendSkills },
   { label: "Backend", skills: backendSkills },
-  { label: "TOOLS", skills: toolsSkills }
+  { label: "Tests", skills: testSkills },
+  { label: "TOOLS", skills: toolsSkills },
+  { label: "AI", skills: aiSkills }
 ];
 
 /** The skill with this name and the category holding its icon, if a logo is available for it. */
