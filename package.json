@@ -75,7 +75,7 @@
     "glob": "15.0.17",
     "katex": "0.19.4",
     "mocha": {
-      "minimatch": "11.0.28"
+      "minimatch": "11.0.30"
     }
   }
 }
