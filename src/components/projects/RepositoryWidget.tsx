@@ -2,6 +2,7 @@ import ImageTooltip from "~/components/ui/ImageTooltip";
 import TechPill from "~/components/ui/TechPill";
 import type { IProjectData } from "~/data/ProjectsData";
 import type { Locale } from "~/data/SiteData";
+import { findSkill } from "~/data/SkillsData";
 import type { IRepository } from "~/model/IRepository";
 import { t } from "~/utils/i18n";
 
@@ -46,9 +47,10 @@ export default function RepositoryWidget({ project, repository, locale }: Reposi
       <div className="technical-stack">
         <div>{t("TECHNICAL.STACK", locale)}</div>
         <div className="repository-icons tech-pill-list">
-          {project.repoIcons.map((icon) => (
-            <TechPill key={icon.name} category={icon.label} skill={icon} />
-          ))}
+          {project.skills.map((skillName) => {
+            const known = findSkill(skillName);
+            return <TechPill key={skillName} category={known?.category} skill={known?.skill ?? { name: skillName }} />;
+          })}
         </div>
 
         <div>{t("LANGUAGES.USED", locale)}</div>

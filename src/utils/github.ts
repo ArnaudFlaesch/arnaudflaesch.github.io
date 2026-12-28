@@ -22,35 +22,39 @@ const QUERY = `
   }
 `;
 
+// Colors used by GitHub (github-linguist)
 const LANGUAGE_COLORS = {
   TypeScript: "#3178c6",
+  JavaScript: "#f1e05a",
   HTML: "#e34c26",
   SCSS: "#c6538c",
-  CSS: "#663399",
   Kotlin: "#A97BFF",
-  Java: "#b07219"
+  Dockerfile: "#384d54"
 };
 
 // Used when no token is configured or the GitHub API call fails.
+// Sizes in bytes, as reported by GitHub (GET /repos/{owner}/{repo}/languages) on 2026-12-28.
 const fallbackLanguages: Record<string, [keyof typeof LANGUAGE_COLORS, number][]> = {
   "Dash-Web": [
-    ["TypeScript", 70000],
-    ["HTML", 20000],
-    ["SCSS", 10000]
+    ["TypeScript", 648754],
+    ["HTML", 71482],
+    ["SCSS", 55268],
+    ["JavaScript", 4182]
   ],
   "Dash-WebServices": [
-    ["Kotlin", 85000],
-    ["Java", 15000]
+    ["Kotlin", 353482],
+    ["Dockerfile", 847]
   ],
   CashManager: [
-    ["TypeScript", 75000],
-    ["HTML", 15000],
-    ["SCSS", 10000]
+    ["TypeScript", 155195],
+    ["SCSS", 23377],
+    ["HTML", 17534],
+    ["JavaScript", 6362]
   ],
   "arnaudflaesch.github.io": [
-    ["TypeScript", 75000],
-    ["CSS", 15000],
-    ["HTML", 10000]
+    ["TypeScript", 104683],
+    ["SCSS", 42849],
+    ["JavaScript", 4588]
   ]
 };
 

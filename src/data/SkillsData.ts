@@ -3,8 +3,10 @@ import type { ISkill } from "~/model/ISkill";
 const frontendSkills: ISkill[] = [
   { name: "Angular", path: "angular2" },
   { name: "ReactJS", extension: "png" },
+  { name: "Next.js", path: "nextjs" },
   { name: "Sass" },
   { name: "Jest" },
+  { name: "Vitest" },
   { name: "JQuery", extension: "png" },
   { name: "Javascript" },
   { name: "Typescript" },

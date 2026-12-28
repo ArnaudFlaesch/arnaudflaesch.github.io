@@ -1,54 +1,51 @@
-import type { IRepoIcon } from "~/model/IRepoIcon";
-
 export type IProjectData = {
   name: string;
   description: string;
-  repoIcons: IRepoIcon[];
+  /** Languages, frameworks and tools of the repository, by their name in SkillsData (a name without a logo is shown alone) */
+  skills: string[];
 };
 
+// Kept in sync with each repository: package.json or build.gradle.kts, Dockerfile and CI workflows.
 export const projectsInfo: IProjectData[] = [
   {
     name: "Dash-Web",
     description: "DASH.WEB.PROJECT.DESCRIPTION",
-    repoIcons: [
-      { name: "Angular 2", label: "Frontend" },
-      { name: "Jest", label: "Frontend" },
-      { name: "Sass", label: "Frontend" },
-      { name: "Cypress", label: "Frontend", extension: "png" }
+    skills: [
+      "Angular",
+      "Typescript",
+      "Sass",
+      "Chart.js",
+      "OpenLayers",
+      "Vitest",
+      "Cypress",
+      "Github Actions",
+      "Sonarcloud"
     ]
   },
   {
     name: "Dash-WebServices",
     description: "DASH.WEBSERVICES.PROJECT.DESCRIPTION",
-    repoIcons: [
-      { name: "Kotlin", label: "Backend" },
-      { name: "Spring", label: "Backend" },
-      { name: "JUnit", label: "Backend", extension: "png" },
-      { name: "Gradle", label: "Backend", extension: "png" },
-      { name: "Docker", label: "Tools" },
-      { name: "PostgreSQL", label: "Tools" },
-      { name: "Snyk", label: "Tools" }
+    skills: [
+      "Kotlin",
+      "Spring Boot",
+      "Gradle",
+      "JUnit",
+      "PostgreSQL",
+      "Docker",
+      "Google Cloud",
+      "Github Actions",
+      "Snyk",
+      "Sonarcloud"
     ]
   },
   {
     name: "CashManager",
     description: "CASHMANAGER.PROJECT.DESCRIPTION",
-    repoIcons: [
-      { name: "Angular 2", label: "Frontend" },
-      { name: "Jest", label: "Frontend" },
-      { name: "Sass", label: "Frontend" },
-      { name: "Cypress", label: "Frontend", extension: "png" }
-    ]
+    skills: ["Angular", "Typescript", "Sass", "Chart.js", "Vitest", "Cypress", "Github Actions", "Sonarcloud"]
   },
   {
     name: "arnaudflaesch.github.io",
     description: "PORTFOLIO.PROJECT.DESCRIPTION",
-    repoIcons: [
-      { name: "ReactJS", label: "Frontend", extension: "png" },
-      { name: "CSS", label: "Frontend", extension: "png" },
-      { name: "Typescript", label: "Frontend" },
-      { name: "Github Actions", label: "Tools", extension: "png", path: "github-actions" },
-      { name: "Cypress", label: "Frontend", extension: "png" }
-    ]
+    skills: ["ReactJS", "Next.js", "Typescript", "Sass", "Cypress", "Github Actions", "Sonarcloud"]
   }
 ];
