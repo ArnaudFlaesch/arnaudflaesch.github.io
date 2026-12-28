@@ -2,12 +2,12 @@ import type { ISkill } from "~/model/ISkill";
 
 const frontendSkills: ISkill[] = [
   { name: "Angular", path: "angular2" },
-  { name: "Typescript" },
-  { name: "Javascript" },
-  { name: "Sass" },
+  { name: "Typescript", extension: "png" },
+  { name: "Javascript", extension: "png" },
+  { name: "Sass", extension: "png" },
   { name: "HTML", extension: "png" },
   { name: "CSS", extension: "png" },
-  { name: "Chart.js", path: "chartjs" },
+  { name: "Chart.js", path: "chartjs", extension: "png" },
   { name: "OpenLayers" },
   { name: "ReactJS", extension: "png" },
   { name: "Next.js", path: "nextjs" },
@@ -15,45 +15,48 @@ const frontendSkills: ISkill[] = [
 ];
 
 const backendSkills: ISkill[] = [
-  { name: "Spring Boot", path: "spring" },
-  { name: "Kotlin" },
+  { name: "Spring Boot", path: "spring", extension: "png" },
+  { name: "Kotlin", extension: "png" },
   { name: "Java", extension: "png" },
-  { name: "PostgreSQL" },
+  { name: "PostgreSQL", extension: "png" },
   { name: "Gradle", extension: "png" },
-  { name: "Maven" }
+  { name: "Maven", extension: "png" }
 ];
 
 const testSkills: ISkill[] = [
   { name: "Cypress", extension: "png" },
-  { name: "Vitest" },
+  { name: "Vitest", extension: "png" },
   { name: "JUnit", extension: "png" },
   { name: "REST Assured" },
-  { name: "Jest" }
+  { name: "Jest", extension: "png" }
 ];
 
 const toolsSkills: ISkill[] = [
-  { name: "Git" },
+  { name: "Git", extension: "png" },
   { name: "GitHub", extension: "png" },
-  { name: "GitLab" },
+  { name: "GitLab", extension: "png" },
   { name: "Github Actions", extension: "png", path: "github-actions" },
-  { name: "Docker" },
-  { name: "Kubernetes" },
-  { name: "Helm" },
+  { name: "Docker", extension: "png" },
+  { name: "Kubernetes", extension: "png" },
+  { name: "Helm", extension: "png" },
   { name: "Sonarcloud", extension: "png" },
-  { name: "Codacy" },
-  { name: "Codecov" },
-  { name: "Renovate" },
-  { name: "Jenkins" },
+  { name: "Codacy", extension: "png" },
+  { name: "Codecov", extension: "png" },
+  { name: "Renovate", extension: "png" },
+  { name: "Jenkins", extension: "png" },
   { name: "Google Cloud", path: "google-cloud", extension: "png" },
-  { name: "Snyk" },
+  { name: "Snyk", extension: "png" },
   { name: "Linux", extension: "png" },
   { name: "Scrum", extension: "png" },
-  { name: "Node.js", path: "nodejs" },
+  { name: "Node.js", path: "nodejs", extension: "png" },
   { name: "MySQL", extension: "png" },
   { name: "GraphQL", extension: "png" }
 ];
 
-const aiSkills: ISkill[] = [{ name: "Claude Code", path: "claude" }, { name: "GitHub Copilot" }];
+const aiSkills: ISkill[] = [
+  { name: "Claude Code", path: "claude", extension: "png" },
+  { name: "GitHub Copilot", extension: "png" }
+];
 
 export const skills: { label: string; skills: ISkill[] }[] = [
   { label: "Frontend", skills: frontendSkills },
@@ -70,24 +73,31 @@ const unlistedSkills: { label: string; skills: ISkill[] }[] = [
     label: "Backend",
     skills: [
       { name: "SQL" },
-      { name: "PHP" },
-      { name: "Struts" },
-      { name: "Struts 2", path: "struts" },
+      { name: "PHP", extension: "png" },
+      { name: "Struts", extension: "png" },
+      { name: "Struts 2", path: "struts", extension: "png" },
       { name: "JSF 2", path: "jsf" },
-      { name: "Vaadin" },
-      { name: "Liferay" },
+      { name: "Vaadin", extension: "png" },
+      { name: "Liferay", extension: "png" },
       { name: "C" },
       { name: "C++", path: "cplusplus" },
       { name: "C#", path: "csharp" },
-      { name: "Python" },
-      { name: "OCaml" },
+      { name: "Python", extension: "png" },
+      { name: "OCaml", extension: "png" },
       { name: "Elm" },
-      { name: "Android" },
-      { name: "Swift" },
+      { name: "Android", extension: "png" },
+      { name: "Swift", extension: "png" },
       { name: "UML" }
     ]
   },
-  { label: "TOOLS", skills: [{ name: "Tomcat" }, { name: "Kafka" }, { name: "MongoDB", extension: "png" }] }
+  {
+    label: "TOOLS",
+    skills: [
+      { name: "Tomcat", extension: "png" },
+      { name: "Kafka", extension: "png" },
+      { name: "MongoDB", extension: "png" }
+    ]
+  }
 ];
 
 /** The skill with this name and the category holding its icon, if a logo is available for it. */
