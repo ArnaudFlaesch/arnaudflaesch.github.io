@@ -131,6 +131,11 @@ $terminal-dot-close: #f2685f;
 $terminal-dot-minimize: #f5bd4f;
 $terminal-dot-maximize: #5ac968;
 
+// Enlarged project screenshots: dimmed page behind the dialog, round buttons drawn over the screenshot
+$screenshot-backdrop: hsl(215deg 50% 6% / 72%);
+$screenshot-overlay: hsl(215deg 50% 8% / 65%);
+$screenshot-overlay-hover: hsl(215deg 50% 8% / 85%);
+
 // Signature gradient of the header (dark in both themes): bottom hairline and active link indicator
 $header-accent-start: #4f9be8;
 $header-accent-end: #a58bfa;

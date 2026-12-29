@@ -1,3 +1,4 @@
+import ProjectScreenshot from "~/components/projects/ProjectScreenshot";
 import ImageTooltip from "~/components/ui/ImageTooltip";
 import TechPill from "~/components/ui/TechPill";
 import type { IProjectData } from "~/data/ProjectsData";
@@ -41,6 +42,13 @@ export default function RepositoryWidget({ project, repository, locale }: Readon
           />
         </a>
       </div>
+
+      <ProjectScreenshot
+        src={project.screenshot}
+        alt={`${t("PROJECT.SCREENSHOT", locale)} ${name}`}
+        enlargeLabel={`${t("PROJECT.SCREENSHOT.ENLARGE", locale)} ${name}`}
+        closeLabel={t("CLOSE", locale)}
+      />
 
       <p className="repository-description">{t(project.description, locale)}</p>
 
