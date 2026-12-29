@@ -16,31 +16,34 @@ $themes: (
     link-hover: #0f437f,
     accent: #1a62b0,
     accent-soft: hsl(211deg 74% 40% / 11%),
-    body-background: #e3e8ef,
-    grid-dot: hsl(215deg 35% 25% / 10%),
+    accent-2: #5b3fc4,
+    body-background: #eef2f7,
+    grid-dot: hsl(215deg 35% 25% / 9%),
     header-gradient-start: #0e1724,
     header-gradient-end: #1a2a40,
     header-text: #e2e9f2,
     nav-active: hsl(210deg 80% 62% / 22%),
     nav-hover: hsl(215deg 60% 90% / 8%),
     nav-active-text: #7fb6f0,
-    block-border: #c4cedb,
-    block-background: #eef1f6,
-    block-title-background: #e2e7ef,
-    window-bar: #dbe2eb,
+    block-border: #d5dde8,
+    block-background: #fbfcfe,
+    block-title-background: #f1f4f9,
+    window-bar: #eef2f7,
     card-shadow: (
-      0 1px 2px hsl(215deg 40% 20% / 6%),
-      0 4px 14px hsl(215deg 40% 20% / 8%)
+      0 1px 2px hsl(215deg 40% 20% / 5%),
+      0 6px 20px -4px hsl(215deg 40% 20% / 10%)
     ),
     card-shadow-hover: (
-      0 2px 4px hsl(215deg 40% 20% / 8%),
-      0 12px 28px hsl(215deg 40% 20% / 14%)
+      0 2px 4px hsl(215deg 40% 20% / 6%),
+      0 18px 36px -8px hsl(215deg 45% 25% / 20%)
     ),
-    code-background: #dde3ec,
+    card-border-hover: #b3c3d8,
+    page-glow: hsl(211deg 80% 60% / 12%),
+    code-background: #e8edf4,
     subtle-background: hsl(215deg 40% 25% / 5%),
     divider: hsl(215deg 30% 25% / 14%),
     rule: hsl(215deg 30% 25% / 20%),
-    input-background: #f4f6fa,
+    input-background: #fff,
     input-border: #b5c0d0,
     button-text: #fff,
     disabled: #b5c0d0,
@@ -68,6 +71,7 @@ $themes: (
     link-hover: #9cc8f7,
     accent: #4f9be8,
     accent-soft: hsl(210deg 80% 60% / 14%),
+    accent-2: #a58bfa,
     body-background: #0b1420,
     grid-dot: hsl(215deg 60% 85% / 6%),
     header-gradient-start: #070d15,
@@ -81,13 +85,17 @@ $themes: (
     block-title-background: #172538,
     window-bar: #172538,
     card-shadow: (
+      inset 0 1px 0 hsl(215deg 60% 90% / 5%),
       0 1px 2px hsl(215deg 60% 3% / 45%),
-      0 4px 14px hsl(215deg 60% 3% / 30%)
+      0 6px 20px -4px hsl(215deg 60% 3% / 40%)
     ),
     card-shadow-hover: (
+      inset 0 1px 0 hsl(215deg 60% 90% / 7%),
       0 2px 4px hsl(215deg 60% 3% / 50%),
-      0 12px 28px hsl(215deg 60% 3% / 45%)
+      0 18px 36px -8px hsl(215deg 60% 3% / 60%)
     ),
+    card-border-hover: #35507a,
+    page-glow: hsl(215deg 80% 55% / 10%),
     code-background: #0f1a29,
     subtle-background: hsl(215deg 60% 85% / 4%),
     divider: hsl(215deg 50% 85% / 10%),
@@ -119,6 +127,13 @@ $terminal-text: #c8d2e0;
 $terminal-muted: #7d8fa8;
 $terminal-prompt: #6cb6ff;
 $terminal-link: #6aaef2;
+$terminal-dot-close: #f2685f;
+$terminal-dot-minimize: #f5bd4f;
+$terminal-dot-maximize: #5ac968;
+
+// Signature gradient of the header (dark in both themes): bottom hairline and active link indicator
+$header-accent-start: #4f9be8;
+$header-accent-end: #a58bfa;
 
 /* Fonts */
 
@@ -149,8 +164,10 @@ $spacing-lg: 2rem;
 $spacing-xl: 3rem;
 $radius: 4px;
 $radius-lg: 0.5rem;
+$radius-xl: 0.75rem;
 $radius-pill: 999px;
 $transition-duration: 0.2s;
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 $header-icon-size: 1.75rem;
 $theme-toggle-padding: 3px;
 $theme-toggle-thumb-size: 1.625rem;

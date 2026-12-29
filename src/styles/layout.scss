@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "variables" as *;
 @use "mixins" as *;
 
@@ -15,13 +16,32 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  border-bottom: 1px solid;
+  backdrop-filter: blur(12px) saturate(140%);
 
-  // Dark in both themes
+  // Dark in both themes, slightly see-through over the page scrolled under it
   @include themed {
-    border-color: theme-color(block-border);
-    background-image: linear-gradient(120deg, theme-color(header-gradient-start), theme-color(header-gradient-end));
+    background-image: linear-gradient(
+      120deg,
+      color.change(theme-color(header-gradient-start), $alpha: 0.96),
+      color.change(theme-color(header-gradient-end), $alpha: 0.94)
+    );
     box-shadow: theme-color(card-shadow);
+  }
+
+  // Gradient hairline along the bottom edge
+  &::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      $header-accent-start 20%,
+      $header-accent-end 80%,
+      transparent
+    );
+    opacity: 0.7;
+    content: "";
   }
 }
 
@@ -56,6 +76,8 @@
     grid-area: title;
     margin: 0;
     font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     white-space: nowrap;
 
     @include from(md) {
@@ -80,6 +102,7 @@
     }
 
     > a {
+      position: relative;
       display: flex;
       flex: 1 1 0;
       flex-direction: column;
@@ -121,6 +144,24 @@
         max-width: 100%;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+
+      // Active link: a short gradient bar along its bottom edge
+      &.active::after {
+        position: absolute;
+        right: 30%;
+        bottom: 0;
+        left: 30%;
+        height: 2px;
+        border-radius: $radius-pill;
+        background-image: linear-gradient(90deg, $header-accent-start, $header-accent-end);
+        content: "";
+
+        @include from(md) {
+          right: 0.75rem;
+          bottom: 3px;
+          left: 0.75rem;
+        }
       }
 
       @include themed {
@@ -286,6 +327,7 @@
 
 #site-content {
   @include flex-column;
+  @include fade-in-up;
 }
 
 #page-header {
@@ -293,6 +335,7 @@
 }
 
 #page-description {
+  max-width: 60ch;
   margin: $spacing-md 0 $spacing-xl;
   font-size: 1.05rem;
 
@@ -316,6 +359,7 @@
   // From md: a card in the sidebar, kept in view while scrolling long pages
   @include from(md) {
     @include card;
+    @include accent-top-strip;
 
     flex-direction: column;
     align-items: stretch;

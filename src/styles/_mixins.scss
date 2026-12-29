@@ -210,7 +210,7 @@ $-current-theme: $default-theme;
 // White (or dark) rounded surface with a soft shadow
 @mixin card {
   border: 1px solid;
-  border-radius: $radius-lg;
+  border-radius: $radius-xl;
 
   @include themed {
     border-color: theme-color(block-border);
@@ -222,19 +222,21 @@ $-current-theme: $default-theme;
 // Card rising slightly on hover, for cards that are links
 @mixin card-hover {
   transition:
-    transform $transition-duration ease,
-    box-shadow $transition-duration ease;
+    transform $transition-duration $ease-out,
+    box-shadow $transition-duration $ease-out,
+    border-color $transition-duration ease;
 
   @include themed {
     &:hover,
     &:focus-within {
+      border-color: theme-color(card-border-hover);
       box-shadow: theme-color(card-shadow-hover);
     }
   }
 
   &:hover,
   &:focus-within {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -244,6 +246,83 @@ $-current-theme: $default-theme;
     &:focus-within {
       transform: none;
     }
+  }
+}
+
+// Gradient from the accent to the second accent of the theme, as a background image
+@mixin accent-gradient($angle: 90deg) {
+  @include themed {
+    background-image: linear-gradient($angle, theme-color(accent), theme-color(accent-2));
+  }
+}
+
+// Thin accent gradient strip along the top edge of a card, drawn over its background
+@mixin accent-top-strip {
+  @include themed {
+    background-image: linear-gradient(90deg, theme-color(accent), theme-color(accent-2));
+  }
+
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+}
+
+// Main action of a page: filled with the accent gradient, rising slightly on hover
+@mixin gradient-button {
+  // Transparent border, under the gradient, so it keeps the size of the outlined buttons
+  border: 1px solid transparent;
+  background-origin: border-box;
+  border-radius: $radius-lg;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform $transition-duration $ease-out,
+    box-shadow $transition-duration ease,
+    filter $transition-duration ease;
+
+  @include accent-gradient(120deg);
+
+  @include themed {
+    color: theme-color(button-text);
+    box-shadow: theme-color(card-shadow);
+
+    &:hover {
+      color: theme-color(button-text);
+      box-shadow: theme-color(card-shadow-hover);
+    }
+  }
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+// Section heading followed by a short accent gradient bar
+@mixin section-title {
+  &::after {
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    margin-top: 0.6rem;
+    border-radius: $radius-pill;
+    content: "";
+
+    @include accent-gradient;
+  }
+}
+
+// Content sliding up into place when the page is displayed (keyframes in base.scss)
+@mixin fade-in-up($delay: 0s) {
+  animation: fade-in-up 0.45s $ease-out $delay both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 

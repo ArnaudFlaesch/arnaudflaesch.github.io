@@ -61,6 +61,14 @@
       }
     }
 
+    &:hover .blog-thumbnail {
+      transform: scale(1.02);
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+      }
+    }
+
     header {
       margin-bottom: $spacing-md;
 
@@ -83,8 +91,14 @@
       flex-shrink: 0;
       width: 100%;
       max-height: 300px;
+      border: 1px solid;
       border-radius: $radius-lg;
       object-fit: cover;
+      transition: transform 0.35s $ease-out;
+
+      @include themed {
+        border-color: theme-color(divider);
+      }
 
       @include from(sm) {
         width: 40%;
@@ -117,7 +131,7 @@
   img {
     display: block;
     margin: 0.2em auto;
-    border-radius: $radius-lg;
+    border-radius: $radius-xl;
 
     @include from(md) {
       max-width: 600px;

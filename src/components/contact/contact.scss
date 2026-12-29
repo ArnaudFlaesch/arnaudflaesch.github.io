@@ -5,6 +5,14 @@
 
 #contact-form {
   @include flex-column($spacing-lg);
+  @include card;
+  @include accent-top-strip;
+
+  padding: $spacing-lg $spacing-md;
+
+  @include from(sm) {
+    padding: $spacing-lg;
+  }
 
   // Name and email stacked on mobile, side by side from sm
   #contact-informations {
@@ -55,37 +63,21 @@
   }
 
   #submit-button {
+    @include gradient-button;
+
     width: 100%;
     margin: 0 auto;
-    padding: 0.65rem 2rem;
-    border: none;
-    border-radius: $radius;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-      background-color $transition-duration ease,
-      transform $transition-duration ease;
-
-    @include themed {
-      color: theme-color(button-text);
-      background-color: theme-color(link);
-      box-shadow: theme-color(card-shadow);
-
-      &:hover:enabled {
-        background-color: theme-color(link-hover);
-      }
-    }
-
-    &:hover:enabled {
-      transform: translateY(-1px);
-    }
+    padding: 0.7rem 2.25rem;
 
     @include from(sm) {
       width: auto;
     }
 
     &:disabled {
+      background-image: none;
       cursor: not-allowed;
+      filter: none;
+      transform: none;
 
       @include themed {
         background-color: theme-color(disabled);

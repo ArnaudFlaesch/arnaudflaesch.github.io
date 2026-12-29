@@ -4,6 +4,8 @@
 /* Home page */
 
 #blog-title {
+  @include section-title;
+
   margin-top: $spacing-xl;
 
   a {
@@ -20,7 +22,7 @@
 #home-terminal {
   overflow: hidden;
   border: 1px solid $terminal-border;
-  border-radius: $radius-lg;
+  border-radius: $radius-xl;
   color: $terminal-text;
   background-color: $terminal-background;
 
@@ -31,10 +33,27 @@
   .terminal-bar {
     @include window-bar;
 
+    position: relative;
     justify-content: center;
     border-color: $terminal-border;
     color: $terminal-muted;
     background-color: $terminal-bar-background;
+
+    // The three buttons of a window, drawn as one dot and its two shadows
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: $spacing-md;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background-color: $terminal-dot-close;
+      box-shadow:
+        1.1rem 0 $terminal-dot-minimize,
+        2.2rem 0 $terminal-dot-maximize;
+      transform: translateY(-50%);
+      content: "";
+    }
   }
 
   .terminal-body {

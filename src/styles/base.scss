@@ -32,20 +32,32 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  // Dotted grid, like a sheet of graph paper
-  background-size: 1.5rem 1.5rem;
+  // Dotted grid, like a sheet of graph paper, under a soft accent glow at the top of the page
+  background-repeat: repeat, no-repeat;
+  background-size:
+    1.5rem 1.5rem,
+    100% 40rem;
   background-attachment: fixed;
 
   @include themed {
     color: theme-color(text);
     background-color: theme-color(body-background);
-    background-image: radial-gradient(theme-color(grid-dot) 1px, transparent 1px);
+    background-image:
+      radial-gradient(theme-color(grid-dot) 1px, transparent 1px),
+      radial-gradient(ellipse 70% 100% at 50% 0%, theme-color(page-glow), transparent 70%);
   }
 }
 
 @keyframes cursor-blink {
   50% {
     opacity: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
   }
 }
 
@@ -95,7 +107,7 @@ h3,
 h4,
 h5,
 h6 {
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 h1,
@@ -103,9 +115,10 @@ h2,
 h3 {
   margin: 0 0 $spacing;
   font-family: $font-heading;
-  font-weight: bold;
+  font-weight: 800;
   text-rendering: optimizelegibility;
   line-height: 1.2;
+  letter-spacing: -0.025em;
 
   @include themed {
     color: theme-color(heading-link);
@@ -113,7 +126,8 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
+  font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
+  line-height: 1.1;
 }
 
 h2 {
@@ -122,6 +136,8 @@ h2 {
 
 h3 {
   font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.3832rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 h4 {
@@ -248,7 +264,7 @@ code {
 pre {
   line-height: 1.42;
   border: 1px solid;
-  border-radius: $radius-lg;
+  border-radius: $radius-xl;
   overflow: auto;
   overflow-wrap: normal;
   padding: $spacing;
@@ -283,7 +299,9 @@ pre {
   font-size: 0.8rem;
   line-height: 1.4;
   white-space: nowrap;
-  transition: border-color $transition-duration ease;
+  transition:
+    border-color $transition-duration ease,
+    background-color $transition-duration ease;
 
   @include themed {
     border-color: theme-color(block-border);
@@ -291,6 +309,7 @@ pre {
 
     &:hover {
       border-color: theme-color(accent);
+      background-color: theme-color(accent-soft);
     }
   }
 
