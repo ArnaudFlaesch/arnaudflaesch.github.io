@@ -52,7 +52,15 @@ export default function CvPage({ locale }: Readonly<{ locale: Locale }>) {
       <div id="skills-list">
         <h2>{t("LANGUAGES.TOOLS", locale)}</h2>
         {skills.map((category) => (
-          <DetailBlock key={category.label} title={<h3>{t(category.label, locale)}</h3>}>
+          <DetailBlock
+            key={category.label}
+            title={
+              <h3 className="skill-category-title">
+                {category.icon && <category.icon className="skill-category-icon" aria-hidden />}
+                {t(category.label, locale)}
+              </h3>
+            }
+          >
             <div className="tech-pill-list">
               {category.skills.map((skill) => (
                 <TechPill key={skill.name} category={getIconFolder(category)} skill={skill} />

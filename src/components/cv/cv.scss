@@ -27,13 +27,23 @@
   @include flex-column($spacing-md);
 }
 
-// Icon of the hobby before its title
-.hobby-title {
+// Icon of the hobby or skill category before its title
+.hobby-title,
+.skill-category-title {
   @include flex-row($spacing-sm);
 
-  .hobby-icon {
+  .hobby-icon,
+  .skill-category-icon {
     @include tinted-icon;
   }
+}
+
+// Skill category: icon above the title, so the title column keeps the same width in every block
+.skill-category-title {
+  flex-direction: column;
+  gap: $spacing-xs;
+  font-size: 1.15rem;
+  text-align: center;
 }
 
 // Icon before the label of the CV buttons
