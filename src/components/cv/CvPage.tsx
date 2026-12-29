@@ -8,7 +8,7 @@ import TechPill from "~/components/ui/TechPill";
 import { formationData } from "~/data/EducationData";
 import { hobbiesList } from "~/data/HobbiesData";
 import { DEFAULT_LOCALE, fullName, type Locale } from "~/data/SiteData";
-import { skills } from "~/data/SkillsData";
+import { getIconFolder, skills } from "~/data/SkillsData";
 import { jobData } from "~/data/WorkData";
 import { t } from "~/utils/i18n";
 import "./cv.scss";
@@ -51,11 +51,11 @@ export default function CvPage({ locale }: Readonly<{ locale: Locale }>) {
 
       <div id="skills-list">
         <h2>{t("LANGUAGES.TOOLS", locale)}</h2>
-        {skills.map(({ label, skills }) => (
-          <DetailBlock key={label} title={<h3>{t(label, locale)}</h3>}>
+        {skills.map((category) => (
+          <DetailBlock key={category.label} title={<h3>{t(category.label, locale)}</h3>}>
             <div className="tech-pill-list">
-              {skills.map((skill) => (
-                <TechPill key={skill.name} category={label} skill={skill} />
+              {category.skills.map((skill) => (
+                <TechPill key={skill.name} category={getIconFolder(category)} skill={skill} />
               ))}
             </div>
           </DetailBlock>
