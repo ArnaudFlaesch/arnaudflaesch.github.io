@@ -4,7 +4,7 @@ import type { Locale } from "~/data/SiteData";
 import { fetchProjectData } from "~/utils/github";
 import "./projects.scss";
 
-export default async function ProjectsPage({ locale }: { locale: Locale }) {
+export default async function ProjectsPage({ locale }: Readonly<{ locale: Locale }>) {
   const repositories = await Promise.all(projectsInfo.map((project) => fetchProjectData(project.name)));
 
   return (

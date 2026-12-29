@@ -9,7 +9,7 @@ import "./home.scss";
 const RECENT_POSTS_COUNT = 5;
 
 /** A command typed after the prompt. */
-function Command({ children }: { children: ReactNode }) {
+function Command({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <p className="terminal-command">
       <span className="terminal-prompt">~ $</span> {children}
@@ -17,7 +17,7 @@ function Command({ children }: { children: ReactNode }) {
   );
 }
 
-export default function HomePage({ locale }: { locale: Locale }) {
+export default function HomePage({ locale }: Readonly<{ locale: Locale }>) {
   // The pages of the site, listed like the entries of a directory, each with a comment describing it
   const siteEntries = [
     { name: "cv/", href: getLocalePath("/cv", locale), description: t("CV.MESSAGE", locale) },
