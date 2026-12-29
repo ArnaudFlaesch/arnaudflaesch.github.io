@@ -20,7 +20,10 @@ const backendSkills: ISkill[] = [
   { name: "Java", extension: "png" },
   { name: "PostgreSQL", extension: "png" },
   { name: "Gradle", extension: "png" },
-  { name: "Maven", extension: "png" }
+  { name: "Maven", extension: "png" },
+  { name: "Node.js", path: "nodejs", extension: "png" },
+  { name: "MySQL", extension: "png" },
+  { name: "GraphQL", extension: "png" }
 ];
 
 const testSkills: ISkill[] = [
@@ -31,25 +34,28 @@ const testSkills: ISkill[] = [
   { name: "Jest", extension: "png" }
 ];
 
-const toolsSkills: ISkill[] = [
+const versioningSkills: ISkill[] = [
   { name: "Git", extension: "png" },
   { name: "GitHub", extension: "png" },
   { name: "GitLab", extension: "png" },
   { name: "Github Actions", extension: "png", path: "github-actions" },
+  { name: "Jenkins", extension: "png" },
+  { name: "Renovate", extension: "png" }
+];
+
+const cloudSkills: ISkill[] = [
   { name: "Docker", extension: "png" },
   { name: "Kubernetes", extension: "png" },
   { name: "Helm", extension: "png" },
+  { name: "Google Cloud", path: "google-cloud", extension: "png" },
+  { name: "Linux", extension: "png" }
+];
+
+const qualitySkills: ISkill[] = [
   { name: "Sonarcloud", extension: "png" },
   { name: "Codacy", extension: "png" },
   { name: "Codecov", extension: "png" },
-  { name: "Renovate", extension: "png" },
-  { name: "Jenkins", extension: "png" },
-  { name: "Google Cloud", path: "google-cloud", extension: "png" },
-  { name: "Snyk", extension: "png" },
-  { name: "Linux", extension: "png" },
-  { name: "Node.js", path: "nodejs", extension: "png" },
-  { name: "MySQL", extension: "png" },
-  { name: "GraphQL", extension: "png" }
+  { name: "Snyk", extension: "png" }
 ];
 
 const aiSkills: ISkill[] = [
@@ -57,16 +63,31 @@ const aiSkills: ISkill[] = [
   { name: "GitHub Copilot", extension: "png" }
 ];
 
-export const skills: { label: string; skills: ISkill[] }[] = [
+type SkillCategory = {
+  /** Translation key of the category title */
+  label: string;
+  skills: ISkill[];
+  /** Folder of the icons under /icons, the lowercased label by default */
+  iconFolder?: string;
+};
+
+export const skills: SkillCategory[] = [
   { label: "Frontend", skills: frontendSkills },
   { label: "Backend", skills: backendSkills },
   { label: "Tests", skills: testSkills },
-  { label: "TOOLS", skills: toolsSkills },
+  { label: "VERSIONING.CI", skills: versioningSkills, iconFolder: "tools" },
+  { label: "CLOUD.CONTAINERS", skills: cloudSkills, iconFolder: "tools" },
+  { label: "QUALITY.SECURITY", skills: qualitySkills, iconFolder: "tools" },
   { label: "AI", skills: aiSkills }
 ];
 
+/** Folder holding the icons of a skill category */
+export function getIconFolder({ label, iconFolder }: SkillCategory): string {
+  return iconFolder ?? label;
+}
+
 // Skills of past experiences and education that keep their logo there, without being listed in the skills section
-const unlistedSkills: { label: string; skills: ISkill[] }[] = [
+const unlistedSkills: SkillCategory[] = [
   { label: "Frontend", skills: [{ name: "JQuery", extension: "png" }] },
   {
     label: "Backend",
@@ -90,7 +111,7 @@ const unlistedSkills: { label: string; skills: ISkill[] }[] = [
     ]
   },
   {
-    label: "TOOLS",
+    label: "Tools",
     skills: [
       { name: "Tomcat", extension: "png" },
       { name: "Kafka", extension: "png" },
@@ -101,10 +122,10 @@ const unlistedSkills: { label: string; skills: ISkill[] }[] = [
 
 /** The skill with this name and the category holding its icon, if a logo is available for it. */
 export function findSkill(name: string): { category: string; skill: ISkill } | undefined {
-  for (const { label, skills: categorySkills } of [...skills, ...unlistedSkills]) {
-    const skill = categorySkills.find((candidate) => candidate.name === name);
+  for (const category of [...skills, ...unlistedSkills]) {
+    const skill = category.skills.find((candidate) => candidate.name === name);
     if (skill) {
-      return { category: label, skill };
+      return { category: getIconFolder(category), skill };
     }
   }
   return undefined;

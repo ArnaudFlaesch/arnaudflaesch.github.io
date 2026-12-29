@@ -44,6 +44,7 @@ export const formationData: IExperience[] = [
     title_en: "High Level Technician Degree",
     name: "Lycée privé Saint Michel de Picpus",
     location: "Saint Mandé",
+    logoPath: "/school-logos/saint-michel-de-picpus.png",
     description_fr: [
       "BTS Services Informatiques aux Organisations, Solutions Logicielles et Applications Métiers.",
       "Stages en entreprise (deux fois cinq semaines), développement d'applications Web interagissant avec une base de données dans le cadre des projets à présenter pour l'épreuve E4 (Conception et Maintenance de Solutions Informatiques).",
@@ -85,6 +86,7 @@ export const formationData: IExperience[] = [
     title_en: "Baccalaureate in Social and Economics",
     name: "Lycée privé Massillon",
     location: "Paris 4ème",
+    logoPath: "/school-logos/massillon.png",
     description_fr: [`Activités extra-scolaires : Cours d'improvisation pendant un an.`],
     description_en: [`Activities : Improv during the second year.`],
     dateDebut: new Date(2008, 8, 1),
