@@ -13,9 +13,9 @@ import { jobData } from "~/data/WorkData";
 import { t } from "~/utils/i18n";
 import "./cv.scss";
 
-const DEFAULT_NUMBER_OF_JOBS_TO_SHOW = 3;
+const DEFAULT_NUMBER_OF_JOBS_TO_SHOW = 4;
 
-export default function CvPage({ locale }: { locale: Locale }) {
+export default function CvPage({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <div id="cv-page">
       <div id="job-list">

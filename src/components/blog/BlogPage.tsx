@@ -5,7 +5,7 @@ import { getAllPosts } from "~/utils/content";
 import { t } from "~/utils/i18n";
 import "./blog.scss";
 
-export default function BlogPage({ locale }: { locale: Locale }) {
+export default function BlogPage({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <>
       <div id="rss-link-container">

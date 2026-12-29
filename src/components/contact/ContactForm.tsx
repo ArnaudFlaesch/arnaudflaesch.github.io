@@ -9,7 +9,7 @@ const FORMSPREE_URL = "https://formspree.io/f/mkndgrkd";
 const SENT_MESSAGE_DURATION_MS = 5000;
 
 // Field validation relies on the browser's native constraints (required, type="email").
-export default function ContactForm({ locale }: { locale: Locale }) {
+export default function ContactForm({ locale }: Readonly<{ locale: Locale }>) {
   const [isSending, setIsSending] = useState(false);
   const [isMailSent, setIsMailSent] = useState(false);
 

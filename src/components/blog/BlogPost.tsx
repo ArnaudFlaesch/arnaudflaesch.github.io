@@ -14,7 +14,7 @@ interface BlogPostProps {
   locale: Locale;
 }
 
-export default function BlogPost({ post, previous, next, locale }: BlogPostProps) {
+export default function BlogPost({ post, previous, next, locale }: Readonly<BlogPostProps>) {
   return (
     <>
       <article className="blog-post" itemScope itemType="https://schema.org/Article">

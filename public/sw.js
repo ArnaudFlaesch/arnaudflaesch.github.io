@@ -1,8 +1,9 @@
 // Service worker of the site: works offline with the pages and files already visited.
 // Pages: network first, so a new deployment is shown as soon as it is online.
-// Build files (hashed names) and images: cache first.
+// Build files (hashed names) and images: cache first, unless the server asks to revalidate them.
 
-const cacheName = "arnaudflaesch-v1";
+// Renamed so that the files cached by an earlier version are deleted when this one activates
+const cacheName = "arnaudflaesch-v2";
 const offlineFallback = "/";
 
 self.addEventListener("install", (event) => {
@@ -20,14 +21,25 @@ self.addEventListener("activate", (event) => {
 });
 
 /**
+ * Whether the server asks to check the file again before each use, like the dev server does: its file names
+ * stay the same when the code changes, so a copy served from the cache would run outdated code.
+ * @param {Response} response response from the network
+ * @returns {boolean} true if the response must not be served from the cache without asking the network
+ */
+function mustRevalidate(response) {
+  return /no-cache|no-store/.test(response.headers.get("Cache-Control") ?? "");
+}
+
+/**
  * Fetches the request from the network and keeps a copy of a successful response.
  * @param {Cache} cache cache of the site
  * @param {Request} request page or file requested by the browser
+ * @param {boolean} keepRevalidated whether to keep a copy of a response that asks to be revalidated
  * @returns {Promise<Response>} the response from the network
  */
-async function fetchAndCache(cache, request) {
+async function fetchAndCache(cache, request, keepRevalidated) {
   const response = await fetch(request);
-  if (response.ok) {
+  if (response.ok && (keepRevalidated || !mustRevalidate(response))) {
     cache.put(request, response.clone());
   }
   return response;
@@ -40,7 +52,8 @@ async function fetchAndCache(cache, request) {
  */
 async function networkFirst(request) {
   const cache = await caches.open(cacheName);
-  return fetchAndCache(cache, request).catch(
+  // Only used offline, after a failed network request: an outdated copy is better than nothing
+  return fetchAndCache(cache, request, true).catch(
     async () => (await cache.match(request)) ?? (await cache.match(offlineFallback)) ?? Response.error()
   );
 }
@@ -52,7 +65,7 @@ async function networkFirst(request) {
  */
 async function cacheFirst(request) {
   const cache = await caches.open(cacheName);
-  return (await cache.match(request)) ?? fetchAndCache(cache, request);
+  return (await cache.match(request)) ?? fetchAndCache(cache, request, false);
 }
 
 self.addEventListener("fetch", (event) => {
