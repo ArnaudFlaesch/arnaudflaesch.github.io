@@ -77,7 +77,7 @@ export const formationData: IExperience[] = [
     ],
     dateDebut: new Date(2011, 8, 1),
     dateFin: new Date(2012, 4, 31),
-    skills: ["C", "OCaml"],
+    skills: ["C", "OCaml", "Linux"],
     website: "https://u-paris.fr/"
   },
   {

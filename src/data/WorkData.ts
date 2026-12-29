@@ -23,7 +23,7 @@ export const jobData: IExperience[] = [
       "Participation to the 2024 20km of Paris with the company."
     ],
 
-    skills: ["Kotlin", "Spring Boot", "Angular", "Typescript", "PostgreSQL", "Kubernetes", "Helm"],
+    skills: ["Kotlin", "Spring Boot", "Angular", "Typescript", "PostgreSQL", "Kubernetes", "Helm", "Claude Code"],
     website: "https://www.pasteur.fr"
   },
   {
