@@ -15,7 +15,7 @@ type ImageTooltipProps = Omit<ComponentPropsWithoutRef<"img">, "title" | "alt"> 
  * (e.g. identical elements are deduplicated): Tooltip then wraps it in a <span> during SSR but not on the client,
  * which breaks hydration.
  */
-export default function ImageTooltip({ title, alt, ...imageProps }: ImageTooltipProps) {
+export default function ImageTooltip({ title, alt, ...imageProps }: Readonly<ImageTooltipProps>) {
   return (
     <Tooltip title={title}>
       <img alt={alt} {...imageProps} />

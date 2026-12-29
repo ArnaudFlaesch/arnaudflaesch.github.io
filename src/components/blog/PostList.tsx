@@ -5,7 +5,7 @@ import { FULL_DATE, formatDate } from "~/utils/date";
 import { getLocalePath } from "~/utils/i18n";
 import "./blog.scss";
 
-export default function PostList({ posts, locale }: { posts: BlogPost[]; locale: Locale }) {
+export default function PostList({ posts, locale }: Readonly<{ posts: BlogPost[]; locale: Locale }>) {
   return (
     <ol className="post-list">
       {posts.map((post) => (

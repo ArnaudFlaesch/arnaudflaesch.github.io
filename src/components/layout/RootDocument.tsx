@@ -22,7 +22,7 @@ export const rootMetadata = {
 };
 
 /** The <html> document of every page, in the language of the page. */
-export default function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
+export default function RootDocument({ locale, children }: Readonly<{ locale: Locale; children: ReactNode }>) {
   return (
     // The theme script adds a class to <html> before hydration
     <html lang={locale} suppressHydrationWarning>

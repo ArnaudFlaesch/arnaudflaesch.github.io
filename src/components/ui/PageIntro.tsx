@@ -1,4 +1,4 @@
-export default function PageIntro({ title, description }: { title: string; description: string }) {
+export default function PageIntro({ title, description }: Readonly<{ title: string; description: string }>) {
   return (
     <>
       <h1 id="page-header">{title}</h1>

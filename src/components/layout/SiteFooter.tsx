@@ -12,7 +12,7 @@ const iconCredits = [
   { name: "Apache Struts", link: "https://struts.apache.org/" }
 ];
 
-export default function SiteFooter({ locale }: { locale: Locale }) {
+export default function SiteFooter({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <footer>
       <span>
