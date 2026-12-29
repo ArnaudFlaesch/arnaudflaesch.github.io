@@ -8,7 +8,7 @@ import SiteProfile from "~/components/layout/SiteProfile";
 import { parsePath } from "~/utils/i18n";
 import { useStaleMetadataCleanup } from "~/utils/useStaleMetadataCleanup";
 
-export default function SiteLayout({ children }: { children: ReactNode }) {
+export default function SiteLayout({ children }: Readonly<{ children: ReactNode }>) {
   useStaleMetadataCleanup();
   const pathname = usePathname();
   const { locale, segments } = parsePath(pathname);

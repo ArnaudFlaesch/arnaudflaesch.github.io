@@ -11,7 +11,7 @@ export const viewport: Viewport = { themeColor: PWA_THEME_COLOR };
 type RootLayoutProps = { children: ReactNode; params: Promise<{ segments?: string[] }> };
 
 /** Root layout: placed under the route segments so that <html lang> follows the language of the page. */
-export default async function RootLayout({ children, params }: RootLayoutProps) {
+export default async function RootLayout({ children, params }: Readonly<RootLayoutProps>) {
   const { segments = [] } = await params;
   return <RootDocument locale={parsePath(segments.join("/")).locale}>{children}</RootDocument>;
 }

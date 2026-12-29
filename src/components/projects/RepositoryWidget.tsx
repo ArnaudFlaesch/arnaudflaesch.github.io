@@ -15,7 +15,7 @@ interface RepositoryWidgetProps {
 }
 
 /** A project as an editor window: its GitHub path in the title bar, then its description and stack */
-export default function RepositoryWidget({ project, repository, locale }: RepositoryWidgetProps) {
+export default function RepositoryWidget({ project, repository, locale }: Readonly<RepositoryWidgetProps>) {
   const { name, url, languages } = repository;
   const owner = new URL(url).pathname.split("/")[1];
   const edges = languages.edges.toSorted((a, b) => b.size - a.size);

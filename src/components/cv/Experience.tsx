@@ -40,7 +40,7 @@ function toBlocks(lines: string[]): DescriptionBlock[] {
   return blocks;
 }
 
-export default function Experience({ experience, locale, showSkills = false }: ExperienceProps) {
+export default function Experience({ experience, locale, showSkills = false }: Readonly<ExperienceProps>) {
   const { name, logoPath, website, location, dateDebut, dateFin, skills } = experience;
   const title = (locale === "en" && experience.title_en) || experience.title_fr;
   const descriptions = (locale === "en" && experience.description_en) || experience.description_fr;

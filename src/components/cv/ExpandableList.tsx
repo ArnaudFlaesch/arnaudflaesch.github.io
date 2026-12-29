@@ -16,7 +16,12 @@ interface ExpandableListProps {
  * Shows the first `initialCount` items; the others stay in the DOM but hidden until expanded.
  * The button points down and is tinted while there is more to show, then points up as a plain outline.
  */
-export default function ExpandableList({ items, initialCount, showMoreLabel, showLessLabel }: ExpandableListProps) {
+export default function ExpandableList({
+  items,
+  initialCount,
+  showMoreLabel,
+  showLessLabel
+}: Readonly<ExpandableListProps>) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (

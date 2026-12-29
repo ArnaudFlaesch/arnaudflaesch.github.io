@@ -5,7 +5,7 @@ import { formatDate, toIsoDate } from "~/utils/date";
 import { t } from "~/utils/i18n";
 
 /** One card per organization: its logo and name, then each certification with its badge and date */
-export default function Certifications({ locale }: { locale: Locale }) {
+export default function Certifications({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <div id="certifications-list">
       <h2>Certifications</h2>

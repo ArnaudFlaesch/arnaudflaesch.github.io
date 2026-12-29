@@ -11,7 +11,7 @@ import { applyPreferredTheme, isDarkThemeActive, subscribeToTheme, toggleTheme, 
  * Light/dark switch. Its look follows the theme class of <html> in CSS, so it is right before hydration and the server
  * HTML does not depend on the theme; only aria-checked is updated from the client.
  */
-export default function ThemeToggle({ locale }: { locale: Locale }) {
+export default function ThemeToggle({ locale }: Readonly<{ locale: Locale }>) {
   const isDark = useSyncExternalStore(subscribeToTheme, isDarkThemeActive, () => false);
 
   useEffect(() => {

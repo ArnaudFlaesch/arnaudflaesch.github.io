@@ -12,7 +12,7 @@ const SHARE_TARGETS = [
   { name: "LinkedIn", shareUrl: "https://www.linkedin.com/shareArticle?url=", Icon: LinkedIn }
 ];
 
-export default function ShareButtons({ url, locale }: { url: string; locale: Locale }) {
+export default function ShareButtons({ url, locale }: Readonly<{ url: string; locale: Locale }>) {
   return (
     <div id="share-buttons">
       {SHARE_TARGETS.map(({ name, shareUrl, Icon }) => {

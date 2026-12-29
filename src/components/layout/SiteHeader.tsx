@@ -20,7 +20,7 @@ const NAV_LINKS = [
   { path: "/contact", label: "CONTACT.LABEL", icon: <EmailOutlined /> }
 ];
 
-export default function SiteHeader({ locale, pathname }: { locale: Locale; pathname: string }) {
+export default function SiteHeader({ locale, pathname }: Readonly<{ locale: Locale; pathname: string }>) {
   const router = useRouter();
   const currentPath = `/${parsePath(pathname).segments.join("/")}`;
   const otherLocale: Locale = locale === DEFAULT_LOCALE ? "en" : DEFAULT_LOCALE;

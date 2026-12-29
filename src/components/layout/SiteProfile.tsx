@@ -6,7 +6,7 @@ import { profileSocialLinks } from "~/data/ProfileSocialsData";
 import { city, company, fullName, jobName, type Locale } from "~/data/SiteData";
 import { getLocalePath, t } from "~/utils/i18n";
 
-export default function SiteProfile({ locale }: { locale: Locale }) {
+export default function SiteProfile({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <div id="profile-bio">
       <Link id="avatar-link" href={getLocalePath("/", locale)}>

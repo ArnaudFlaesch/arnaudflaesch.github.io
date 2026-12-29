@@ -5,7 +5,7 @@ import { t } from "~/utils/i18n";
 
 const BIO_SOCIAL_LINKS = profileSocialLinks.filter(({ name }) => name === "LinkedIn" || name === "GitHub");
 
-export default function Bio({ locale }: { locale: Locale }) {
+export default function Bio({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <div className="author-bio">
       <img className="bio-avatar" width={100} height={100} src={defaultImageUrl} alt={fullName} />
