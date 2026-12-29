@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import type { Locale } from "~/data/SiteData";
 import { t } from "~/utils/i18n";
 import "./contact.scss";
@@ -13,7 +13,7 @@ export default function ContactForm({ locale }: Readonly<{ locale: Locale }>) {
   const [isSending, setIsSending] = useState(false);
   const [isMailSent, setIsMailSent] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     setIsSending(true);
