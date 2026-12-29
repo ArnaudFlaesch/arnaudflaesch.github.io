@@ -42,7 +42,7 @@ function readPost(file: string): BlogPost {
   const { data, content } = matter.read(file);
   return {
     slug,
-    path: `/blog/${slug}/`,
+    path: `/blog/${slug}`,
     title: data.title ?? "",
     date: data.date ?? "",
     description: data.description ?? "",
