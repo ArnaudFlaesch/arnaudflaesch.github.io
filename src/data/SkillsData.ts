@@ -47,7 +47,6 @@ const toolsSkills: ISkill[] = [
   { name: "Google Cloud", path: "google-cloud", extension: "png" },
   { name: "Snyk", extension: "png" },
   { name: "Linux", extension: "png" },
-  { name: "Scrum", extension: "png" },
   { name: "Node.js", path: "nodejs", extension: "png" },
   { name: "MySQL", extension: "png" },
   { name: "GraphQL", extension: "png" }
