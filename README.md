@@ -104,7 +104,8 @@ src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème, classes C
 
 - `screenshot`, dans `src/data/ProjectsData.ts`, indique la capture affichée en haut de la carte de chaque projet
 - Les captures sont dans `public/projects/`, en WebP de 2400 × 1500 px (format 16:10), pour rester nettes sur les
-  écrans haute densité et dans la fenêtre d'agrandissement
+  écrans haute densité et dans la fenêtre d'agrandissement ; les cartes chargent leurs versions de 800 ou 1200 px
+  (voir [Images](#images)), et la fenêtre ne charge la capture en taille d'origine qu'à son ouverture
 - Un clic sur une capture l'ouvre en grand dans une fenêtre modale (`<dialog>`, dans `src/components/ui/ImageDialog.tsx`),
   fermée avec Échap, son bouton de fermeture ou un clic à côté ; le focus revient ensuite sur la capture
 - Elles ont été prises sur les applications lancées en local avec leurs données de test : tableau de bord de Dash-Web
@@ -187,14 +188,15 @@ npm run cy:run
 La CI les lance dans Firefox avec `cypress-test.config.ts`, qui ajoute des captures d'écran en cas d'échec et un
 rapport de tests.
 
-`cypress/e2e/accessibility.spec.ts` analyse chaque page avec [axe](https://github.com/dequelabs/axe-core), dans les
-deux thèmes, selon les critères WCAG 2.2 de niveaux A et AA. Chaque violation est affichée dans le terminal avec les
-éléments concernés.
+`cypress/e2e/accessibility.spec.ts` analyse chaque page (articles et page 404 compris) avec
+[axe](https://github.com/dequelabs/axe-core), dans les deux thèmes, selon les critères WCAG 2.2 de niveaux A et AA.
+Chaque violation est affichée dans le terminal avec les éléments concernés.
 
 Lighthouse CI (`npm run lighthouse`, configuré dans `lighthouserc.json`) lance le build de production et mesure trois
-fois les pages principales. Un score d'accessibilité sous 95 ou de SEO sous 90 fait échouer la CI ; les performances,
-les bonnes pratiques et les Core Web Vitals (LCP, CLS, TBT) ne donnent qu'un avertissement. Les rapports sont dans
-`.lighthouseci/reports/`, et en artefact « Lighthouse reports » de chaque exécution de la CI.
+fois l'accueil, le CV, le blog, ses deux articles, les projets et le contact. Un score d'accessibilité sous 95 ou de
+SEO sous 90 fait échouer la CI ; les performances, les bonnes pratiques et les Core Web Vitals (LCP, CLS, TBT) ne
+donnent qu'un avertissement. Les rapports sont dans `.lighthouseci/reports/`, et en artefact « Lighthouse reports »
+de chaque exécution de la CI.
 
 ## CI et déploiement
 
