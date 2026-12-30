@@ -134,7 +134,7 @@ Les images vont dans `public/blog/`, au chemin indiqué dans `image`.
   sa propre feuille (`src/components/cv/cv.scss` dans `CvPage.tsx`, par exemple)
 - Les couleurs de texte gardent un contraste d'au moins 4,5:1 avec leur fond, dans les deux thèmes
 - Le favicon (`public/favicon.ico` et `public/icon.svg`) et les icônes de l'application (`public/pwa/`) reprennent le
-  bleu nuit de l'en-tête et le dégradé des accents
+  bleu nuit de l'en-tête, avec le monogramme AF dans le bleu d'origine du site
 
 ## Tests
 
