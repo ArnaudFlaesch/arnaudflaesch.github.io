@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, LOCALES, type Locale } from "~/data/SiteData";
+import { DEFAULT_LOCALE, type Locale, LOCALES } from "~/data/SiteData";
 import en from "~/locales/en";
 import fr from "~/locales/fr";
 

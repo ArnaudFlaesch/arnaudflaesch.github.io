@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "~/data/SiteData";
 import type { BlogPost } from "~/utils/content";
-import { FULL_DATE, formatDate } from "~/utils/date";
+import { formatDate, FULL_DATE } from "~/utils/date";
 import { getLocalePath } from "~/utils/i18n";
 import "./blog.scss";
 

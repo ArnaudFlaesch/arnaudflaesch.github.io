@@ -1,4 +1,4 @@
-import { credlyLink, scrumOrgLink, mediumLink, linkedinLink, stackOverflowLink, githubLink } from "~/data/SiteData";
+import { credlyLink, githubLink, linkedinLink, mediumLink, scrumOrgLink, stackOverflowLink } from "~/data/SiteData";
 
 export interface ProfileSocialLink {
   name: string;

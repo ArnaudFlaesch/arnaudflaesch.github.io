@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type SubmitEvent } from "react";
+import { type SubmitEvent, useState } from "react";
 import type { Locale } from "~/data/SiteData";
 import { t } from "~/utils/i18n";
 import "./contact.scss";

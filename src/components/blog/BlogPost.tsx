@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Bio from "~/components/blog/Bio";
 import ShareButtons from "~/components/blog/ShareButtons";
-import { siteUrl, type Locale } from "~/data/SiteData";
+import { type Locale, siteUrl } from "~/data/SiteData";
 import type { BlogPost as Post } from "~/utils/content";
-import { FULL_DATE, formatDate } from "~/utils/date";
+import { formatDate, FULL_DATE } from "~/utils/date";
 import { getLocalePath, t } from "~/utils/i18n";
 import "./blog.scss";
 
