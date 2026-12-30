@@ -29,7 +29,8 @@ blog et formulaire de contact, en français et en anglais.
 - Articles en Markdown lus avec [gray-matter](https://github.com/jonschlinkert/gray-matter) et
   [marked](https://marked.js.org/), code coloré au build avec [highlight.js](https://highlightjs.org/)
 - [Cypress](https://www.cypress.io/) pour les tests de bout en bout
-- ESLint, Stylelint, Prettier et markdownlint
+- ESLint, Stylelint, Prettier et markdownlint ; les imports nommés sont triés par ordre alphabétique, sans tenir compte
+  de la casse
 
 ## Démarrage
 
@@ -97,11 +98,14 @@ src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème, classes C
 - `screenshot`, dans `src/data/ProjectsData.ts`, indique la capture affichée en haut de la carte de chaque projet
 - Les captures sont dans `public/projects/`, en WebP de 2400 × 1500 px (format 16:10), pour rester nettes sur les
   écrans haute densité et dans la fenêtre d'agrandissement
-- Elles sont prises sur une fenêtre de 1200 × 750 px à l'échelle 2 (1100 × 688 px pour Dash-Web)
 - Un clic sur une capture l'ouvre en grand dans une fenêtre modale (`<dialog>`, dans `ProjectScreenshot.tsx`), fermée
   avec Échap, son bouton de fermeture ou un clic à côté ; le focus revient ensuite sur la capture
-- Elles ont été prises sur les applications lancées en local avec leurs données de test : tableau de bord de Dash-Web,
-  documentation Swagger de Dash-WebServices, dépenses du mois de CashManager et page d'accueil du site
+- Elles ont été prises sur les applications lancées en local avec leurs données de test : tableau de bord de Dash-Web
+  (mini widgets météo de plusieurs villes, météo, Airparif et flux RSS du blog), documentation Swagger de
+  Dash-WebServices, dépenses du mois de CashManager et page d'accueil du site
+- Pour les refaire, capturer une fenêtre de 1200 × 750 px à l'échelle 2 (1100 × 688 px à l'échelle 2,182 pour
+  Dash-Web, qui garde ainsi ses trois colonnes), par exemple avec `cy.screenshot()` dans Electron lancé en mode
+  `--headed` avec `ELECTRON_EXTRA_LAUNCH_ARGS=--force-device-scale-factor=2` (l'échelle est ignorée sans interface)
 
 ## Écrire un article
 
