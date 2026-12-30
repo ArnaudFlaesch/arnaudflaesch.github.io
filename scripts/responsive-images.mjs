@@ -29,7 +29,7 @@ const toUrl = (file) => `/${path.relative(PUBLIC_DIR, file).replaceAll("\\", "/"
 const manifest = {};
 for (const { pattern, widths, keepOriginalSize = false } of GROUPS) {
   const files = fs.globSync(`${PUBLIC_DIR}/${pattern}`).filter((file) => !VERSION_PATTERN.test(file));
-  for (const file of files.toSorted()) {
+  for (const file of files.toSorted((a, b) => a.localeCompare(b))) {
     const { width } = await sharp(file).metadata();
     // No version within 10 % of the original width: the original size is used instead
     const sizes = new Set([
@@ -49,7 +49,7 @@ for (const { pattern, widths, keepOriginalSize = false } of GROUPS) {
       versions.push({ src: toUrl(output), width: size });
     }
     manifest[toUrl(file)] = versions;
-    console.log(toUrl(file), "→", versions.map((version) => `${version.width}w`).join(", "));
+    console.log("%s → %s", toUrl(file), versions.map((version) => `${version.width}w`).join(", "));
   }
 }
 

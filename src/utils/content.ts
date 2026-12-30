@@ -46,8 +46,17 @@ function toHtml(markdown: string): string {
     .replaceAll("<pre>", '<pre tabindex="0">')
     .replaceAll(/<img src="([^"]+)"/g, (_, src: string) => {
       const image = getResponsiveImage(src);
-      const srcSet = image.srcSet ? ` srcset="${image.srcSet}" sizes="${BLOG_IMAGE_SIZES}"` : "";
-      return `<img src="${image.src}"${srcSet} loading="lazy" decoding="async"`;
+      const attributes = {
+        src: image.src,
+        srcset: image.srcSet,
+        sizes: image.srcSet && BLOG_IMAGE_SIZES,
+        loading: "lazy",
+        decoding: "async"
+      };
+      const html = Object.entries(attributes)
+        .filter(([, value]) => value)
+        .map(([name, value]) => name + '="' + value + '"');
+      return ["<img", ...html].join(" ");
     });
 }
 

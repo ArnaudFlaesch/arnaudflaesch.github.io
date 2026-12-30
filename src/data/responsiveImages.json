@@ -183,48 +183,6 @@
       "width": 220
     }
   ],
-  "/certifications/PSK1.png": [
-    {
-      "src": "/certifications/PSK1-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/PSK1-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/PSK1-600w.webp",
-      "width": 600
-    }
-  ],
-  "/certifications/PSPO1.png": [
-    {
-      "src": "/certifications/PSPO1-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/PSPO1-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/PSPO1-600w.webp",
-      "width": 600
-    }
-  ],
-  "/certifications/PSPO2.png": [
-    {
-      "src": "/certifications/PSPO2-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/PSPO2-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/PSPO2-600w.webp",
-      "width": 600
-    }
-  ],
   "/certifications/certified-safe-6-agilist.png": [
     {
       "src": "/certifications/certified-safe-6-agilist-160w.webp",
@@ -376,6 +334,48 @@
     },
     {
       "src": "/certifications/professional-scrum-master-ii-psm-ii-600w.webp",
+      "width": 600
+    }
+  ],
+  "/certifications/PSK1.png": [
+    {
+      "src": "/certifications/PSK1-160w.webp",
+      "width": 160
+    },
+    {
+      "src": "/certifications/PSK1-320w.webp",
+      "width": 320
+    },
+    {
+      "src": "/certifications/PSK1-600w.webp",
+      "width": 600
+    }
+  ],
+  "/certifications/PSPO1.png": [
+    {
+      "src": "/certifications/PSPO1-160w.webp",
+      "width": 160
+    },
+    {
+      "src": "/certifications/PSPO1-320w.webp",
+      "width": 320
+    },
+    {
+      "src": "/certifications/PSPO1-600w.webp",
+      "width": 600
+    }
+  ],
+  "/certifications/PSPO2.png": [
+    {
+      "src": "/certifications/PSPO2-160w.webp",
+      "width": 160
+    },
+    {
+      "src": "/certifications/PSPO2-320w.webp",
+      "width": 320
+    },
+    {
+      "src": "/certifications/PSPO2-600w.webp",
       "width": 600
     }
   ],
