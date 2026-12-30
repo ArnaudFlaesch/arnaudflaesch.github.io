@@ -1,5 +1,6 @@
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import DetailBlock from "~/components/cv/DetailBlock";
+import ResponsiveImg from "~/components/ui/ResponsiveImg";
 import TechPill from "~/components/ui/TechPill";
 import type { Locale } from "~/data/SiteData";
 import { findSkill } from "~/data/SkillsData";
@@ -44,7 +45,7 @@ export default function Experience({ experience, locale, showSkills = false }: R
   const { name, logoPath, website, location, dateDebut, dateFin, skills } = experience;
   const title = (locale === "en" && experience.title_en) || experience.title_fr;
   const descriptions = (locale === "en" && experience.description_en) || experience.description_fr;
-  const logo = logoPath ? <img src={logoPath} alt={name} /> : <h3>{name}</h3>;
+  const logo = logoPath ? <ResponsiveImg src={logoPath} sizes="160px" alt={name} /> : <h3>{name}</h3>;
 
   return (
     <DetailBlock

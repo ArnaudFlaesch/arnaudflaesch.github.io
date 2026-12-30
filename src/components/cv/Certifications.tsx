@@ -1,3 +1,4 @@
+import ResponsiveImg from "~/components/ui/ResponsiveImg";
 import { certificationsData } from "~/data/CertificationData";
 import type { Locale } from "~/data/SiteData";
 import { classNames } from "~/utils/classNames";
@@ -20,7 +21,12 @@ export default function Certifications({ locale }: Readonly<{ locale: Locale }>)
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img className={organization.whiteLogo ? "white-logo" : undefined} src={organization.logoPath} alt="" />
+                <ResponsiveImg
+                  className={organization.whiteLogo ? "white-logo" : undefined}
+                  src={organization.logoPath}
+                  sizes="9rem"
+                  alt=""
+                />
                 <h3 className={organization.wordmark ? "visually-hidden" : undefined}>{organization.name}</h3>
               </a>
               <span className="certification-count">{certifications.length}</span>
@@ -35,7 +41,13 @@ export default function Certifications({ locale }: Readonly<{ locale: Locale }>)
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src={imagePath} alt="" width={landscape ? 384 : 80} height={landscape ? 230 : 80} />
+                    <ResponsiveImg
+                      src={imagePath}
+                      sizes={landscape ? "24rem" : "5rem"}
+                      alt=""
+                      width={landscape ? 384 : 80}
+                      height={landscape ? 230 : 80}
+                    />
                     <span className="certification-name">{t(name, locale)}</span>
                     <time dateTime={toIsoDate(date)}>{formatDate(date, locale)}</time>
                   </a>

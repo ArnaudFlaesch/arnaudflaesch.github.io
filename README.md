@@ -65,6 +65,7 @@ temps). Pour utiliser l'API, définir un jeton GitHub dans `PORTFOLIO_GITHUB_TOK
 | `npm run cy:open`     | Ouvre Cypress                                                  |
 | `npm run cy:run`      | Lance les tests Cypress sans interface (après `npm start`)     |
 | `npm run lighthouse`  | Lance Lighthouse CI sur le build de production (avec Chrome)   |
+| `npm run images`      | Crée les versions WebP des images en plusieurs largeurs        |
 
 ## Structure du projet
 
@@ -72,10 +73,12 @@ temps). Pour utiliser l'API, définir un jeton GitHub dans `PORTFOLIO_GITHUB_TOK
 content/blog/      Articles du blog, un dossier par article
 cypress/           Tests de bout en bout
 public/            Fichiers statiques : CV PDF, images, logos, icônes, captures des projets, service worker
+scripts/           Script des versions WebP des images
 src/app/           Routes, layout, manifeste, flux RSS, sitemap et robots.txt
 src/components/    Composants React, un dossier par page (home, blog, cv, projects, contact, not-found) avec
                    sa feuille SCSS, plus layout/ (en-tête, pied de page, profil, thème) et ui/ (composants partagés)
-src/data/          Contenu des pages : expériences, formation, compétences, certifications, projets…
+src/data/          Contenu des pages : expériences, formation, compétences, certifications, projets…, et liste
+                   des versions WebP des images
 src/locales/       Textes de l'interface en français et en anglais
 src/model/         Types TypeScript
 src/styles/        SCSS globaux : variables, mixins, styles de base et mise en page commune
@@ -126,11 +129,32 @@ tags: ["Tag", "Autre tag"]
 ---
 ```
 
-Les images vont dans `public/blog/`, au chemin indiqué dans `image`.
+Les images vont dans `public/blog/`, au chemin indiqué dans `image`. Après avoir ajouté une image, lancer
+`npm run images` (voir [Images](#images)).
 
 L'illustration et chaque image de l'article s'ouvrent en grand au clic, dans la même fenêtre que les captures des
-projets, à leur taille d'origine au plus (`BlogPostBody.tsx`). Les images de l'article, issues du Markdown, sont
-entourées d'un bouton au chargement de la page ; sans JavaScript, elles restent de simples images.
+projets, à leur taille d'origine au plus (`ZoomableImages.tsx`). L'article est rendu sur le serveur, en partie depuis
+le HTML du Markdown : ses images sont entourées d'un bouton au chargement de la page ; sans JavaScript, elles restent
+de simples images.
+
+## Images
+
+`npm run images` (`scripts/responsive-images.mjs`) crée les versions WebP des images en plusieurs largeurs, selon
+leur taille affichée, et les liste dans `src/data/responsiveImages.json` :
+
+| Images                                    | Largeurs                                 |
+| ----------------------------------------- | ---------------------------------------- |
+| Blog (`public/blog/`)                     | 480, 800 et 1200 px, et taille d'origine |
+| Captures des projets                      | 800 et 1200 px, et taille d'origine      |
+| Photo de profil                           | 128 et 220 px                            |
+| Badges des certifications                 | 160, 320 et 800 px                       |
+| Logos des entreprises, écoles, organismes | 160 et 320 px                            |
+
+Le composant `ResponsiveImg` (et, pour le Markdown des articles, `src/utils/content.ts`) les donne au navigateur
+dans l'attribut `srcset`, avec la largeur affichée dans `sizes` : il charge la plus petite version suffisante pour
+l'écran. La fenêtre agrandie montre la plus grande. Les GIF animés restent tels quels (en WebP, ils étaient plus
+lourds), et une image sans versions WebP est affichée telle quelle. Relancer le script après avoir ajouté ou
+remplacé une image.
 
 ## Styles et thèmes
 

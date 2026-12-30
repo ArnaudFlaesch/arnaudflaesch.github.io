@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Bio from "~/components/blog/Bio";
-import BlogPostBody from "~/components/blog/BlogPostBody";
 import ShareButtons from "~/components/blog/ShareButtons";
+import ZoomableImages from "~/components/blog/ZoomableImages";
+import ResponsiveImg from "~/components/ui/ResponsiveImg";
 import { type Locale, siteUrl } from "~/data/SiteData";
 import type { BlogPost as Post } from "~/utils/content";
 import { formatDate, FULL_DATE } from "~/utils/date";
 import { getLocalePath, t } from "~/utils/i18n";
+import { BLOG_IMAGE_SIZES } from "~/utils/images";
 import "./blog.scss";
 
 interface BlogPostProps {
@@ -26,14 +28,19 @@ export default function BlogPost({ post, previous, next, locale }: Readonly<Blog
           </p>
           {post.description}
         </header>
-        <BlogPostBody
-          illustration={`/blog/${post.image}`}
-          illustrationAlt="Illustration article"
-          illustrationCaption={post.imageSubtitle}
-          html={post.html}
-          enlargeLabel={t("IMAGE.ENLARGE", locale)}
-          closeLabel={t("CLOSE", locale)}
-        />
+        <ZoomableImages enlargeLabel={t("IMAGE.ENLARGE", locale)} closeLabel={t("CLOSE", locale)}>
+          <figure>
+            <ResponsiveImg
+              className="article-illustration"
+              src={`/blog/${post.image}`}
+              sizes={BLOG_IMAGE_SIZES}
+              width={600}
+              alt="Illustration article"
+            />
+            {post.imageSubtitle && <figcaption dangerouslySetInnerHTML={{ __html: post.imageSubtitle }} />}
+          </figure>
+          <section itemProp="articleBody" dangerouslySetInnerHTML={{ __html: post.html }} />
+        </ZoomableImages>
         <hr />
         <footer className="blog-post-footer">
           <Bio locale={locale} />

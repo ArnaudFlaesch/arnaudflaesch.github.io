@@ -148,6 +148,11 @@
     overflow-x: auto;
   }
 
+  // Container of the illustration and of the body, adding no box of its own
+  .zoomable-images {
+    display: contents;
+  }
+
   // Button around each image of the illustration and of the body, opening it larger in a dialog
   .zoomable-image {
     display: block;

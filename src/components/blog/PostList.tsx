@@ -1,9 +1,13 @@
 import Link from "next/link";
+import ResponsiveImg from "~/components/ui/ResponsiveImg";
 import type { Locale } from "~/data/SiteData";
 import type { BlogPost } from "~/utils/content";
 import { formatDate, FULL_DATE } from "~/utils/date";
 import { getLocalePath } from "~/utils/i18n";
 import "./blog.scss";
+
+// Full width below sm, at most 300 px from sm
+const THUMBNAIL_SIZES = "(min-width: 600px) 300px, 100vw";
 
 export default function PostList({ posts, locale }: Readonly<{ posts: BlogPost[]; locale: Locale }>) {
   return (
@@ -17,7 +21,13 @@ export default function PostList({ posts, locale }: Readonly<{ posts: BlogPost[]
                 <time dateTime={post.date}>{formatDate(post.date, locale, FULL_DATE)}</time>
               </header>
               <div className="article-preview">
-                <img src={`/blog/${post.image}`} width={300} className="blog-thumbnail" alt="Illustration article" />
+                <ResponsiveImg
+                  src={`/blog/${post.image}`}
+                  sizes={THUMBNAIL_SIZES}
+                  width={300}
+                  className="blog-thumbnail"
+                  alt="Illustration article"
+                />
                 <p className="description" itemProp="description">
                   {post.description}
                 </p>

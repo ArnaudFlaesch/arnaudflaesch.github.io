@@ -28,9 +28,10 @@ export default function ImageDialog({ ref, src, alt, closeLabel, width, height }
     }
   };
 
+  // Lazy: the image of a closed dialog is not displayed, so it only loads once the dialog opens
   return (
     <dialog ref={ref} className="image-dialog" aria-label={alt} onClick={closeOnBackdropClick}>
-      {src && <img src={src} alt={alt} width={width} height={height} />}
+      {src && <img src={src} alt={alt} width={width} height={height} loading="lazy" />}
       <button type="button" className="image-dialog-close" aria-label={closeLabel} onClick={close}>
         <CloseOutlined aria-hidden />
       </button>

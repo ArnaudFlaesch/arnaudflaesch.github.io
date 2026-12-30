@@ -3,6 +3,7 @@
 import ZoomInOutlined from "@mui/icons-material/ZoomInOutlined";
 import { useRef } from "react";
 import ImageDialog from "~/components/ui/ImageDialog";
+import ResponsiveImg from "~/components/ui/ResponsiveImg";
 
 interface ProjectScreenshotProps {
   src: string;
@@ -14,6 +15,8 @@ interface ProjectScreenshotProps {
 
 const WIDTH = 1200;
 const HEIGHT = 750;
+// Full width below md, about 450 px in the two columns from md
+const SIZES = "(min-width: 900px) 450px, 100vw";
 
 /** Screenshot of a project, opening larger in a modal dialog */
 export default function ProjectScreenshot({ src, alt, enlargeLabel, closeLabel }: Readonly<ProjectScreenshotProps>) {
@@ -28,7 +31,7 @@ export default function ProjectScreenshot({ src, alt, enlargeLabel, closeLabel }
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
       >
-        <img src={src} alt={alt} width={WIDTH} height={HEIGHT} loading="lazy" />
+        <ResponsiveImg src={src} sizes={SIZES} alt={alt} width={WIDTH} height={HEIGHT} loading="lazy" />
         <ZoomInOutlined className="screenshot-zoom-icon" aria-hidden />
       </button>
 
