@@ -10,8 +10,8 @@ export default function BlogPage({ locale }: Readonly<{ locale: Locale }>) {
     <>
       <div id="rss-link-container">
         <span>{t("RSS.FEED.MESSAGE", locale)} :</span>
-        <a href={rssFeedFile}>
-          <RssFeed id="rss-feed-icon" />
+        <a href={rssFeedFile} aria-label={t("RSS.FEED.MESSAGE", locale)}>
+          <RssFeed id="rss-feed-icon" aria-hidden />
         </a>
       </div>
       <PostList posts={getAllPosts()} locale={locale} />

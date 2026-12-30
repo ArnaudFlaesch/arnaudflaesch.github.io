@@ -28,7 +28,10 @@ blog et formulaire de contact, en français et en anglais.
 - [Sass](https://sass-lang.com/) pour les styles, [MUI](https://mui.com/) pour les icônes
 - Articles en Markdown lus avec [gray-matter](https://github.com/jonschlinkert/gray-matter) et
   [marked](https://marked.js.org/), code coloré au build avec [highlight.js](https://highlightjs.org/)
-- [Cypress](https://www.cypress.io/) pour les tests de bout en bout
+- [Cypress](https://www.cypress.io/) pour les tests de bout en bout, avec [cypress-axe](https://github.com/component-driven/cypress-axe)
+  pour l'accessibilité
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) pour les performances (Core Web Vitals),
+  l'accessibilité, les bonnes pratiques et le SEO
 - ESLint, Stylelint, Prettier et markdownlint ; les imports nommés sont triés par ordre alphabétique, sans tenir compte
   de la casse
 
@@ -61,6 +64,7 @@ temps). Pour utiliser l'API, définir un jeton GitHub dans `PORTFOLIO_GITHUB_TOK
 | `npm run code:check`  | Vérifie le formatage (`code:format` pour formater)             |
 | `npm run cy:open`     | Ouvre Cypress                                                  |
 | `npm run cy:run`      | Lance les tests Cypress sans interface (après `npm start`)     |
+| `npm run lighthouse`  | Lance Lighthouse CI sur le build de production (avec Chrome)   |
 
 ## Structure du projet
 
@@ -159,10 +163,19 @@ npm run cy:run
 La CI les lance dans Firefox avec `cypress-test.config.ts`, qui ajoute des captures d'écran en cas d'échec et un
 rapport de tests.
 
+`cypress/e2e/accessibility.spec.ts` analyse chaque page avec [axe](https://github.com/dequelabs/axe-core), dans les
+deux thèmes, selon les critères WCAG 2.2 de niveaux A et AA. Chaque violation est affichée dans le terminal avec les
+éléments concernés.
+
+Lighthouse CI (`npm run lighthouse`, configuré dans `lighthouserc.json`) lance le build de production et mesure trois
+fois les pages principales. Un score d'accessibilité sous 95 ou de SEO sous 90 fait échouer la CI ; les performances,
+les bonnes pratiques et les Core Web Vitals (LCP, CLS, TBT) ne donnent qu'un avertissement. Les rapports sont dans
+`.lighthouseci/reports/`, et en artefact « Lighthouse reports » de chaque exécution de la CI.
+
 ## CI et déploiement
 
 Le [workflow de CI](.github/workflows/ci.yml) analyse, construit et teste chaque pull request et chaque push sur
-`master`, puis envoie le code à SonarQube Cloud.
+`master`, le mesure avec Lighthouse, puis envoie le code à SonarQube Cloud.
 
 Le site est déployé sur GitHub Pages :
 

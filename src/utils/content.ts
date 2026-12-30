@@ -49,7 +49,8 @@ function readPost(file: string): BlogPost {
     image: data.image ?? "",
     imageSubtitle: data.imageSubtitle,
     tags: data.tags ?? [],
-    html: marked.parse(content, { async: false })
+    // Code blocks can scroll horizontally: they take the focus so they can be scrolled with the keyboard
+    html: marked.parse(content, { async: false }).replaceAll("<pre>", '<pre tabindex="0">')
   };
 }
 

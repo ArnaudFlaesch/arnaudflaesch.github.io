@@ -55,12 +55,9 @@ export default function SiteHeader({ locale, pathname }: Readonly<{ locale: Loca
       <div id="header-actions">
         <ThemeToggle locale={locale} />
         <div id="switch-language">
-          {/* Both languages side by side, the current one highlighted: a click switches to the other */}
-          <button
-            type="button"
-            aria-label={t("LANGUAGE.SWITCH", locale)}
-            onClick={() => router.push(getLocalePath(currentPath, otherLocale))}
-          >
+          {/* Both languages side by side, the current one highlighted: a click switches to the other.
+              The action is hidden text after them, so the accessible name contains the visible text (WCAG 2.5.3) */}
+          <button type="button" onClick={() => router.push(getLocalePath(currentPath, otherLocale))}>
             {LOCALES.map((language) => (
               <span
                 key={language}
@@ -70,6 +67,7 @@ export default function SiteHeader({ locale, pathname }: Readonly<{ locale: Loca
                 {language}
               </span>
             ))}
+            <span className="visually-hidden">{t("LANGUAGE.SWITCH", locale)}</span>
           </button>
         </div>
       </div>
