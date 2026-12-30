@@ -3,7 +3,7 @@ title: "GitHub Advanced Security : Des outils automatisés pour sécuriser vos p
 date: "2024-04-04T18:00"
 description: "Présentation d'outils permettant d'améliorer la sécurité d'un projet dès son développement : analyse de secrets, de code et de dépendances."
 image: 2024/2-ghas/ghas-logo.png
-imageSubtitle: 'Logos de GitHub, CodeQL, Dependabot et GitHub Actions. Source images : <a href="https://www.svgrepo.com">https://www.svgrepo.com</a>.'
+imageSubtitle: 'Logos de GitHub, CodeQL, Dependabot et GitHub Actions. Source images : <a href="https://www.svgrepo.com">SVG Repo</a>.'
 tags: ["GitHub", "DevSecOps", "Azure DevOps", "Sécurité logicielle", "DevOps"]
 ---
 
@@ -107,9 +107,9 @@ De plus, l'analyse de détection de secret va également scanner les _issues_, _
 _discussions_ (titre, description et commentaires à chaque fois) pour y chercher des secrets.
 
 Dans le cas où un secret détecté est lié à un des partenaires de GitHub, celui-ci sera notifié immédiatement
-qu'un secret est compromis et pourra le révoquer. La liste des partenaires peut être trouvée
-ici : <https://docs.github.com/fr/code-security/secret-scanning/secret-scanning-patterns#supported-secrets>
-et on y trouve notamment AWS, Azure et Docker.
+qu'un secret est compromis et pourra le révoquer. La
+[liste des partenaires](https://docs.github.com/fr/code-security/secret-scanning/secret-scanning-patterns#supported-secrets)
+inclut notamment notamment AWS, Azure et Docker.
 
 ## Analyse de code
 
@@ -160,7 +160,7 @@ Dans un fichier de pipeline, il est possible de rajouter une tâche dédiée au 
 Après chaque analyse, la liste des dépendances contenant une vulnérabilité sera mise à jour et visible dans l'onglet
 "Advanced Security -> Dependencies" depuis la page du dépôt sélectionné.
 
-Documentation sur l'analyse de dépendances : <https://learn.microsoft.com/fr-fr/azure/devops/repos/security/github-advanced-security-dependency-scanning?view=azure-devops>
+[Documentation sur l'analyse de dépendances](https://learn.microsoft.com/fr-fr/azure/devops/repos/security/github-advanced-security-dependency-scanning?view=azure-devops)
 
 ### Analyse de secrets
 
@@ -170,9 +170,9 @@ afficher les secrets détectés dans l'onglet "Secrets" via Repos > Advanced Sec
 La "Push protection" est également activée par défaut en même temps qu'Advanced Security.
 
 ![L'écran de détection des secrets sur Azure DevOps.](/blog/2024/2-ghas/azure-secret-scanning.png)
-_Source image : <https://learn.microsoft.com/fr-fr/azure/devops/repos/security/media/secret-scanning-alerts.png?view=azure-devops>._
+_Source image : [documentation Azure DevOps](https://learn.microsoft.com/fr-fr/azure/devops/repos/security/media/secret-scanning-alerts.png?view=azure-devops)._
 
-Documentation sur l'analyse de secrets : <https://learn.microsoft.com/fr-fr/azure/devops/repos/security/github-advanced-security-secret-scanning?view=azure-devops>
+[Documentation sur l'analyse de secrets](https://learn.microsoft.com/fr-fr/azure/devops/repos/security/github-advanced-security-secret-scanning?view=azure-devops)
 
 ### Analyse de code
 
@@ -202,9 +202,9 @@ Exemple de configuration yaml :
   displayName: "Advanced Security Code Scanning"
 ```
 
-Documentation sur l'analyse de code : <https://learn.microsoft.com/fr-fr/azure/devops/repos/security/github-advanced-security-code-scanning?view=azure-devops>
+[Documentation sur l'analyse de code](https://learn.microsoft.com/fr-fr/azure/devops/repos/security/github-advanced-security-code-scanning?view=azure-devops)
 
-Documentation pour CodeQL: <https://learn.microsoft.com/fr-fr/azure/devops/pipelines/tasks/reference/advanced-security-codeql-analyze-v1?view=azure-pipelines>
+[Documentation de la tâche CodeQL](https://learn.microsoft.com/fr-fr/azure/devops/pipelines/tasks/reference/advanced-security-codeql-analyze-v1?view=azure-pipelines)
 
 ## Conclusion
 
@@ -220,5 +220,5 @@ est que l'équipe de développement soit formée et sensibilisée au sujet de la
 
 ### Liens utiles
 
-- Présentation de GitHub Advanced Security : <https://docs.github.com/fr/get-started/learning-about-github/about-github-advanced-security>
-- Configurer GitHub Advanced Security avec Azure DevOps: <https://learn.microsoft.com/fr-fr/azure/devops/repos/security/configure-github-advanced-security-features?view=azure-devops&tabs=yaml>
+- [Présentation de GitHub Advanced Security](https://docs.github.com/fr/get-started/learning-about-github/about-github-advanced-security)
+- [Configurer GitHub Advanced Security avec Azure DevOps](https://learn.microsoft.com/fr-fr/azure/devops/repos/security/configure-github-advanced-security-features?view=azure-devops&tabs=yaml)

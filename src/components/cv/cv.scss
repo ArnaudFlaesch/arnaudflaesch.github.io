@@ -4,14 +4,18 @@
 /* CV page: experiences, certifications, skills and hobbies */
 
 #cv-page {
-  @include flex-column($spacing-lg);
+  @include flex-column($spacing-xl);
+
+  h2 {
+    @include section-title;
+  }
 
   #jobs-header {
     @include flex-wrap;
 
     justify-content: space-between;
     align-items: baseline;
-    column-gap: $spacing-md;
+    column-gap: $spacing-sm;
   }
 }
 
@@ -20,14 +24,22 @@
 #certifications-list,
 #skills-list,
 #hobbies-list {
-  @include flex-column($spacing-sm);
+  @include flex-column($spacing-md);
 }
 
-// Icon of the hobby before its title
-.hobby-title {
-  @include flex-row($spacing-sm);
+// Hobby and skill category: icon above the title, so the icons line up and the title column keeps the same width
+// in every block
+.hobby-title,
+.skill-category-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: 1.15rem;
+  text-align: center;
 
-  .hobby-icon {
+  .hobby-icon,
+  .skill-category-icon {
     @include tinted-icon;
   }
 }
@@ -45,45 +57,41 @@
   }
 }
 
-// Filled with the link color, for the main actions of the page: drawn over an outlined button
-@mixin filled-button {
-  @include themed {
-    border-color: theme-color(link);
-    color: theme-color(button-text);
-    background-color: theme-color(link);
-
-    &:hover {
-      border-color: theme-color(link-hover);
-      color: theme-color(button-text);
-      background-color: theme-color(link-hover);
-    }
-  }
-}
-
-// Download link as a filled button, with a download icon
+// Download link as a gradient button, with a download icon
 #cv-download-button {
   @extend %button-with-icon;
-  @include outlined-button;
-  @include filled-button;
+  @include gradient-button;
 
-  padding: 0.35rem 1rem 0.35rem 0.75rem;
-  font-weight: 600;
+  padding: 0.4rem 1rem 0.4rem 0.75rem;
+  font-size: 0.85rem;
   text-decoration: none;
 }
 
-// Button showing more (filled, chevron down) or fewer (outlined, chevron up) experiences
+// Button showing more (filled, chevron down) or fewer (outlined in the accent color, chevron up) experiences
 .cv-button {
   @extend %button-with-icon;
-  @include outlined-button(link);
 
   margin: $spacing-xs auto 0;
   padding: 0.45rem 1.25rem 0.45rem 0.9rem;
+  border: 1px solid;
+  border-radius: $radius-lg;
+  font-size: 0.85rem;
   font-weight: 600;
   background-color: transparent;
   cursor: pointer;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    border-color: theme-color(accent);
+    color: theme-color(link);
+
+    &:hover {
+      background-color: theme-color(accent-soft);
+    }
+  }
 
   &:not(.expanded) {
-    @include filled-button;
+    @include gradient-button;
   }
 }
 
@@ -180,6 +188,14 @@
       max-width: min(100%, 160px);
       max-height: 80px;
     }
+
+    // Name written out when there is no logo: smaller than the job title next to it
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+      text-align: center;
+    }
   }
 }
 
@@ -214,7 +230,7 @@
       &::before {
         @include ui-font;
 
-        content: "▹";
+        content: "▸";
         position: absolute;
         left: 0;
         font-weight: bold;
@@ -285,12 +301,15 @@
       color: theme-color(text);
     }
 
-    h4 {
+    // h3 under the section title, looking like the text of the card
+    h3 {
       margin: 0;
       font-size: 1rem;
+      font-weight: 700;
+      color: inherit;
     }
 
-    &:hover h4 {
+    &:hover h3 {
       text-decoration: underline;
     }
 

@@ -28,6 +28,13 @@ export default defineConfig({
   e2e: {
     setupNodeEvents(on) {
       on("before:browser:launch", setHeadlessWindowSize);
+      // Prints the accessibility violations found by cypress-axe
+      on("task", {
+        table(rows: object[]) {
+          console.table(rows);
+          return null;
+        }
+      });
     },
     baseUrl: "http://localhost:3000/",
     specPattern: "cypress/e2e/**/*.spec.ts"

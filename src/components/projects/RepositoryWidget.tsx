@@ -1,3 +1,4 @@
+import ProjectScreenshot from "~/components/projects/ProjectScreenshot";
 import ImageTooltip from "~/components/ui/ImageTooltip";
 import TechPill from "~/components/ui/TechPill";
 import type { IProjectData } from "~/data/ProjectsData";
@@ -24,13 +25,13 @@ export default function RepositoryWidget({ project, repository, locale }: Readon
   return (
     <div className="repository-widget-container">
       <div className="repository-widget-title">
-        <h3>
+        <h2>
           <a href={url} target="_blank" rel="noopener noreferrer">
             <span className="repository-owner">{owner}/</span>
             <wbr />
             {name}
           </a>
-        </h3>
+        </h2>
         <a href={url} target="_blank" rel="noopener noreferrer">
           <ImageTooltip
             title={t("GITHUB.LINK", locale)}
@@ -41,6 +42,13 @@ export default function RepositoryWidget({ project, repository, locale }: Readon
           />
         </a>
       </div>
+
+      <ProjectScreenshot
+        src={project.screenshot}
+        alt={`${t("PROJECT.SCREENSHOT", locale)} ${name}`}
+        enlargeLabel={`${t("PROJECT.SCREENSHOT.ENLARGE", locale)} ${name}`}
+        closeLabel={t("CLOSE", locale)}
+      />
 
       <p className="repository-description">{t(project.description, locale)}</p>
 

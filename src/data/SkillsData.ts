@@ -1,3 +1,11 @@
+import AccountTreeOutlined from "@mui/icons-material/AccountTreeOutlined";
+import AutoAwesomeOutlined from "@mui/icons-material/AutoAwesomeOutlined";
+import CloudOutlined from "@mui/icons-material/CloudOutlined";
+import DnsOutlined from "@mui/icons-material/DnsOutlined";
+import ScienceOutlined from "@mui/icons-material/ScienceOutlined";
+import VerifiedUserOutlined from "@mui/icons-material/VerifiedUserOutlined";
+import WebOutlined from "@mui/icons-material/WebOutlined";
+import type { SvgIconComponent } from "@mui/icons-material";
 import type { ISkill } from "~/model/ISkill";
 
 const frontendSkills: ISkill[] = [
@@ -69,16 +77,18 @@ type SkillCategory = {
   skills: ISkill[];
   /** Folder of the icons under /icons, the lowercased label by default */
   iconFolder?: string;
+  /** Icon shown before the title in the skills section */
+  icon?: SvgIconComponent;
 };
 
 export const skills: SkillCategory[] = [
-  { label: "Frontend", skills: frontendSkills },
-  { label: "Backend", skills: backendSkills },
-  { label: "Tests", skills: testSkills },
-  { label: "VERSIONING.CI", skills: versioningSkills, iconFolder: "tools" },
-  { label: "CLOUD.CONTAINERS", skills: cloudSkills, iconFolder: "tools" },
-  { label: "QUALITY.SECURITY", skills: qualitySkills, iconFolder: "tools" },
-  { label: "AI", skills: aiSkills }
+  { label: "Frontend", skills: frontendSkills, icon: WebOutlined },
+  { label: "Backend", skills: backendSkills, icon: DnsOutlined },
+  { label: "Tests", skills: testSkills, icon: ScienceOutlined },
+  { label: "VERSIONING.CI", skills: versioningSkills, iconFolder: "tools", icon: AccountTreeOutlined },
+  { label: "CLOUD.CONTAINERS", skills: cloudSkills, iconFolder: "tools", icon: CloudOutlined },
+  { label: "QUALITY.SECURITY", skills: qualitySkills, iconFolder: "tools", icon: VerifiedUserOutlined },
+  { label: "AI", skills: aiSkills, icon: AutoAwesomeOutlined }
 ];
 
 /** Folder holding the icons of a skill category */

@@ -4,10 +4,16 @@
       <stop offset="0" stop-color="#0e1724"/>
       <stop offset="1" stop-color="#1a2a40"/>
     </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.15" r="0.75">
+      <stop offset="0" stop-color="#7fb6f0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7fb6f0" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#background)"/>
-  <g fill="none" stroke="#7fb6f0" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#e6ecf4" stroke-opacity="0.08" stroke-width="6"/>
+  <g transform="translate(256 256) scale(1) translate(-274 -256)" fill="none" stroke="#7fb6f0" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
     <path d="M120 380 190 132 260 380M146 290h88"/>
-    <path d="M310 380V132h100M310 252h82"/>
+    <path d="M336 380V132h92M336 252h76"/>
   </g>
 </svg>

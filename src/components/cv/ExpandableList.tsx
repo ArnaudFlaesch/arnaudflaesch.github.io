@@ -2,7 +2,7 @@
 
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
-import { useState, type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { classNames } from "~/utils/classNames";
 
 interface ExpandableListProps {

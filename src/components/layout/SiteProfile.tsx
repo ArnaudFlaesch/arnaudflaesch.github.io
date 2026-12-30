@@ -1,16 +1,26 @@
 import Link from "next/link";
 import ImageTooltip from "~/components/ui/ImageTooltip";
+import ResponsiveImg from "~/components/ui/ResponsiveImg";
 import PlaceOutlined from "@mui/icons-material/PlaceOutlined";
 import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
 import { profileSocialLinks } from "~/data/ProfileSocialsData";
 import { city, company, fullName, jobName, type Locale } from "~/data/SiteData";
 import { getLocalePath, t } from "~/utils/i18n";
 
-export default function SiteProfile({ locale }: Readonly<{ locale: Locale }>) {
+// The avatar is the largest image at the top of the pages, loaded first; on blog posts, the illustration is
+export default function SiteProfile({ locale, isBlogPost }: Readonly<{ locale: Locale; isBlogPost: boolean }>) {
   return (
     <div id="profile-bio">
       <Link id="avatar-link" href={getLocalePath("/", locale)}>
-        <img id="bio-avatar" src="/profile-picture.jpg" alt={fullName} width={105} height={100} />
+        <ResponsiveImg
+          id="bio-avatar"
+          src="/profile-picture.jpg"
+          sizes="(min-width: 900px) 105px, 4rem"
+          alt={fullName}
+          width={105}
+          height={100}
+          fetchPriority={isBlogPost ? undefined : "high"}
+        />
       </Link>
       <div id="profile">
         <div id="profile-info">

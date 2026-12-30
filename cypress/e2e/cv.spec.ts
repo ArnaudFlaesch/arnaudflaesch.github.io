@@ -39,8 +39,9 @@ describe("CV page tests", () => {
       "Bénévolat",
       "Voyages"
     ];
-    cy.get("h3").should("have.length", blockTitles.length);
-    cy.get("h3").each((blockTitle, index) => {
+    // Section blocks, without the organizations of the certifications
+    cy.get("h3:not(.certification-organization h3)").should("have.length", blockTitles.length);
+    cy.get("h3:not(.certification-organization h3)").each((blockTitle, index) => {
       expect(blockTitle.text()).to.eq(blockTitles[index]);
     });
 

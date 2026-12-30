@@ -1,0 +1,57 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+/* Image shown larger in a modal dialog: project screenshots and blog post images */
+
+.image-dialog {
+  @include card;
+
+  width: fit-content;
+  max-width: min(100% - #{$spacing-lg}, 75rem);
+  max-height: calc(100vh - #{$spacing-lg});
+  padding: 0;
+  overflow: hidden;
+
+  &[open] {
+    @include fade-in-up;
+  }
+
+  &::backdrop {
+    background-color: $image-backdrop;
+    backdrop-filter: blur(4px);
+  }
+
+  // Natural size at most, within the dialog
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100vh - #{$spacing-lg} - 2px);
+    object-fit: contain;
+  }
+
+  .image-dialog-close {
+    @include flex-row;
+
+    position: absolute;
+    top: $spacing-sm;
+    right: $spacing-sm;
+    padding: 0.35rem;
+    border: none;
+    border-radius: 50%;
+    color: $color-white;
+    background-color: $image-overlay;
+    cursor: pointer;
+    transition: background-color $transition-duration ease;
+
+    &:hover {
+      background-color: $image-overlay-hover;
+    }
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+}

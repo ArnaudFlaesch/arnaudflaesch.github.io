@@ -8,7 +8,7 @@ import EmailOutlined from "@mui/icons-material/EmailOutlined";
 import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
 import ThemeToggle from "~/components/layout/ThemeToggle";
-import { DEFAULT_LOCALE, fullName, LOCALES, type Locale } from "~/data/SiteData";
+import { DEFAULT_LOCALE, fullName, type Locale, LOCALES } from "~/data/SiteData";
 import { classNames } from "~/utils/classNames";
 import { getLocalePath, parsePath, t } from "~/utils/i18n";
 
@@ -55,12 +55,9 @@ export default function SiteHeader({ locale, pathname }: Readonly<{ locale: Loca
       <div id="header-actions">
         <ThemeToggle locale={locale} />
         <div id="switch-language">
-          {/* Both languages side by side, the current one highlighted: a click switches to the other */}
-          <button
-            type="button"
-            aria-label={t("LANGUAGE.SWITCH", locale)}
-            onClick={() => router.push(getLocalePath(currentPath, otherLocale))}
-          >
+          {/* Both languages side by side, the current one highlighted: a click switches to the other.
+              The action is hidden text after them, so the accessible name contains the visible text (WCAG 2.5.3) */}
+          <button type="button" onClick={() => router.push(getLocalePath(currentPath, otherLocale))}>
             {LOCALES.map((language) => (
               <span
                 key={language}
@@ -70,6 +67,7 @@ export default function SiteHeader({ locale, pathname }: Readonly<{ locale: Loca
                 {language}
               </span>
             ))}
+            <span className="visually-hidden">{t("LANGUAGE.SWITCH", locale)}</span>
           </button>
         </div>
       </div>

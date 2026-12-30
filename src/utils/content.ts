@@ -10,6 +10,7 @@ import javascript from "highlight.js/lib/languages/javascript";
 import json from "highlight.js/lib/languages/json";
 import typescript from "highlight.js/lib/languages/typescript";
 import yaml from "highlight.js/lib/languages/yaml";
+import { BLOG_IMAGE_SIZES, getResponsiveImage } from "~/utils/images";
 
 // Only the languages used by the articles ("yml" is an alias of yaml)
 for (const [name, language] of Object.entries({ bash, javascript, json, typescript, yaml })) {
@@ -37,6 +38,30 @@ export interface BlogPost {
   html: string;
 }
 
+// Code blocks can scroll horizontally: they take the focus so they can be scrolled with the keyboard. Images get their
+// WebP versions and their size, and load when they come near the screen.
+function toHtml(markdown: string): string {
+  return marked
+    .parse(markdown, { async: false })
+    .replaceAll("<pre>", '<pre tabindex="0">')
+    .replaceAll(/<img src="([^"]+)"/g, (_, src: string) => {
+      const image = getResponsiveImage(src);
+      const attributes = {
+        src: image.src,
+        srcset: image.srcSet,
+        sizes: image.srcSet && BLOG_IMAGE_SIZES,
+        width: image.width,
+        height: image.height,
+        loading: "lazy",
+        decoding: "async"
+      };
+      const html = Object.entries(attributes)
+        .filter(([, value]) => value)
+        .map(([name, value]) => name + '="' + value + '"');
+      return ["<img", ...html].join(" ");
+    });
+}
+
 function readPost(file: string): BlogPost {
   const slug = path.basename(path.dirname(file));
   const { data, content } = matter.read(file);
@@ -49,7 +74,7 @@ function readPost(file: string): BlogPost {
     image: data.image ?? "",
     imageSubtitle: data.imageSubtitle,
     tags: data.tags ?? [],
-    html: marked.parse(content, { async: false })
+    html: toHtml(content)
   };
 }
 

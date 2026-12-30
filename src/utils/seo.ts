@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { defaultImageUrl, fullName, jobName, siteName, siteUrl, type Locale } from "~/data/SiteData";
+import { defaultImageUrl, fullName, jobName, type Locale, siteName, siteUrl } from "~/data/SiteData";
 import { t } from "~/utils/i18n";
 
 export interface SeoOptions {

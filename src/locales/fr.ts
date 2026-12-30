@@ -47,6 +47,10 @@ const fr = {
   "PORTFOLIO.PROJECT.DESCRIPTION": "Site web personnel.",
   "LANGUAGES.USED": "Langages et outils utilisés",
   "GITHUB.LINK": "Lien GitHub",
+  "IMAGE.ENLARGE": "Agrandir l'image :",
+  "PROJECT.SCREENSHOT": "Capture d'écran de",
+  "PROJECT.SCREENSHOT.ENLARGE": "Agrandir la capture d'écran de",
+  CLOSE: "Fermer",
 
   // CV page
   "CV.PAGE.TITLE": "Curriculum Vitae",

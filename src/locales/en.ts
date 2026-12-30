@@ -48,6 +48,10 @@ const en: Translations = {
   "PORTFOLIO.PROJECT.DESCRIPTION": "Personal website.",
   "LANGUAGES.USED": "Languages and tools used",
   "GITHUB.LINK": "GitHub link",
+  "IMAGE.ENLARGE": "Enlarge the image:",
+  "PROJECT.SCREENSHOT": "Screenshot of",
+  "PROJECT.SCREENSHOT.ENLARGE": "Enlarge the screenshot of",
+  CLOSE: "Close",
 
   // CV page
   "CV.PAGE.TITLE": "Resume",
