@@ -38,7 +38,9 @@
   }
 }
 
-// Skill category: icon above the title, so the title column keeps the same width in every block
+// Hobby and skill category: icon above the title, so the icons line up and the title column keeps the same width
+// in every block
+.hobby-title,
 .skill-category-title {
   flex-direction: column;
   gap: $spacing-xs;
