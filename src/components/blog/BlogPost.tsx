@@ -35,6 +35,7 @@ export default function BlogPost({ post, previous, next, locale }: Readonly<Blog
               src={`/blog/${post.image}`}
               sizes={BLOG_IMAGE_SIZES}
               width={600}
+              fetchPriority="high"
               alt="Illustration article"
             />
             {post.imageSubtitle && <figcaption dangerouslySetInnerHTML={{ __html: post.imageSubtitle }} />}

@@ -21,7 +21,7 @@ export default function SiteLayout({ children }: Readonly<{ children: ReactNode 
       </header>
       <div id="site-body" className={isBlogPost ? "blog-view" : undefined}>
         <div id="profile-container">
-          <SiteProfile locale={locale} />
+          <SiteProfile locale={locale} isBlogPost={isBlogPost} />
         </div>
         <div id="site-page">
           {/* Keyed by path so the fade-in of the content plays again on each page */}
