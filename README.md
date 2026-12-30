@@ -95,7 +95,9 @@ src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème, classes C
 ## Captures des projets
 
 - `screenshot`, dans `src/data/ProjectsData.ts`, indique la capture affichée en haut de la carte de chaque projet
-- Les captures sont dans `public/projects/`, en WebP de 1200 × 750 px (format 16:10, cadré en haut à gauche)
+- Les captures sont dans `public/projects/`, en WebP de 2400 × 1500 px (format 16:10), pour rester nettes sur les
+  écrans haute densité et dans la fenêtre d'agrandissement
+- Elles sont prises sur une fenêtre de 1200 × 750 px à l'échelle 2 (1100 × 688 px pour Dash-Web)
 - Un clic sur une capture l'ouvre en grand dans une fenêtre modale (`<dialog>`, dans `ProjectScreenshot.tsx`), fermée
   avec Échap, son bouton de fermeture ou un clic à côté ; le focus revient ensuite sur la capture
 - Elles ont été prises sur les applications lancées en local avec leurs données de test : tableau de bord de Dash-Web,
