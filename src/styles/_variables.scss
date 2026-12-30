@@ -2,7 +2,6 @@
    Every theme must define the same keys. */
 
 $color-white: #fff;
-$color-black: #000;
 $color-rss: #c45500; // darkest RSS orange keeping a 4.5:1 contrast with white
 $default-theme: light;
 $themes: (
@@ -143,7 +142,7 @@ $header-accent-end: #a58bfa;
 
 /* Fonts */
 
-// Sans-serif for text and headings, monospace for code and small technical labels (dates, pills, terminal).
+// Sans-serif for text and headings (inherited from html), monospace for code and small technical labels (dates, pills, terminal).
 // System fonts only: nothing to download.
 $font-mono:
   "JetBrains Mono", "Cascadia Code", "Fira Code", "SF Mono", sfmono-regular, consolas, "Roboto Mono", "Liberation Mono",
@@ -158,7 +157,6 @@ $font-body:
   "Liberation Sans",
   arial,
   sans-serif;
-$font-heading: $font-body;
 
 /* Spacing and sizes */
 
@@ -174,7 +172,6 @@ $radius-xl: 0.75rem;
 $radius-pill: 999px;
 $transition-duration: 0.2s;
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-$header-icon-size: 1.75rem;
 $theme-toggle-padding: 3px;
 $theme-toggle-thumb-size: 1.625rem;
 $logo-backing-padding: 3px;

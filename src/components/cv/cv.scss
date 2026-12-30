@@ -67,17 +67,28 @@
   text-decoration: none;
 }
 
-// Button showing more (filled, chevron down) or fewer (outlined, chevron up) experiences
+// Button showing more (filled, chevron down) or fewer (outlined in the accent color, chevron up) experiences
 .cv-button {
   @extend %button-with-icon;
-  @include outlined-button(link);
 
   margin: $spacing-xs auto 0;
   padding: 0.45rem 1.25rem 0.45rem 0.9rem;
+  border: 1px solid;
   border-radius: $radius-lg;
+  font-size: 0.85rem;
   font-weight: 600;
   background-color: transparent;
   cursor: pointer;
+  transition: background-color $transition-duration ease;
+
+  @include themed {
+    border-color: theme-color(accent);
+    color: theme-color(link);
+
+    &:hover {
+      background-color: theme-color(accent-soft);
+    }
+  }
 
   &:not(.expanded) {
     @include gradient-button;
@@ -293,13 +304,9 @@
     // h3 under the section title, looking like the text of the card
     h3 {
       margin: 0;
-      font-family: inherit;
       font-size: 1rem;
       font-weight: 700;
-
-      @include themed {
-        color: theme-color(text);
-      }
+      color: inherit;
     }
 
     &:hover h3 {

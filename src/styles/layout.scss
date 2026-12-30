@@ -336,11 +336,11 @@
 
 #page-description {
   max-width: 60ch;
-  margin: $spacing-md 0 $spacing-xl;
+  margin: $spacing-sm 0 $spacing-lg;
   font-size: 1.05rem;
 
-  @include below(md) {
-    margin: $spacing-sm 0 $spacing-lg;
+  @include from(md) {
+    margin: $spacing-md 0 $spacing-xl;
   }
 
   @include themed {

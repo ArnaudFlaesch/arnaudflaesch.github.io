@@ -274,11 +274,15 @@
 
 // stylelint-disable selector-class-pattern -- class names set by highlight.js (hljs-built_in)
 .hljs {
+  .hljs-comment,
+  .hljs-quote {
+    font-style: italic;
+  }
+
   @include themed {
     .hljs-comment,
     .hljs-quote {
       color: theme-color(syntax-comment);
-      font-style: italic;
     }
 
     .hljs-keyword,

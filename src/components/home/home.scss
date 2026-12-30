@@ -8,12 +8,10 @@
 
   margin-top: $spacing-xl;
 
+  // Color of the heading, not of the links
   a {
+    color: inherit;
     text-decoration: none;
-
-    @include themed {
-      color: theme-color(heading-link);
-    }
   }
 }
 
@@ -85,8 +83,16 @@
     font-weight: bold;
   }
 
-  .terminal-last-line {
-    @include blinking-cursor($terminal-text);
+  // Cursor blinking after the last command (keyframes in base.scss)
+  .terminal-last-line::after {
+    margin-left: 0.1em;
+    font-weight: normal;
+    animation: cursor-blink 1.1s steps(1) infinite;
+    content: "_";
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 
   // ls output: name, then its description as a comment (on its own line on mobile)

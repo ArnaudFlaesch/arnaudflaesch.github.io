@@ -165,23 +165,6 @@ $-current-theme: $default-theme;
   }
 }
 
-// Link or button drawn as an outline in the accent color, tinted on hover
-@mixin outlined-button($text-color: accent) {
-  border: 1px solid;
-  border-radius: $radius;
-  font-size: 0.85rem;
-  transition: background-color $transition-duration ease;
-
-  @include themed {
-    border-color: theme-color(accent);
-    color: theme-color($text-color);
-
-    &:hover {
-      background-color: theme-color(accent-soft);
-    }
-  }
-}
-
 // Sunken track of the header switches (language and theme)
 @mixin switch-track {
   padding: $theme-toggle-padding;
@@ -265,9 +248,7 @@ $-current-theme: $default-theme;
 
 // Thin accent gradient strip along the top edge of a card, drawn over its background
 @mixin accent-top-strip {
-  @include themed {
-    background-image: linear-gradient(90deg, theme-color(accent), theme-color(accent-2));
-  }
+  @include accent-gradient;
 
   background-repeat: no-repeat;
   background-size: 100% 3px;
@@ -347,27 +328,5 @@ $-current-theme: $default-theme;
     border-color: theme-color(block-border);
     color: theme-color(text-muted);
     background-color: theme-color(window-bar);
-  }
-}
-
-// Terminal cursor blinking after the content (keyframes in base.scss), in the accent color unless one is given
-@mixin blinking-cursor($color: null) {
-  &::after {
-    margin-left: 0.1em;
-    font-weight: normal;
-    animation: cursor-blink 1.1s steps(1) infinite;
-    content: "_";
-
-    @if $color {
-      color: $color;
-    } @else {
-      @include themed {
-        color: theme-color(accent);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
   }
 }
