@@ -27,25 +27,21 @@
   @include flex-column($spacing-md);
 }
 
-// Icon of the hobby or skill category before its title
+// Hobby and skill category: icon above the title, so the icons line up and the title column keeps the same width
+// in every block
 .hobby-title,
 .skill-category-title {
-  @include flex-row($spacing-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: 1.15rem;
+  text-align: center;
 
   .hobby-icon,
   .skill-category-icon {
     @include tinted-icon;
   }
-}
-
-// Hobby and skill category: icon above the title, so the icons line up and the title column keeps the same width
-// in every block
-.hobby-title,
-.skill-category-title {
-  flex-direction: column;
-  gap: $spacing-xs;
-  font-size: 1.15rem;
-  text-align: center;
 }
 
 // Icon before the label of the CV buttons
