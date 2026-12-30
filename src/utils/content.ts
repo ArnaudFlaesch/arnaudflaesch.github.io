@@ -39,7 +39,7 @@ export interface BlogPost {
 }
 
 // Code blocks can scroll horizontally: they take the focus so they can be scrolled with the keyboard. Images get their
-// WebP versions, and load when they come near the screen.
+// WebP versions and their size, and load when they come near the screen.
 function toHtml(markdown: string): string {
   return marked
     .parse(markdown, { async: false })
@@ -50,6 +50,8 @@ function toHtml(markdown: string): string {
         src: image.src,
         srcset: image.srcSet,
         sizes: image.srcSet && BLOG_IMAGE_SIZES,
+        width: image.width,
+        height: image.height,
         loading: "lazy",
         decoding: "async"
       };

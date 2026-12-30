@@ -1,5 +1,6 @@
 // Makes the WebP versions of the site images, at several widths, for the srcset attribute of the <img> tags, and the
-// manifest that lists them (src/data/responsiveImages.json). Run again with "npm run images" after adding an image.
+// manifest that lists them with the size of every image of the public folder, for the width and height attributes
+// (src/data/responsiveImages.json). Run again with "npm run images" after adding an image.
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -24,33 +25,50 @@ const GROUPS = [
   { pattern: "{company-logos,school-logos,certifications/organizations}/*.{png,jpg,jpeg}", widths: [160, 320] }
 ];
 
-const toUrl = (file) => `/${path.relative(PUBLIC_DIR, file).replaceAll("\\", "/")}`;
+const toUrl = (file) => `/${file.replaceAll("\\", "/")}`;
+
+// Versions of an image at the widths of its group, the largest being at most its own width
+async function makeVersions(file, width, { widths, keepOriginalSize = false }) {
+  // No version within 10 % of the original width: the original size is used instead
+  const sizes = new Set([
+    ...widths.filter((w) => w < width * 0.9),
+    ...(keepOriginalSize || widths.some((w) => w >= width * 0.9) ? [width] : [])
+  ]);
+  const base = file.slice(0, -path.extname(file).length);
+  const versions = [];
+  for (const size of sizes) {
+    // A WebP image at its own size is used as it is
+    if (size === width && file.endsWith(".webp")) {
+      versions.push({ src: toUrl(file), width });
+      continue;
+    }
+    const output = `${base}-${size}w.webp`;
+    await sharp(path.join(PUBLIC_DIR, file))
+      .resize({ width: size })
+      .webp({ quality: 82, effort: 6 })
+      .toFile(path.join(PUBLIC_DIR, output));
+    versions.push({ src: toUrl(output), width: size });
+  }
+  return versions;
+}
 
 const manifest = {};
-for (const { pattern, widths, keepOriginalSize = false } of GROUPS) {
-  const files = fs.globSync(`${PUBLIC_DIR}/${pattern}`).filter((file) => !VERSION_PATTERN.test(file));
-  for (const file of files.toSorted((a, b) => a.localeCompare(b))) {
-    const { width } = await sharp(file).metadata();
-    // No version within 10 % of the original width: the original size is used instead
-    const sizes = new Set([
-      ...widths.filter((w) => w < width * 0.9),
-      ...(keepOriginalSize || widths.some((w) => w >= width * 0.9) ? [width] : [])
-    ]);
-    const base = file.slice(0, -path.extname(file).length);
-    const versions = [];
-    for (const size of sizes) {
-      // A WebP image at its own size is used as it is
-      if (size === width && file.endsWith(".webp")) {
-        versions.push({ src: toUrl(file), width });
-        continue;
-      }
-      const output = `${base}-${size}w.webp`;
-      await sharp(file).resize({ width: size }).webp({ quality: 82, effort: 6 }).toFile(output);
-      versions.push({ src: toUrl(output), width: size });
-    }
-    manifest[toUrl(file)] = versions;
-    console.log("%s → %s", toUrl(file), versions.map((version) => `${version.width}w`).join(", "));
-  }
+const files = fs
+  .globSync("**/*.{png,jpg,jpeg,gif,svg,webp}", { cwd: PUBLIC_DIR })
+  .filter((file) => !VERSION_PATTERN.test(file))
+  .toSorted((a, b) => a.localeCompare(b));
+for (const file of files) {
+  const { width, height } = (await sharp(path.join(PUBLIC_DIR, file)).metadata()).autoOrient;
+  const group = GROUPS.find(({ pattern }) => path.posix.matchesGlob(toUrl(file).slice(1), pattern));
+  const versions = group ? await makeVersions(file, width, group) : undefined;
+  manifest[toUrl(file)] = { width, height, ...(versions && { versions }) };
+  console.log(
+    "%s %dx%d → %s",
+    toUrl(file),
+    width,
+    height,
+    versions?.map((version) => `${version.width}w`).join(", ") ?? "-"
+  );
 }
 
 fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);

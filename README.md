@@ -154,8 +154,12 @@ leur taille affichée, et les liste dans `src/data/responsiveImages.json` :
 Le composant `ResponsiveImg` (et, pour le Markdown des articles, `src/utils/content.ts`) les donne au navigateur
 dans l'attribut `srcset`, avec la largeur affichée dans `sizes` : il charge la plus petite version suffisante pour
 l'écran. La fenêtre agrandie montre la plus grande. Les GIF animés restent tels quels (en WebP, ils étaient plus
-lourds), et une image sans versions WebP est affichée telle quelle. Relancer le script après avoir ajouté ou
-remplacé une image.
+lourds), et une image sans versions WebP est affichée telle quelle.
+
+Le manifeste donne aussi la taille de chaque image de `public/` (SVG, GIF et icônes compris) : `ResponsiveImg` et
+les articles en tirent les attributs `width` et `height` (la hauteur suivant la largeur donnée, au même format),
+pour que le navigateur réserve sa place avant le chargement. Relancer le script après avoir ajouté ou remplacé une
+image.
 
 ## Styles et thèmes
 

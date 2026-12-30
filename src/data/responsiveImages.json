@@ -1,502 +1,970 @@
 {
-  "/blog/2024/1-renovate/jenga.jpg": [
-    {
-      "src": "/blog/2024/1-renovate/jenga-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/1-renovate/jenga-700w.webp",
-      "width": 700
-    }
-  ],
-  "/blog/2024/1-renovate/onboarding-pr.png": [
-    {
-      "src": "/blog/2024/1-renovate/onboarding-pr-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/1-renovate/onboarding-pr-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/blog/2024/1-renovate/onboarding-pr-913w.webp",
-      "width": 913
-    }
-  ],
-  "/blog/2024/1-renovate/renovate-logo.png": [
-    {
-      "src": "/blog/2024/1-renovate/renovate-logo-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/1-renovate/renovate-logo-740w.webp",
-      "width": 740
-    }
-  ],
-  "/blog/2024/1-renovate/update-pr-angular.png": [
-    {
-      "src": "/blog/2024/1-renovate/update-pr-angular-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/1-renovate/update-pr-angular-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/blog/2024/1-renovate/update-pr-angular-903w.webp",
-      "width": 903
-    }
-  ],
-  "/blog/2024/2-ghas/azure-secret-scanning.png": [
-    {
-      "src": "/blog/2024/2-ghas/azure-secret-scanning-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/2-ghas/azure-secret-scanning-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/blog/2024/2-ghas/azure-secret-scanning-1200w.webp",
-      "width": 1200
-    },
-    {
-      "src": "/blog/2024/2-ghas/azure-secret-scanning-1720w.webp",
-      "width": 1720
-    }
-  ],
-  "/blog/2024/2-ghas/code_scanning.png": [
-    {
-      "src": "/blog/2024/2-ghas/code_scanning-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/2-ghas/code_scanning-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/blog/2024/2-ghas/code_scanning-1230w.webp",
-      "width": 1230
-    }
-  ],
-  "/blog/2024/2-ghas/dependabot.png": [
-    {
-      "src": "/blog/2024/2-ghas/dependabot-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/2-ghas/dependabot-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/blog/2024/2-ghas/dependabot-1236w.webp",
-      "width": 1236
-    }
-  ],
-  "/blog/2024/2-ghas/ghas-logo.png": [
-    {
-      "src": "/blog/2024/2-ghas/ghas-logo-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/2-ghas/ghas-logo-740w.webp",
-      "width": 740
-    }
-  ],
-  "/blog/2024/2-ghas/secret_scanning.png": [
-    {
-      "src": "/blog/2024/2-ghas/secret_scanning-480w.webp",
-      "width": 480
-    },
-    {
-      "src": "/blog/2024/2-ghas/secret_scanning-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/blog/2024/2-ghas/secret_scanning-1234w.webp",
-      "width": 1234
-    }
-  ],
-  "/projects/arnaudflaesch.github.io.webp": [
-    {
-      "src": "/projects/arnaudflaesch.github.io-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/projects/arnaudflaesch.github.io-1200w.webp",
-      "width": 1200
-    },
-    {
-      "src": "/projects/arnaudflaesch.github.io.webp",
-      "width": 2400
-    }
-  ],
-  "/projects/cashmanager.webp": [
-    {
-      "src": "/projects/cashmanager-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/projects/cashmanager-1200w.webp",
-      "width": 1200
-    },
-    {
-      "src": "/projects/cashmanager.webp",
-      "width": 2400
-    }
-  ],
-  "/projects/dash-web.webp": [
-    {
-      "src": "/projects/dash-web-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/projects/dash-web-1200w.webp",
-      "width": 1200
-    },
-    {
-      "src": "/projects/dash-web.webp",
-      "width": 2400
-    }
-  ],
-  "/projects/dash-webservices.webp": [
-    {
-      "src": "/projects/dash-webservices-800w.webp",
-      "width": 800
-    },
-    {
-      "src": "/projects/dash-webservices-1200w.webp",
-      "width": 1200
-    },
-    {
-      "src": "/projects/dash-webservices.webp",
-      "width": 2400
-    }
-  ],
-  "/profile-picture.jpg": [
-    {
-      "src": "/profile-picture-128w.webp",
-      "width": 128
-    },
-    {
-      "src": "/profile-picture-220w.webp",
-      "width": 220
-    }
-  ],
-  "/certifications/certified-safe-6-agilist.png": [
-    {
-      "src": "/certifications/certified-safe-6-agilist-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/certified-safe-6-agilist-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/certified-safe-6-agilist-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/cloud-digital-leader-certification.png": [
-    {
-      "src": "/certifications/cloud-digital-leader-certification-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/cloud-digital-leader-certification-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/cloud-digital-leader-certification-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/github-actions.png": [
-    {
-      "src": "/certifications/github-actions-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/github-actions-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/github-actions-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/github-administration.png": [
-    {
-      "src": "/certifications/github-administration-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/github-administration-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/github-administration-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/github-advanced-security.png": [
-    {
-      "src": "/certifications/github-advanced-security-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/github-advanced-security-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/github-advanced-security-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/github-copilot.png": [
-    {
-      "src": "/certifications/github-copilot-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/github-copilot-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/github-copilot-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/github-foundations.png": [
-    {
-      "src": "/certifications/github-foundations-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/github-foundations-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/github-foundations-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/numerique-responsable.png": [
-    {
-      "src": "/certifications/numerique-responsable-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/numerique-responsable-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/numerique-responsable-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/professional-cloud-developer-certification.png": [
-    {
-      "src": "/certifications/professional-cloud-developer-certification-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/professional-cloud-developer-certification-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/professional-cloud-developer-certification-800w.webp",
-      "width": 800
-    }
-  ],
-  "/certifications/professional-scrum-master-i-psm-i.png": [
-    {
-      "src": "/certifications/professional-scrum-master-i-psm-i-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/professional-scrum-master-i-psm-i-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/professional-scrum-master-i-psm-i-600w.webp",
-      "width": 600
-    }
-  ],
-  "/certifications/professional-scrum-master-ii-psm-ii.png": [
-    {
-      "src": "/certifications/professional-scrum-master-ii-psm-ii-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/professional-scrum-master-ii-psm-ii-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/professional-scrum-master-ii-psm-ii-600w.webp",
-      "width": 600
-    }
-  ],
-  "/certifications/PSK1.png": [
-    {
-      "src": "/certifications/PSK1-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/PSK1-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/PSK1-600w.webp",
-      "width": 600
-    }
-  ],
-  "/certifications/PSPO1.png": [
-    {
-      "src": "/certifications/PSPO1-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/PSPO1-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/PSPO1-600w.webp",
-      "width": 600
-    }
-  ],
-  "/certifications/PSPO2.png": [
-    {
-      "src": "/certifications/PSPO2-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/PSPO2-320w.webp",
-      "width": 320
-    },
-    {
-      "src": "/certifications/PSPO2-600w.webp",
-      "width": 600
-    }
-  ],
-  "/certifications/organizations/inr.png": [
-    {
-      "src": "/certifications/organizations/inr-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/certifications/organizations/inr-320w.webp",
-      "width": 320
-    }
-  ],
-  "/company-logos/ab-cube.png": [
-    {
-      "src": "/company-logos/ab-cube-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/company-logos/ab-cube-346w.webp",
-      "width": 346
-    }
-  ],
-  "/company-logos/franprix.png": [
-    {
-      "src": "/company-logos/franprix-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/company-logos/franprix-200w.webp",
-      "width": 200
-    }
-  ],
-  "/company-logos/gmf.jpg": [
-    {
-      "src": "/company-logos/gmf-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/company-logos/gmf-200w.webp",
-      "width": 200
-    }
-  ],
-  "/company-logos/la-reserve-paris.jpg": [
-    {
-      "src": "/company-logos/la-reserve-paris-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/company-logos/la-reserve-paris-200w.webp",
-      "width": 200
-    }
-  ],
-  "/company-logos/publicis-sapient.png": [
-    {
-      "src": "/company-logos/publicis-sapient-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/company-logos/publicis-sapient-320w.webp",
-      "width": 320
-    }
-  ],
-  "/company-logos/sopra-steria.png": [
-    {
-      "src": "/company-logos/sopra-steria-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/company-logos/sopra-steria-225w.webp",
-      "width": 225
-    }
-  ],
-  "/company-logos/tbmaestro.png": [
-    {
-      "src": "/company-logos/tbmaestro-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/company-logos/tbmaestro-320w.webp",
-      "width": 320
-    }
-  ],
-  "/school-logos/esgi.png": [
-    {
-      "src": "/school-logos/esgi-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/school-logos/esgi-320w.webp",
-      "width": 320
-    }
-  ],
-  "/school-logos/massillon.png": [
-    {
-      "src": "/school-logos/massillon-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/school-logos/massillon-320w.webp",
-      "width": 320
-    }
-  ],
-  "/school-logos/paris-5-descartes.png": [
-    {
-      "src": "/school-logos/paris-5-descartes-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/school-logos/paris-5-descartes-320w.webp",
-      "width": 320
-    }
-  ],
-  "/school-logos/saint-michel-de-picpus.png": [
-    {
-      "src": "/school-logos/saint-michel-de-picpus-160w.webp",
-      "width": 160
-    },
-    {
-      "src": "/school-logos/saint-michel-de-picpus-320w.webp",
-      "width": 320
-    }
-  ]
+  "/blog/2024/1-renovate/jenga.jpg": {
+    "width": 700,
+    "height": 394,
+    "versions": [
+      {
+        "src": "/blog/2024/1-renovate/jenga-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/1-renovate/jenga-700w.webp",
+        "width": 700
+      }
+    ]
+  },
+  "/blog/2024/1-renovate/nodejs-pr-list.gif": {
+    "width": 538,
+    "height": 322
+  },
+  "/blog/2024/1-renovate/onboarding-pr.png": {
+    "width": 913,
+    "height": 499,
+    "versions": [
+      {
+        "src": "/blog/2024/1-renovate/onboarding-pr-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/1-renovate/onboarding-pr-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/blog/2024/1-renovate/onboarding-pr-913w.webp",
+        "width": 913
+      }
+    ]
+  },
+  "/blog/2024/1-renovate/renovate-logo.png": {
+    "width": 740,
+    "height": 372,
+    "versions": [
+      {
+        "src": "/blog/2024/1-renovate/renovate-logo-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/1-renovate/renovate-logo-740w.webp",
+        "width": 740
+      }
+    ]
+  },
+  "/blog/2024/1-renovate/update-pr-angular.png": {
+    "width": 903,
+    "height": 481,
+    "versions": [
+      {
+        "src": "/blog/2024/1-renovate/update-pr-angular-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/1-renovate/update-pr-angular-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/blog/2024/1-renovate/update-pr-angular-903w.webp",
+        "width": 903
+      }
+    ]
+  },
+  "/blog/2024/2-ghas/azure-secret-scanning.png": {
+    "width": 1720,
+    "height": 912,
+    "versions": [
+      {
+        "src": "/blog/2024/2-ghas/azure-secret-scanning-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/2-ghas/azure-secret-scanning-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/blog/2024/2-ghas/azure-secret-scanning-1200w.webp",
+        "width": 1200
+      },
+      {
+        "src": "/blog/2024/2-ghas/azure-secret-scanning-1720w.webp",
+        "width": 1720
+      }
+    ]
+  },
+  "/blog/2024/2-ghas/code_scanning.png": {
+    "width": 1230,
+    "height": 715,
+    "versions": [
+      {
+        "src": "/blog/2024/2-ghas/code_scanning-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/2-ghas/code_scanning-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/blog/2024/2-ghas/code_scanning-1230w.webp",
+        "width": 1230
+      }
+    ]
+  },
+  "/blog/2024/2-ghas/dependabot.png": {
+    "width": 1236,
+    "height": 772,
+    "versions": [
+      {
+        "src": "/blog/2024/2-ghas/dependabot-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/2-ghas/dependabot-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/blog/2024/2-ghas/dependabot-1236w.webp",
+        "width": 1236
+      }
+    ]
+  },
+  "/blog/2024/2-ghas/ghas-logo.png": {
+    "width": 740,
+    "height": 372,
+    "versions": [
+      {
+        "src": "/blog/2024/2-ghas/ghas-logo-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/2-ghas/ghas-logo-740w.webp",
+        "width": 740
+      }
+    ]
+  },
+  "/blog/2024/2-ghas/secret_scanning.png": {
+    "width": 1234,
+    "height": 588,
+    "versions": [
+      {
+        "src": "/blog/2024/2-ghas/secret_scanning-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/blog/2024/2-ghas/secret_scanning-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/blog/2024/2-ghas/secret_scanning-1234w.webp",
+        "width": 1234
+      }
+    ]
+  },
+  "/certifications/certified-safe-6-agilist.png": {
+    "width": 1101,
+    "height": 1250,
+    "versions": [
+      {
+        "src": "/certifications/certified-safe-6-agilist-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/certified-safe-6-agilist-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/certified-safe-6-agilist-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/cloud-digital-leader-certification.png": {
+    "width": 1040,
+    "height": 1040,
+    "versions": [
+      {
+        "src": "/certifications/cloud-digital-leader-certification-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/cloud-digital-leader-certification-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/cloud-digital-leader-certification-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/github-actions.png": {
+    "width": 1600,
+    "height": 1600,
+    "versions": [
+      {
+        "src": "/certifications/github-actions-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/github-actions-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/github-actions-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/github-administration.png": {
+    "width": 1600,
+    "height": 1600,
+    "versions": [
+      {
+        "src": "/certifications/github-administration-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/github-administration-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/github-administration-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/github-advanced-security.png": {
+    "width": 1600,
+    "height": 1600,
+    "versions": [
+      {
+        "src": "/certifications/github-advanced-security-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/github-advanced-security-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/github-advanced-security-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/github-copilot.png": {
+    "width": 1600,
+    "height": 1600,
+    "versions": [
+      {
+        "src": "/certifications/github-copilot-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/github-copilot-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/github-copilot-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/github-foundations.png": {
+    "width": 1600,
+    "height": 1600,
+    "versions": [
+      {
+        "src": "/certifications/github-foundations-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/github-foundations-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/github-foundations-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/numerique-responsable.png": {
+    "width": 1143,
+    "height": 738,
+    "versions": [
+      {
+        "src": "/certifications/numerique-responsable-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/numerique-responsable-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/numerique-responsable-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/organizations/inr.png": {
+    "width": 472,
+    "height": 113,
+    "versions": [
+      {
+        "src": "/certifications/organizations/inr-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/organizations/inr-320w.webp",
+        "width": 320
+      }
+    ]
+  },
+  "/certifications/organizations/scaled-agile.svg": {
+    "width": 117,
+    "height": 34
+  },
+  "/certifications/professional-cloud-developer-certification.png": {
+    "width": 1040,
+    "height": 1040,
+    "versions": [
+      {
+        "src": "/certifications/professional-cloud-developer-certification-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/professional-cloud-developer-certification-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/professional-cloud-developer-certification-800w.webp",
+        "width": 800
+      }
+    ]
+  },
+  "/certifications/professional-scrum-master-i-psm-i.png": {
+    "width": 600,
+    "height": 600,
+    "versions": [
+      {
+        "src": "/certifications/professional-scrum-master-i-psm-i-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/professional-scrum-master-i-psm-i-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/professional-scrum-master-i-psm-i-600w.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/certifications/professional-scrum-master-ii-psm-ii.png": {
+    "width": 600,
+    "height": 600,
+    "versions": [
+      {
+        "src": "/certifications/professional-scrum-master-ii-psm-ii-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/professional-scrum-master-ii-psm-ii-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/professional-scrum-master-ii-psm-ii-600w.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/certifications/PSK1.png": {
+    "width": 600,
+    "height": 600,
+    "versions": [
+      {
+        "src": "/certifications/PSK1-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/PSK1-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/PSK1-600w.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/certifications/PSPO1.png": {
+    "width": 600,
+    "height": 600,
+    "versions": [
+      {
+        "src": "/certifications/PSPO1-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/PSPO1-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/PSPO1-600w.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/certifications/PSPO2.png": {
+    "width": 600,
+    "height": 600,
+    "versions": [
+      {
+        "src": "/certifications/PSPO2-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/certifications/PSPO2-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "/certifications/PSPO2-600w.webp",
+        "width": 600
+      }
+    ]
+  },
+  "/company-logos/ab-cube.png": {
+    "width": 346,
+    "height": 224,
+    "versions": [
+      {
+        "src": "/company-logos/ab-cube-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/company-logos/ab-cube-346w.webp",
+        "width": 346
+      }
+    ]
+  },
+  "/company-logos/franprix.png": {
+    "width": 200,
+    "height": 200,
+    "versions": [
+      {
+        "src": "/company-logos/franprix-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/company-logos/franprix-200w.webp",
+        "width": 200
+      }
+    ]
+  },
+  "/company-logos/gmf.jpg": {
+    "width": 200,
+    "height": 200,
+    "versions": [
+      {
+        "src": "/company-logos/gmf-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/company-logos/gmf-200w.webp",
+        "width": 200
+      }
+    ]
+  },
+  "/company-logos/institut-pasteur.svg": {
+    "width": 224,
+    "height": 61
+  },
+  "/company-logos/la-reserve-paris.jpg": {
+    "width": 200,
+    "height": 200,
+    "versions": [
+      {
+        "src": "/company-logos/la-reserve-paris-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/company-logos/la-reserve-paris-200w.webp",
+        "width": 200
+      }
+    ]
+  },
+  "/company-logos/publicis-sapient.png": {
+    "width": 380,
+    "height": 190,
+    "versions": [
+      {
+        "src": "/company-logos/publicis-sapient-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/company-logos/publicis-sapient-320w.webp",
+        "width": 320
+      }
+    ]
+  },
+  "/company-logos/sopra-steria.png": {
+    "width": 225,
+    "height": 225,
+    "versions": [
+      {
+        "src": "/company-logos/sopra-steria-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/company-logos/sopra-steria-225w.webp",
+        "width": 225
+      }
+    ]
+  },
+  "/company-logos/tbmaestro.png": {
+    "width": 529,
+    "height": 300,
+    "versions": [
+      {
+        "src": "/company-logos/tbmaestro-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/company-logos/tbmaestro-320w.webp",
+        "width": 320
+      }
+    ]
+  },
+  "/icon.svg": {
+    "width": 512,
+    "height": 512
+  },
+  "/icons/ai/claude.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/ai/githubcopilot.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/android.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/c.svg": {
+    "width": 128,
+    "height": 128
+  },
+  "/icons/backend/cplusplus.svg": {
+    "width": 128,
+    "height": 128
+  },
+  "/icons/backend/csharp.svg": {
+    "width": 128,
+    "height": 128
+  },
+  "/icons/backend/elm.svg": {
+    "width": 128,
+    "height": 128
+  },
+  "/icons/backend/gradle.png": {
+    "width": 60,
+    "height": 41
+  },
+  "/icons/backend/graphql.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/java.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/jsf.svg": {
+    "width": 24,
+    "height": 24
+  },
+  "/icons/backend/kotlin.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/liferay.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/maven.png": {
+    "width": 45,
+    "height": 60
+  },
+  "/icons/backend/mysql.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/nodejs.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/ocaml.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/php.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/postgresql.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/python.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/spring.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/sql.svg": {
+    "width": 24,
+    "height": 24
+  },
+  "/icons/backend/struts.png": {
+    "width": 58,
+    "height": 60
+  },
+  "/icons/backend/swift.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/backend/uml.svg": {
+    "width": 24,
+    "height": 24
+  },
+  "/icons/backend/vaadin.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/frontend/angular2.svg": {
+    "width": 250,
+    "height": 250
+  },
+  "/icons/frontend/chartjs.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/frontend/css.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/frontend/html.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/frontend/javascript.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/frontend/jquery.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/frontend/materialui.svg": {
+    "width": 128,
+    "height": 101
+  },
+  "/icons/frontend/nextjs.svg": {
+    "width": 128,
+    "height": 128
+  },
+  "/icons/frontend/openlayers.svg": {
+    "width": 24,
+    "height": 24
+  },
+  "/icons/frontend/reactjs.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/frontend/sass.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/frontend/typescript.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/socials/credly-icon.png": {
+    "width": 105,
+    "height": 105
+  },
+  "/icons/socials/github-icon.png": {
+    "width": 105,
+    "height": 105
+  },
+  "/icons/socials/linkedin-icon.png": {
+    "width": 105,
+    "height": 105
+  },
+  "/icons/socials/medium-icon.png": {
+    "width": 105,
+    "height": 105
+  },
+  "/icons/socials/scrum-org-icon.png": {
+    "width": 105,
+    "height": 105
+  },
+  "/icons/socials/stackoverflow-icon.png": {
+    "width": 105,
+    "height": 105
+  },
+  "/icons/tests/cypress.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tests/jest.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tests/junit.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tests/restassured.svg": {
+    "width": 24,
+    "height": 24
+  },
+  "/icons/tests/vitest.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/codacy.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/codecov.png": {
+    "width": 60,
+    "height": 54
+  },
+  "/icons/tools/docker.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/git.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/github-actions.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/github.png": {
+    "width": 90,
+    "height": 90
+  },
+  "/icons/tools/gitlab.png": {
+    "width": 60,
+    "height": 58
+  },
+  "/icons/tools/google-cloud.png": {
+    "width": 149,
+    "height": 84
+  },
+  "/icons/tools/helm.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/jenkins.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/kafka.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/kubernetes.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/linux.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/mongodb.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/renovate.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/scrum.png": {
+    "width": 64,
+    "height": 64
+  },
+  "/icons/tools/snyk.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/icons/tools/sonarcloud.png": {
+    "width": 60,
+    "height": 53
+  },
+  "/icons/tools/tomcat.png": {
+    "width": 60,
+    "height": 60
+  },
+  "/profile-picture.jpg": {
+    "width": 412,
+    "height": 384,
+    "versions": [
+      {
+        "src": "/profile-picture-128w.webp",
+        "width": 128
+      },
+      {
+        "src": "/profile-picture-220w.webp",
+        "width": 220
+      }
+    ]
+  },
+  "/projects/arnaudflaesch.github.io.webp": {
+    "width": 2400,
+    "height": 1500,
+    "versions": [
+      {
+        "src": "/projects/arnaudflaesch.github.io-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/projects/arnaudflaesch.github.io-1200w.webp",
+        "width": 1200
+      },
+      {
+        "src": "/projects/arnaudflaesch.github.io.webp",
+        "width": 2400
+      }
+    ]
+  },
+  "/projects/cashmanager.webp": {
+    "width": 2400,
+    "height": 1500,
+    "versions": [
+      {
+        "src": "/projects/cashmanager-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/projects/cashmanager-1200w.webp",
+        "width": 1200
+      },
+      {
+        "src": "/projects/cashmanager.webp",
+        "width": 2400
+      }
+    ]
+  },
+  "/projects/dash-web.webp": {
+    "width": 2400,
+    "height": 1500,
+    "versions": [
+      {
+        "src": "/projects/dash-web-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/projects/dash-web-1200w.webp",
+        "width": 1200
+      },
+      {
+        "src": "/projects/dash-web.webp",
+        "width": 2400
+      }
+    ]
+  },
+  "/projects/dash-webservices.webp": {
+    "width": 2400,
+    "height": 1500,
+    "versions": [
+      {
+        "src": "/projects/dash-webservices-800w.webp",
+        "width": 800
+      },
+      {
+        "src": "/projects/dash-webservices-1200w.webp",
+        "width": 1200
+      },
+      {
+        "src": "/projects/dash-webservices.webp",
+        "width": 2400
+      }
+    ]
+  },
+  "/pwa/apple-touch-icon.png": {
+    "width": 180,
+    "height": 180
+  },
+  "/pwa/icon-192.png": {
+    "width": 192,
+    "height": 192
+  },
+  "/pwa/icon-512.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/pwa/icon-maskable-512.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/pwa/icon.svg": {
+    "width": 512,
+    "height": 512
+  },
+  "/school-logos/esgi.png": {
+    "width": 478,
+    "height": 269,
+    "versions": [
+      {
+        "src": "/school-logos/esgi-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/school-logos/esgi-320w.webp",
+        "width": 320
+      }
+    ]
+  },
+  "/school-logos/massillon.png": {
+    "width": 973,
+    "height": 880,
+    "versions": [
+      {
+        "src": "/school-logos/massillon-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/school-logos/massillon-320w.webp",
+        "width": 320
+      }
+    ]
+  },
+  "/school-logos/paris-5-descartes.png": {
+    "width": 2560,
+    "height": 536,
+    "versions": [
+      {
+        "src": "/school-logos/paris-5-descartes-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/school-logos/paris-5-descartes-320w.webp",
+        "width": 320
+      }
+    ]
+  },
+  "/school-logos/saint-michel-de-picpus.png": {
+    "width": 444,
+    "height": 337,
+    "versions": [
+      {
+        "src": "/school-logos/saint-michel-de-picpus-160w.webp",
+        "width": 160
+      },
+      {
+        "src": "/school-logos/saint-michel-de-picpus-320w.webp",
+        "width": 320
+      }
+    ]
+  }
 }
