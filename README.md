@@ -14,8 +14,8 @@ blog et formulaire de contact, en français et en anglais.
 - Pages : accueil (sous forme de terminal), CV avec CV PDF téléchargeables, certifications, projets GitHub, blog et
   formulaire de contact
 - Langages et outils de chaque expérience, formation et projet affichés en pastilles avec leur logo
-- Capture d'écran de chaque projet en haut de sa carte, agrandie dans une fenêtre au clic, et icône pour chaque catégorie
-  de compétences du CV
+- Capture d'écran de chaque projet en haut de sa carte, et icône pour chaque catégorie de compétences du CV
+- Captures des projets et images des articles agrandies dans une fenêtre au clic
 - Français par défaut, anglais sous `/en`
 - Thèmes clair et sombre, selon la préférence du système puis mémorisés, sans flash au chargement
 - Mise en page responsive, du téléphone (375 px) à l'ordinateur
@@ -98,8 +98,8 @@ src/utils/         Lecture du Markdown, i18n, SEO, API GitHub, thème, classes C
 - `screenshot`, dans `src/data/ProjectsData.ts`, indique la capture affichée en haut de la carte de chaque projet
 - Les captures sont dans `public/projects/`, en WebP de 2400 × 1500 px (format 16:10), pour rester nettes sur les
   écrans haute densité et dans la fenêtre d'agrandissement
-- Un clic sur une capture l'ouvre en grand dans une fenêtre modale (`<dialog>`, dans `ProjectScreenshot.tsx`), fermée
-  avec Échap, son bouton de fermeture ou un clic à côté ; le focus revient ensuite sur la capture
+- Un clic sur une capture l'ouvre en grand dans une fenêtre modale (`<dialog>`, dans `src/components/ui/ImageDialog.tsx`),
+  fermée avec Échap, son bouton de fermeture ou un clic à côté ; le focus revient ensuite sur la capture
 - Elles ont été prises sur les applications lancées en local avec leurs données de test : tableau de bord de Dash-Web
   (mini widgets météo de plusieurs villes, météo, Airparif et flux RSS du blog), documentation Swagger de
   Dash-WebServices, dépenses du mois de CashManager et page d'accueil du site
@@ -123,6 +123,10 @@ tags: ["Tag", "Autre tag"]
 ```
 
 Les images vont dans `public/blog/`, au chemin indiqué dans `image`.
+
+L'illustration et chaque image de l'article s'ouvrent en grand au clic, dans la même fenêtre que les captures des
+projets, à leur taille d'origine au plus (`BlogPostBody.tsx`). Les images de l'article, issues du Markdown, sont
+entourées d'un bouton au chargement de la page ; sans JavaScript, elles restent de simples images.
 
 ## Styles et thèmes
 

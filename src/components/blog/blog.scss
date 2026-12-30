@@ -145,9 +145,38 @@
     overflow-x: auto;
   }
 
+  // Button around each image of the illustration and of the body, opening it larger in a dialog
+  .zoomable-image {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.2em auto;
+    padding: 0;
+    border: none;
+    border-radius: $radius-xl;
+    background: none;
+    cursor: zoom-in;
+
+    &:focus-visible {
+      outline-offset: 3px;
+    }
+
+    img {
+      margin: 0;
+      transition: box-shadow $transition-duration ease;
+    }
+
+    &:hover img {
+      @include themed {
+        box-shadow: theme-color(card-shadow-hover);
+      }
+    }
+  }
+
   // Image captions, both for the illustration and for "![...](...)\n*caption*" in markdown
   figcaption,
-  img + em {
+  img + em,
+  .zoomable-image + em {
     display: inline-block;
     width: 100%;
     margin-top: 0.2em;
@@ -160,7 +189,7 @@
     }
   }
 
-  figure .article-illustration {
+  figure .zoomable-image {
     margin: $spacing-md auto $spacing-sm;
   }
 

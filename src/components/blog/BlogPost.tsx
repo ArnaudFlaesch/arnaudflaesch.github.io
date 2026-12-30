@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Bio from "~/components/blog/Bio";
+import BlogPostBody from "~/components/blog/BlogPostBody";
 import ShareButtons from "~/components/blog/ShareButtons";
 import { type Locale, siteUrl } from "~/data/SiteData";
 import type { BlogPost as Post } from "~/utils/content";
@@ -25,11 +26,14 @@ export default function BlogPost({ post, previous, next, locale }: Readonly<Blog
           </p>
           {post.description}
         </header>
-        <figure>
-          <img className="article-illustration" src={`/blog/${post.image}`} width={600} alt="Illustration article" />
-          {post.imageSubtitle && <figcaption dangerouslySetInnerHTML={{ __html: post.imageSubtitle }} />}
-        </figure>
-        <section itemProp="articleBody" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <BlogPostBody
+          illustration={`/blog/${post.image}`}
+          illustrationAlt="Illustration article"
+          illustrationCaption={post.imageSubtitle}
+          html={post.html}
+          enlargeLabel={t("IMAGE.ENLARGE", locale)}
+          closeLabel={t("CLOSE", locale)}
+        />
         <hr />
         <footer className="blog-post-footer">
           <Bio locale={locale} />
