@@ -25,13 +25,13 @@ export default function RepositoryWidget({ project, repository, locale }: Readon
   return (
     <div className="repository-widget-container">
       <div className="repository-widget-title">
-        <h3>
+        <h2>
           <a href={url} target="_blank" rel="noopener noreferrer">
             <span className="repository-owner">{owner}/</span>
             <wbr />
             {name}
           </a>
-        </h3>
+        </h2>
         <a href={url} target="_blank" rel="noopener noreferrer">
           <ImageTooltip
             title={t("GITHUB.LINK", locale)}

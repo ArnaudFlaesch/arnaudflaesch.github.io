@@ -1,11 +1,12 @@
 import type { Result } from "axe-core";
 
-// Every page, in French and in English, plus a blog post and the 404 page
+// Every page, in French and in English, plus the blog posts and the 404 page
 const PAGES = [
   "/",
   "/cv",
   "/blog",
   "/blog/gerer-les-dependances-dun-projet-logiciel-facilement-avec-renovate",
+  "/blog/github-advanced-security-des-outils-automatises-pour-securiser-vos-projets",
   "/projets",
   "/contact",
   "/en",

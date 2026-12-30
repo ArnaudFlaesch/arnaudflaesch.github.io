@@ -13,7 +13,7 @@ export default function PostList({ posts, locale }: Readonly<{ posts: BlogPost[]
           <article className="post-list-item" itemScope itemType="https://schema.org/Article">
             <Link href={getLocalePath(post.path, locale)}>
               <header>
-                <h3 itemProp="headline">{post.title}</h3>
+                <h2 itemProp="headline">{post.title}</h2>
                 <time dateTime={post.date}>{formatDate(post.date, locale, FULL_DATE)}</time>
               </header>
               <div className="article-preview">

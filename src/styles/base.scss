@@ -135,9 +135,7 @@ h2 {
 }
 
 h3 {
-  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.3832rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  @include h3-text;
 }
 
 h4 {

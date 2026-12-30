@@ -21,7 +21,7 @@ export default function Certifications({ locale }: Readonly<{ locale: Locale }>)
                 rel="noopener noreferrer"
               >
                 <img className={organization.whiteLogo ? "white-logo" : undefined} src={organization.logoPath} alt="" />
-                <h4 className={organization.wordmark ? "visually-hidden" : undefined}>{organization.name}</h4>
+                <h3 className={organization.wordmark ? "visually-hidden" : undefined}>{organization.name}</h3>
               </a>
               <span className="certification-count">{certifications.length}</span>
             </header>

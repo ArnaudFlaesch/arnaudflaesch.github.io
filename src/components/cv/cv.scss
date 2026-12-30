@@ -292,12 +292,19 @@
       color: theme-color(text);
     }
 
-    h4 {
+    // h3 under the section title, looking like the text of the card
+    h3 {
       margin: 0;
+      font-family: inherit;
       font-size: 1rem;
+      font-weight: 700;
+
+      @include themed {
+        color: theme-color(text);
+      }
     }
 
-    &:hover h4 {
+    &:hover h3 {
       text-decoration: underline;
     }
 

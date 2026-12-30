@@ -55,7 +55,7 @@ mais aussi en tant que [package npm](https://www.npmjs.com/package/renovate) ave
 [application](https://github.com/marketplace/renovate) sur GitHub.
 Il est donc possible de faire fonctionner l'outil dans son intégration continue ou/et de l'héberger soit-même.
 Renovate gère la plupart des packages managers comme npm ou Maven pour récupérer les nouvelles versions,
-la liste complète est disponible ici : <https://docs.renovatebot.com/modules/manager/>.
+la liste complète est disponible dans la [documentation des gestionnaires de paquets](https://docs.renovatebot.com/modules/manager/).
 Il est intégrable avec GitHub, GitLab, Azure DevOps ou encore Bitbucket.
 
 Le code source du projet étant régulièrement scanné par Renovate, vous n'aurez pas à chercher manuellement et
@@ -102,7 +102,8 @@ certain nombre de règles parmi lesquelles :
 
 ## Installation et utilisation de Renovate
 
-Si vous utilisez Github, vous pouvez l'installer facilement en tant qu'application en vous rendant dans <https://github.com/settings/installations>.
+Si vous utilisez Github, vous pouvez l'installer facilement en tant qu'application en vous rendant dans les
+[applications installées de votre compte GitHub](https://github.com/settings/installations).
 À partir de là, vous pourrez sélectionner les projets à analyser.
 
 Sur les autres plateformes, cela demandera un tout petit peu plus de configuration. Sans faire un tutoriel détaillé
@@ -113,8 +114,8 @@ pour chacune d'entre elles, il vous faudra :
 - Un token utilisateur propre à votre plateforme ayant les droits de créer une PR et d'accéder à vos dépôts.
 - Un token Github, optionnel mais servant à récupérer les releases notes vous indiquant ce qui a changé entre deux versions.
 
-Les différentes façons d'utiliser Renovate sont détaillées ici :
-<https://docs.renovatebot.com/getting-started/running/> et ici <https://docs.renovatebot.com/examples/self-hosting/>.
+Les différentes façons d'utiliser Renovate sont détaillées dans la documentation :
+[lancer Renovate](https://docs.renovatebot.com/getting-started/running/) et [héberger Renovate soi-même](https://docs.renovatebot.com/examples/self-hosting/).
 
 Pour vous donner un exemple, voici la configuration nécessaire pour Azure Devops :
 
@@ -215,6 +216,6 @@ pour que les montées de versions ne soient plus un évènement pour vous !
 
 ### Liens utiles
 
-- Site officiel de Renovate : <https://docs.renovatebot.com/>
-- Documentation sur la configuration : <https://docs.renovatebot.com/configuration-options/>
-- Gestion sémantique de version : <https://semver.org/lang/fr/>
+- [Site officiel de Renovate](https://docs.renovatebot.com/)
+- [Documentation sur la configuration de Renovate](https://docs.renovatebot.com/configuration-options/)
+- [Gestion sémantique de version (SemVer)](https://semver.org/lang/fr/)

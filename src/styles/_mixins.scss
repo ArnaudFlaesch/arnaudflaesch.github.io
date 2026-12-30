@@ -107,6 +107,13 @@ $-current-theme: $default-theme;
 
 /* Shared components */
 
+// Size and weight of an h3, for a heading whose level differs from its look (a card title in a list, for example)
+@mixin h3-text {
+  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.3832rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
 // Monospace font for interface text: navigation, dates, labels and buttons
 @mixin ui-font {
   font-family: $font-mono;
