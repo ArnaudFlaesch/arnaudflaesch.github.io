@@ -561,9 +561,9 @@
     "width": 128,
     "height": 128
   },
-  "/icons/backend/gradle.png": {
-    "width": 60,
-    "height": 41
+  "/icons/backend/gradle.svg": {
+    "width": 128,
+    "height": 128
   },
   "/icons/backend/graphql.png": {
     "width": 60,
@@ -788,6 +788,10 @@
   "/icons/tools/renovate.svg": {
     "width": 24,
     "height": 24
+  },
+  "/icons/tools/safe.png": {
+    "width": 120,
+    "height": 120
   },
   "/icons/tools/scrum.png": {
     "width": 64,

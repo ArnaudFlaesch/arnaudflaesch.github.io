@@ -64,7 +64,7 @@ export const jobData: IExperience[] = [
       "",
       "Participation to the 2023 edition of the No Finish Line Paris with a team of runners from the company."
     ],
-    skills: ["Java", "Spring Boot", "Kafka", "MongoDB"],
+    skills: ["Java", "Spring Boot", "Kafka", "MongoDB", "SAFe"],
     website: "https://www.publicissapient.fr/"
   },
   {
@@ -97,7 +97,18 @@ export const jobData: IExperience[] = [
       "",
       "Technical environment : Angular 10, Kotlin, Sass, Spring Boot, PostgreSQL, MongoDB, Docker and Jenkins."
     ],
-    skills: ["Angular", "Kotlin", "Spring Boot", "Sass", "PostgreSQL", "MongoDB", "Docker", "Jenkins", "Cypress"],
+    skills: [
+      "Angular",
+      "Kotlin",
+      "Spring Boot",
+      "Sass",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "Jenkins",
+      "Cypress",
+      "Scrum"
+    ],
     website: "https://www.tbmaestro.com/"
   },
   {
@@ -132,7 +143,7 @@ export const jobData: IExperience[] = [
       "",
       "Participation to the 2017 edition of the Paris Ekiden with other runners of the company."
     ],
-    skills: ["Java", "Struts 2", "Javascript", "JQuery", "OpenLayers", "SQL", "Sass", "Jenkins", "Git"],
+    skills: ["Java", "Struts 2", "Javascript", "JQuery", "OpenLayers", "SQL", "Sass", "Jenkins", "Git", "Scrum"],
     website: "https://www.soprasteria.com/fr"
   },
   {
