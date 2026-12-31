@@ -78,7 +78,7 @@ export const certificationsData: ICertificationGroup[] = [
     organization: {
       name: "Google Cloud",
       link: credlyLink,
-      logoPath: "/icons/tools/google-cloud.png"
+      logoPath: "/icons/tools/google-cloud.svg"
     },
     certifications: [
       {
