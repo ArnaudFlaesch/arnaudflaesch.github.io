@@ -48,14 +48,14 @@ const versioningSkills: ISkill[] = [
   { name: "GitLab", extension: "png" },
   { name: "Github Actions", extension: "png", path: "github-actions" },
   { name: "Jenkins", extension: "png" },
-  { name: "Renovate", extension: "png" }
+  { name: "Renovate" }
 ];
 
 const cloudSkills: ISkill[] = [
   { name: "Docker", extension: "png" },
   { name: "Kubernetes", extension: "png" },
   { name: "Helm", extension: "png" },
-  { name: "Google Cloud", path: "google-cloud", extension: "png" },
+  { name: "Google Cloud", path: "google-cloud" },
   { name: "Linux", extension: "png" }
 ];
 

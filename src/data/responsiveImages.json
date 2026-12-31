@@ -757,9 +757,9 @@
     "width": 60,
     "height": 58
   },
-  "/icons/tools/google-cloud.png": {
-    "width": 149,
-    "height": 84
+  "/icons/tools/google-cloud.svg": {
+    "width": 128,
+    "height": 128
   },
   "/icons/tools/helm.png": {
     "width": 60,
@@ -785,9 +785,9 @@
     "width": 60,
     "height": 60
   },
-  "/icons/tools/renovate.png": {
-    "width": 60,
-    "height": 60
+  "/icons/tools/renovate.svg": {
+    "width": 24,
+    "height": 24
   },
   "/icons/tools/scrum.png": {
     "width": 64,
