@@ -1,13 +1,10 @@
 import ProjectScreenshot from "~/components/projects/ProjectScreenshot";
 import ImageTooltip from "~/components/ui/ImageTooltip";
-import TechPill from "~/components/ui/TechPill";
+import { SkillPill } from "~/components/ui/TechPill";
 import type { IProjectData } from "~/data/ProjectsData";
 import type { Locale } from "~/data/SiteData";
-import { findSkill } from "~/data/SkillsData";
 import type { IRepository } from "~/model/IRepository";
 import { t } from "~/utils/i18n";
-
-const percentFormat = (locale: Locale) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
 
 interface RepositoryWidgetProps {
   project: IProjectData;
@@ -21,6 +18,7 @@ export default function RepositoryWidget({ project, repository, locale }: Readon
   const owner = new URL(url).pathname.split("/")[1];
   const edges = languages.edges.toSorted((a, b) => b.size - a.size);
   const totalSize = languages.totalSize || 1;
+  const percentFormat = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
 
   return (
     <div className="repository-widget-container">
@@ -55,10 +53,9 @@ export default function RepositoryWidget({ project, repository, locale }: Readon
       <div className="technical-stack">
         <div>{t("TECHNICAL.STACK", locale)}</div>
         <div className="repository-icons tech-pill-list">
-          {project.skills.map((skillName) => {
-            const known = findSkill(skillName);
-            return <TechPill key={skillName} category={known?.category} skill={known?.skill ?? { name: skillName }} />;
-          })}
+          {project.skills.map((skillName) => (
+            <SkillPill key={skillName} name={skillName} />
+          ))}
         </div>
 
         <div>{t("LANGUAGES.USED", locale)}</div>
@@ -77,7 +74,7 @@ export default function RepositoryWidget({ project, repository, locale }: Readon
             <li key={node.name}>
               <span className="language-dot" style={{ backgroundColor: node.color }} />
               {node.name}
-              <span className="language-share">{percentFormat(locale).format(size / totalSize)}</span>
+              <span className="language-share">{percentFormat.format(size / totalSize)}</span>
             </li>
           ))}
         </ul>

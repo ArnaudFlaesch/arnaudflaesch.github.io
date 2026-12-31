@@ -10,6 +10,7 @@ import javascript from "highlight.js/lib/languages/javascript";
 import json from "highlight.js/lib/languages/json";
 import typescript from "highlight.js/lib/languages/typescript";
 import yaml from "highlight.js/lib/languages/yaml";
+import { PAGE_NAMES } from "~/data/PagesData";
 import { BLOG_IMAGE_SIZES, getResponsiveImage } from "~/utils/images";
 
 // Only the languages used by the articles ("yml" is an alias of yaml)
@@ -83,7 +84,7 @@ export const getAllPosts = cache((): BlogPost[] =>
   fs
     .globSync("content/blog/*/index.md")
     .map(readPost)
-    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+    .toSorted((a, b) => Date.parse(b.date) - Date.parse(a.date))
 );
 
 /** The post with its newer (previous) and older (next) neighbours. */
@@ -94,4 +95,9 @@ export function getPostBySlug(slug: string) {
     return undefined;
   }
   return { post: posts[index], previous: posts[index - 1], next: posts[index + 1] };
+}
+
+/** Paths of every page of the site (top-level pages and blog posts), without the locale prefix. */
+export function getSitePaths(): string[] {
+  return [...PAGE_NAMES.map((page) => `/${page}`), ...getAllPosts().map((post) => post.path)];
 }

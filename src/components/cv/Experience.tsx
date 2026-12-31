@@ -1,9 +1,8 @@
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import DetailBlock from "~/components/cv/DetailBlock";
 import ResponsiveImg from "~/components/ui/ResponsiveImg";
-import TechPill from "~/components/ui/TechPill";
+import { SkillPill } from "~/components/ui/TechPill";
 import type { Locale } from "~/data/SiteData";
-import { findSkill } from "~/data/SkillsData";
 import type { IExperience } from "~/model/IExperience";
 import { formatDate } from "~/utils/date";
 import { t } from "~/utils/i18n";
@@ -85,12 +84,9 @@ export default function Experience({ experience, locale, showSkills = false }: R
         </div>
         {showSkills && skills.length > 0 && (
           <div className="tech-pill-list job-skills">
-            {skills.map((skillName) => {
-              const known = findSkill(skillName);
-              return (
-                <TechPill key={skillName} category={known?.category} skill={known?.skill ?? { name: skillName }} />
-              );
-            })}
+            {skills.map((skillName) => (
+              <SkillPill key={skillName} name={skillName} />
+            ))}
           </div>
         )}
       </div>

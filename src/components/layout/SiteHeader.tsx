@@ -8,7 +8,7 @@ import EmailOutlined from "@mui/icons-material/EmailOutlined";
 import HomeOutlined from "@mui/icons-material/HomeOutlined";
 import BusinessCenterOutlined from "@mui/icons-material/BusinessCenterOutlined";
 import ThemeToggle from "~/components/layout/ThemeToggle";
-import { DEFAULT_LOCALE, fullName, type Locale, LOCALES } from "~/data/SiteData";
+import { fullName, type Locale, LOCALES } from "~/data/SiteData";
 import { classNames } from "~/utils/classNames";
 import { getLocalePath, parsePath, t } from "~/utils/i18n";
 
@@ -23,7 +23,7 @@ const NAV_LINKS = [
 export default function SiteHeader({ locale, pathname }: Readonly<{ locale: Locale; pathname: string }>) {
   const router = useRouter();
   const currentPath = `/${parsePath(pathname).segments.join("/")}`;
-  const otherLocale: Locale = locale === DEFAULT_LOCALE ? "en" : DEFAULT_LOCALE;
+  const otherLocale = LOCALES.find((language) => language !== locale) ?? locale;
 
   const isActive = (path: string) =>
     path === "/" ? currentPath === "/" : currentPath === path || currentPath.startsWith(`${path}/`);

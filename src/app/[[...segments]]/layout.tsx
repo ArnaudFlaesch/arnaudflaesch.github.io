@@ -1,12 +1,10 @@
-import type { Viewport } from "next";
 import type { ReactNode } from "react";
-import { PWA_THEME_COLOR } from "~/app/manifest";
-import RootDocument, { rootMetadata } from "~/components/layout/RootDocument";
+import RootDocument, { rootMetadata, rootViewport } from "~/components/layout/RootDocument";
 import { parsePath } from "~/utils/i18n";
 
 export const metadata = rootMetadata;
 
-export const viewport: Viewport = { themeColor: PWA_THEME_COLOR };
+export const viewport = rootViewport;
 
 type RootLayoutProps = { children: ReactNode; params: Promise<{ segments?: string[] }> };
 

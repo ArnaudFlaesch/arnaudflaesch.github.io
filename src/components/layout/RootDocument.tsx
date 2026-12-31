@@ -1,4 +1,6 @@
+import type { Viewport } from "next";
 import type { ReactNode } from "react";
+import { PWA_THEME_COLOR } from "~/app/manifest";
 import ServiceWorkerRegistration from "~/components/layout/ServiceWorkerRegistration";
 import SiteLayout from "~/components/layout/SiteLayout";
 import { DEFAULT_LOCALE, type Locale } from "~/data/SiteData";
@@ -20,6 +22,9 @@ export const rootMetadata = {
     apple: "/pwa/apple-touch-icon.png"
   }
 };
+
+/** Viewport shared by every page: the browser UI takes the color of the header. */
+export const rootViewport: Viewport = { themeColor: PWA_THEME_COLOR };
 
 /** The <html> document of every page, in the language of the page. */
 export default function RootDocument({ locale, children }: Readonly<{ locale: Locale; children: ReactNode }>) {

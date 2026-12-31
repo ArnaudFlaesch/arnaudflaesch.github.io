@@ -35,7 +35,7 @@ export default function ExpandableList({
         type="button"
         className={classNames("cv-button", isExpanded && "expanded")}
         aria-expanded={isExpanded}
-        onClick={() => setIsExpanded(!isExpanded)}
+        onClick={() => setIsExpanded((expanded) => !expanded)}
       >
         {isExpanded ? (
           <ExpandLess className="button-icon" aria-hidden />
