@@ -1,4 +1,10 @@
+package-lock.json
+styleLintReport.json
+tests-report.json
 .cache
-.next
-out
+.lighthouseci/
+.next/
 build/
+cypress/reports/
+cypress/results/
+out/
