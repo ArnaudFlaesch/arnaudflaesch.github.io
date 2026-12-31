@@ -105,6 +105,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
+      - name: Codecov bundle analysis
+        run: npx @codecov/bundle-analyzer ./.next/static --bundle-name=arnaudflaesch.github.io --upload-token=${{ secrets.CODECOV_TOKEN }}
+
       - name: Create static folder
         env:
           PORTFOLIO_GITHUB_TOKEN: ${{secrets.PORTFOLIO_GITHUB_TOKEN}}
