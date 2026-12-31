@@ -26,7 +26,8 @@ export default function PostList({ posts, locale }: Readonly<{ posts: BlogPost[]
                   sizes={THUMBNAIL_SIZES}
                   width={300}
                   className="blog-thumbnail"
-                  alt="Illustration article"
+                  // Decorative: the link is already named by the title of the post
+                  alt=""
                 />
                 <p className="description" itemProp="description">
                   {post.description}

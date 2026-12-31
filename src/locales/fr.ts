@@ -48,6 +48,7 @@ const fr = {
   "LANGUAGES.USED": "Langages et outils utilisés",
   "GITHUB.LINK": "Lien GitHub",
   "IMAGE.ENLARGE": "Agrandir l'image :",
+  "ARTICLE.ILLUSTRATION": "Illustration de l'article",
   "PROJECT.SCREENSHOT": "Capture d'écran de",
   "PROJECT.SCREENSHOT.ENLARGE": "Agrandir la capture d'écran de",
   CLOSE: "Fermer",

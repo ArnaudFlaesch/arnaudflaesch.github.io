@@ -1,6 +1,6 @@
 "use client";
 
-import { type SubmitEvent, useState } from "react";
+import { type SubmitEvent, useEffect, useState } from "react";
 import type { Locale } from "~/data/SiteData";
 import { t } from "~/utils/i18n";
 import "./contact.scss";
@@ -12,6 +12,15 @@ const SENT_MESSAGE_DURATION_MS = 5000;
 export default function ContactForm({ locale }: Readonly<{ locale: Locale }>) {
   const [isSending, setIsSending] = useState(false);
   const [isMailSent, setIsMailSent] = useState(false);
+
+  // The confirmation is hidden after a while; the timer is cleared if the page is left before
+  useEffect(() => {
+    if (!isMailSent) {
+      return;
+    }
+    const timeout = setTimeout(() => setIsMailSent(false), SENT_MESSAGE_DURATION_MS);
+    return () => clearTimeout(timeout);
+  }, [isMailSent]);
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,7 +35,6 @@ export default function ContactForm({ locale }: Readonly<{ locale: Locale }>) {
       if (response.ok) {
         form.reset();
         setIsMailSent(true);
-        setTimeout(() => setIsMailSent(false), SENT_MESSAGE_DURATION_MS);
       }
     } catch (error) {
       console.error(error);
