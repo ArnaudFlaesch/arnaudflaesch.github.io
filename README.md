@@ -173,8 +173,8 @@ image.
   certaines cartes (`accent-top-strip`) et boutons principaux (`gradient-button`)
 - Les animations (apparition du contenu avec `fade-in-up`, survol des cartes) sont désactivées quand le système demande
   de réduire les animations
-- `base.scss` et `layout.scss` sont importés dans `src/app/layout.tsx`, avant les styles des pages ; chaque page importe
-  sa propre feuille (`src/components/cv/cv.scss` dans `CvPage.tsx`, par exemple)
+- `base.scss` et `layout.scss` sont importés dans `src/components/layout/RootDocument.tsx`, avant les styles des
+  pages ; chaque page importe sa propre feuille (`src/components/cv/cv.scss` dans `CvPage.tsx`, par exemple)
 - Les couleurs de texte gardent un contraste d'au moins 4,5:1 avec leur fond, dans les deux thèmes
 - Le favicon (`public/favicon.ico` et `public/icon.svg`) et les icônes de l'application (`public/pwa/`) reprennent le
   bleu nuit de l'en-tête, avec le monogramme AF dans le bleu d'origine du site
@@ -205,7 +205,9 @@ de chaque exécution de la CI.
 ## CI et déploiement
 
 Le [workflow de CI](.github/workflows/ci.yml) analyse, construit et teste chaque pull request et chaque push sur
-`master`, le mesure avec Lighthouse, puis envoie le code à SonarQube Cloud.
+`master`, le mesure avec Lighthouse, puis envoie le code à SonarQube Cloud et la taille des bundles à Codecov. Le
+[workflow CodeQL](.github/workflows/codeql.yml) analyse le code TypeScript et les workflows GitHub Actions sur `master`,
+sur les pull requests et chaque lundi.
 
 Le site est déployé sur GitHub Pages :
 
