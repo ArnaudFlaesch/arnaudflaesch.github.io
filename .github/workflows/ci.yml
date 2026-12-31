@@ -38,7 +38,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.15.1
+          node-version-file: package.json
           cache: "npm"
 
       - name: Install dependencies
@@ -72,7 +72,7 @@ jobs:
         id: generate-e2e-report
         if: always() && steps.e2e-tests.outcome == 'failure'
         run: |
-          mkdir cypress/screenshots || true
+          mkdir -p cypress/screenshots
           npx --no-install mochawesome-merge ./cypress/results/mochawesome-report/*.json > tests-report.json
           npx --no-install marge tests-report.json -o cypress/reports/html
           cp -r cypress/screenshots cypress/reports/html/screenshots
@@ -100,7 +100,7 @@ jobs:
           path: .lighthouseci/reports
 
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
