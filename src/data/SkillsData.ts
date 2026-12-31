@@ -27,7 +27,7 @@ const backendSkills: ISkill[] = [
   { name: "Kotlin", extension: "png" },
   { name: "Java", extension: "png" },
   { name: "PostgreSQL", extension: "png" },
-  { name: "Gradle", extension: "png" },
+  { name: "Gradle" },
   { name: "Maven", extension: "png" },
   { name: "Node.js", path: "nodejs", extension: "png" },
   { name: "MySQL", extension: "png" },
@@ -125,7 +125,9 @@ const unlistedSkills: SkillCategory[] = [
     skills: [
       { name: "Tomcat", extension: "png" },
       { name: "Kafka", extension: "png" },
-      { name: "MongoDB", extension: "png" }
+      { name: "MongoDB", extension: "png" },
+      { name: "Scrum", extension: "png" },
+      { name: "SAFe", path: "safe", extension: "png" }
     ]
   }
 ];
