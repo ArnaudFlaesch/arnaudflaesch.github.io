@@ -108,7 +108,7 @@ jobs:
       - name: Codecov bundle analysis
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: npx --yes @codecov/bundle-analyzer@2.0.1 ./.next/static --bundle-name=arnaudflaesch.github.io --upload-token="$CODECOV_TOKEN"
+        run: npx @codecov/bundle-analyzer ./.next/static --bundle-name=arnaudflaesch.github.io --upload-token="$CODECOV_TOKEN"
 
       - name: Create static folder
         env:
