@@ -31,7 +31,6 @@
     "code:format": "prettier . --write",
     "cy:open": "cypress open",
     "cy:run": "cypress run --headless --browser chrome",
-    "cy:verify": "cypress verify",
     "lighthouse": "lhci autorun",
     "images": "node scripts/responsive-images.mjs"
   },
@@ -85,6 +84,9 @@
     },
     "cypress-axe": {
       "cypress": "$cypress"
+    },
+    "eslint-config-next": {
+      "eslint": "$eslint"
     }
   }
 }
