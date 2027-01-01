@@ -78,7 +78,7 @@
   },
   "overrides": {
     "glob": "15.0.21",
-    "katex": "0.19.6",
+    "katex": "0.19.8",
     "mocha": {
       "minimatch": "11.0.33"
     },
