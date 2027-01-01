@@ -1,3 +1,4 @@
+import { findSkill } from "~/data/SkillsData";
 import type { ISkill } from "~/model/ISkill";
 import { getIconPath } from "~/utils/icons";
 
@@ -12,4 +13,10 @@ export default function TechPill({ category, skill }: Readonly<{ category?: stri
       {skill.name}
     </span>
   );
+}
+
+/** The pill of a skill given by its name, with its logo when the skills section knows it. */
+export function SkillPill({ name }: Readonly<{ name: string }>) {
+  const known = findSkill(name);
+  return <TechPill category={known?.category} skill={known?.skill ?? { name }} />;
 }

@@ -86,7 +86,10 @@ export async function fetchProjectData(name: string): Promise<IRepository> {
       },
       body: JSON.stringify({ query: QUERY, variables: { repository: name, owner: OWNER } })
     });
-    const { data } = await response.json();
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const { data } = (await response.json()) as { data?: { repository?: IRepository | null } };
     if (data?.repository) {
       return data.repository;
     }

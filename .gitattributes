@@ -1,2 +1,2 @@
-# Keep LF line endings in every checkout, as set in .editorconfig and expected by Prettier
+# Always check out text files with LF endings, as expected by Prettier
 * text=auto eol=lf

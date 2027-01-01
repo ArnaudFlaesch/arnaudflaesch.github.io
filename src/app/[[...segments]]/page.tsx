@@ -8,9 +8,9 @@ import CvPage from "~/components/cv/CvPage";
 import HomePage from "~/components/home/HomePage";
 import PageIntro from "~/components/ui/PageIntro";
 import ProjectsPage from "~/components/projects/ProjectsPage";
-import { PAGE_NAMES, type PageName, PAGES } from "~/data/PagesData";
+import { type PageName, PAGES } from "~/data/PagesData";
 import { type Locale, LOCALES } from "~/data/SiteData";
-import { getAllPosts, getPostBySlug } from "~/utils/content";
+import { getPostBySlug, getSitePaths } from "~/utils/content";
 import { getLocalePath, parsePath, t } from "~/utils/i18n";
 import { buildMetadata } from "~/utils/seo";
 
@@ -38,7 +38,7 @@ function resolveRoute(segments: string[] = []) {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const paths = [...PAGE_NAMES.map((page) => `/${page}`), ...getAllPosts().map((post) => post.path)];
+  const paths = getSitePaths();
   return LOCALES.flatMap((locale) =>
     paths.map((path) => ({ segments: getLocalePath(path, locale).split("/").filter(Boolean) }))
   );

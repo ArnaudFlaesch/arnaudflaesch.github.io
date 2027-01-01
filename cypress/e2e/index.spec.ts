@@ -11,7 +11,7 @@ describe("Portfolio tests", () => {
 
     cy.get("footer").should(
       "have.text",
-      "© 2026, Développé avec Next.js. Icônes de : Icons8, Material Icons, Devicon, Simple Icons et Apache Struts. Les logos des entreprises, organismes et certifications appartiennent à leurs propriétaires respectifs."
+      `© ${new Date().getFullYear()}, Développé avec Next.js. Icônes de : Icons8, Material Icons, Devicon, Simple Icons et Apache Struts. Les logos des entreprises, organismes et certifications appartiennent à leurs propriétaires respectifs.`
     );
 
     checkSeo({

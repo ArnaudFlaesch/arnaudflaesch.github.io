@@ -16,7 +16,8 @@ export default function SiteFooter({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <footer>
       <span>
-        © 2026, {t("DEVELOPED.WITH", locale)} <a href="https://nextjs.org/">Next.js</a>. {t("ICONS.BY", locale)} :{" "}
+        © {process.env.BUILD_YEAR}, {t("DEVELOPED.WITH", locale)} <a href="https://nextjs.org/">Next.js</a>.{" "}
+        {t("ICONS.BY", locale)} :{" "}
         {iconCredits.map(({ name, link }, index) => (
           <Fragment key={name}>
             {index > 0 && (index === iconCredits.length - 1 ? ` ${t("AND", locale)} ` : ", ")}

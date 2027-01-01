@@ -1,24 +1,67 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import globals from "globals";
-import eslint from "@eslint/js";
-import tseslint from "typescript-eslint";
+// @ts-check
+import js from "@eslint/js";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import pluginCypress from "eslint-plugin-cypress";
-import eslintConfigPrettier from "eslint-config-prettier";
+import eslintConfigPrettier from "eslint-config-prettier/flat";
+import { defineConfig, globalIgnores } from "eslint/config";
+import globals from "globals";
+import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores([".next/", "out/", "build/", "coverage/", "next-env.d.ts"]),
+  globalIgnores([
+    ".lighthouseci",
+    ".next",
+    "build",
+    "coverage",
+    "cypress/downloads",
+    "cypress/reports",
+    "cypress/results",
+    "out",
+    "next-env.d.ts"
+  ]),
+
   {
-    files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
-    languageOptions: { globals: { ...globals.browser, ...globals.node } }
+    name: "portfolio/linter-options",
+    linterOptions: {
+      reportUnusedDisableDirectives: "error",
+      reportUnusedInlineConfigs: "error"
+    }
   },
-  eslint.configs.recommended,
-  tseslint.configs.recommended,
-  nextVitals,
+
+  // JavaScript & TypeScript: shared base
   {
-    // The site is a static export for GitHub Pages, where next/image cannot optimize images
-    rules: { "@next/next/no-img-element": "off" }
+    name: "portfolio/javascript",
+    files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
+    extends: [js.configs.recommended],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node }
+    }
   },
-  { files: ["cypress/**"], extends: [pluginCypress.configs.recommended] },
+
+  // TypeScript
+  {
+    name: "portfolio/typescript",
+    files: ["**/*.{ts,mts,cts,tsx}"],
+    extends: [tseslint.configs.recommended]
+  },
+
+  // Next.js and React (Core Web Vitals)
+  {
+    name: "portfolio/next",
+    extends: [nextVitals],
+    rules: {
+      // The site is a static export for GitHub Pages, where next/image cannot optimize images
+      "@next/next/no-img-element": "off"
+    }
+  },
+
+  // Cypress end-to-end tests
+  {
+    name: "portfolio/cypress",
+    files: ["cypress/**/*.ts"],
+    extends: [pluginCypress.configs.recommended]
+  },
+
+  // Must stay last: turns off rules conflicting with Prettier
   eslintConfigPrettier
 ]);

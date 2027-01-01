@@ -49,6 +49,7 @@ const en: Translations = {
   "LANGUAGES.USED": "Languages and tools used",
   "GITHUB.LINK": "GitHub link",
   "IMAGE.ENLARGE": "Enlarge the image:",
+  "ARTICLE.ILLUSTRATION": "Article illustration",
   "PROJECT.SCREENSHOT": "Screenshot of",
   "PROJECT.SCREENSHOT.ENLARGE": "Enlarge the screenshot of",
   CLOSE: "Close",
