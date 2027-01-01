@@ -80,7 +80,7 @@
     "glob": "15.0.20",
     "katex": "0.19.6",
     "mocha": {
-      "minimatch": "11.0.31"
+      "minimatch": "11.0.33"
     },
     "cypress-axe": {
       "cypress": "$cypress"
